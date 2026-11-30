@@ -13,6 +13,8 @@ deployment:
   tasks:
     - export DEPLOYPATH=/home/roengine/public_html/
     - /bin/cp -f index.html form.php leads.php robots.txt sitemap.xml llms.txt $DEPLOYPATH
+    # IndexNow key: Bing and the others check it before accepting a ping (ops/indexnow.sh, run from the server)
+    - /bin/cp -f 8ca6125028b766b494208a35e4253072.txt $DEPLOYPATH
     - /bin/cp -Rf assets $DEPLOYPATH
     - /bin/cp -Rf card-fees $DEPLOYPATH
     - /bin/cp -Rf new $DEPLOYPATH
