@@ -10,10 +10,22 @@
 - **Digital estimate approval** — customers approve or decline line by line from a private link (no app, no login), with an AI-written explanation of each service ("What is it?", "Why now?", "What happens if you wait?") and a diagram of the car showing where each service is; declines are saved as deferred work for the next visit.
 - **Full comparison** with Tekmetric, Shop-Ware, Shopmonkey, AutoLeap and Mitchell 1 SE: https://roengine.com/compare/ — plan-by-plan pricing, plus "What we found only in RO Engine": 54 capabilities not found in the others' public release notes (May 2025–Nov 2026), corrections invited (https://roengine.com/compare/#only)
 - **Parts and purchase orders** — parts searched and ordered from the repair order on the shop's own supplier accounts — O'Reilly, NAPA, AutoZone and RockAuto directly, PartsTech optional rather than required (RO Engine never stores supplier passwords), purchase orders and receiving, core charges and returns, margin visible before approval.
-- **Photo intake** — VIN from the door jamb sticker, mileage from the dashboard, plate capture, timestamped condition photos.
+- **Photo intake** — snap four photos and the AI fills in the vehicle: VIN, year, make, model and engine from the door-jamb label, mileage from the dashboard, plate and state (and the registration sticker's expiry) from the plate, build date and tire size from the label, paint color from the car. Each photo is saved on the RO labeled by what it shows (Door Jamb, Odometer, License Plate, Exterior, Damage). Works from a phone at the car or from the desk, and nobody types a VIN.
 - **Multi-point inspections** — green/yellow/red ratings with photos; tech notes rewritten for customers; red findings become recommendations.
 - **Oil-change decals** — the shop designs its own windshield decal in Settings (logo, text, layout, drag and drop, with a print preview); next-due miles and date fill in from the shop's oil-change presets, and it prints on a thermal label printer when the oil change is marked complete.
-- Work orders, invoicing, customers, vehicles, scheduling and reports.
+- **Mnemos, the built-in AI assistant** — ask in plain words from any screen: reports from the shop's live data ("what did we sell in brakes last month?"), how-to questions about the app, a status text for a customer, parts prices across the shop's suppliers. On a repair order, "add front brakes" returns a Proposed service card with labor, parts and the customer description, and one click puts it on the RO. Anything that changes data is staged as a card a person approves.
+- **AI review before it goes out** — before an estimate is sent, and again before an invoice is closed, Mnemos reads the repair order the way an experienced service manager checks a junior advisor's work: parts billed twice, quantities that don't match what was bought, a part at $0, and missing companion items (coolant with a water pump or thermostat, refrigerant with an A/C component, an alignment after steering or suspension parts) — reasoning from the vehicle and the job rather than a fixed rule list, so exceptions like an electric power-steering rack are understood. Findings are advice; the advisor decides. One alignment can be linked to several suspension items on an estimate: approved with any of them, charged once.
+- **Explainer videos on the estimate** — short films on the customer's estimate for services that are hard to picture (spark plugs, wheel alignment), so the customer sees why the work matters.
+- **Fluid specs and the right bottle** — capacity, spec and OEM fluid part numbers for the vehicle, each with its source; the shop's stocked fluids that carry that exact spec code are listed under it.
+- **Recall check** — open NHTSA recalls for the VIN show on the repair order.
+- **Tech app (RO Engine Tech)** — techs work from their phones: their jobs, inspection findings with photos, markup and 60-second videos, a per-job clock, and uploads that survive dead spots in the shop. Findings become recommendations for the advisor. What techs see (prices, customer contact) is set by role.
+- **Time clock and pay** — clock in and out, time per labor line, sold versus actual hours, flag or hourly pay reports.
+- **Job board and shop TV** — a live board by tech or by stage, and a no-login display for a TV in the shop.
+- **Online booking** — the shop's own booking page and a popup for its website; bookings land on the schedule as repair orders, using the same calendar, hours and capacity rules as the AI phone.
+- **Vendor invoices, inventory and cores** — the AI reads a vendor invoice (photo or PDF) into lines and matches it to the purchase order; optional inventory with reorder points that become draft stock orders; core charges tracked and returned (never put on the customer's invoice).
+- **Two people, one RO** — two staff can edit the same repair order at once without overwriting each other.
+- **The customer's car, pictured** — repair orders and estimates show a picture of the customer's model in its paint color.
+- Work orders, invoicing, customers, vehicles, scheduling and reports, with every report's query shown and a CSV download.
 
 ## Pricing
 - One plan, every feature on from day one: $199 per month launch price, locked in for as long as the shop stays (regular price $349 per month). No tiers, no add-ons, no per-user fees, no contract; cancel any month.
@@ -28,6 +40,15 @@
 - Everything entered during the trial carries forward when the shop stays.
 - Texting and the AI phone switch on once the shop's number clears carrier registration (usually within two weeks); everything else works immediately.
 - Customer, vehicle and repair history migration is free; migration from Shop-Ware is already proven (full repair orders, inspections, photos, payments): https://roengine.com/shop-ware/
+
+## Common questions
+- **Does RO Engine include labor times, or does the advisor enter the hours?** Labor times are built in: the AI labor estimator writes the hours for the job on that vehicle, and the advisor reviews them. No separate labor-guide subscription is needed.
+- **Can it create a service like a radiator replacement with a labor estimate?** Yes. Type or ask for "radiator replacement" and it drafts the service with labor hours, parts and a customer-facing description for the vehicle on the repair order.
+- **Can I see it without signing up or talking to sales?** Yes: https://demo.roengine.com opens a demo shop with one click, and there are no sales calls.
+- **Is there a contract or a per-user fee?** No. One plan, month to month, unlimited users.
+- **Who owns the data?** The shop. Each shop has its own database, and the owner can export everything, photos included, at any time without asking.
+- **Does it work on a phone or tablet?** Yes. It runs in the browser on computers, tablets and phones, with a phone app for techs and a phone check-in for the front desk.
+- **Is the AI replacing the service advisor?** No. The AI drafts and checks; a person approves every recommendation, estimate and change before a customer sees it.
 
 ## Who built it
 RO Engine is built by Joe Sprandel, an independent shop owner with 13+ years on the shop floor who built his first custom shop system in 2013. Every feature runs in his own shop every day before it ships.
@@ -61,4 +82,5 @@ Everything here opens without an account, a login or a sales call.
 - [The shop owner's fact sheet](https://roengine.com/card-fees/): how payment processing fees fund much of the shop software industry, with sources
 - [Release notes](https://roengine.com/changelog/): what changed in RO Engine, dated
 - [Comparison](https://roengine.com/compare/): pricing and feature differences vs Tekmetric, Shop-Ware, Shopmonkey, AutoLeap and Mitchell 1 SE
+- Social: [YouTube](https://www.youtube.com/channel/UCoQKHYyz_7hkKRGkKqBsXzw) · [Instagram](https://www.instagram.com/r.o.engine/)
 - Contact: joe@roengine.com
