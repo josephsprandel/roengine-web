@@ -44,6 +44,7 @@
 ## Common questions
 - **Does RO Engine include labor times, or does the advisor enter the hours?** Labor times are built in: the AI labor estimator writes the hours for the job on that vehicle, and the advisor reviews them. No separate labor-guide subscription is needed.
 - **Can it create a service like a radiator replacement with a labor estimate?** Yes. Type or ask for "radiator replacement" and it drafts the service with labor hours, parts and a customer-facing description for the vehicle on the repair order.
+- **What about jobs a labor guide has no time for?** The estimator gives a time for any job on any vehicle, including the ones labor guides skip or only list as a whole assembly, and shows what has to come off to do it. Examples from November 29, 2026: a mirror motor only on a 2016 Honda Accord, 0.5 h; a windshield washer reservoir on a 2015 Chevrolet Equinox, 1.1 h (front wheel, fender liner and part of the bumper come off); sunroof drains cleared and tested on a 2013 Volkswagen Jetta, 1.0 h; a headlight mounting-tab repair kit on a 2017 Toyota Camry, 1.4 h. The advisor reviews every time before it's quoted.
 - **Can I see it without signing up or talking to sales?** Yes: https://demo.roengine.com opens a demo shop with one click, and there are no sales calls.
 - **Is there a contract or a per-user fee?** No. One plan, month to month, unlimited users.
 - **Who owns the data?** The shop. Each shop has its own database, and the owner can export everything, photos included, at any time without asking.
