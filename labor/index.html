@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4VST4NBNJY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-4VST4NBNJY');
+</script>
+<!-- RO Engine attribution capture -->
+<script>
+(function () {
+  var MAXAGE = 60 * 60 * 24 * 90;
+  var CLICK = ['gclid','gbraid','wbraid','fbclid'], UTM = ['utm_source','utm_medium','utm_campaign','utm_content'];
+  var qs = new URLSearchParams(window.location.search);
+  var has = function (keys) { return keys.some(function (k) { return qs.get(k); }); };
+  // The first outside page that sent the visitor (origin + path only), kept from the first visit: a Meta ad
+  // link without tags still shows up as facebook.com.
+  var ref = '';
+  try { var r = new URL(document.referrer); if (/^https?:$/.test(r.protocol) && !/(^|[.])roengine[.]com$/.test(r.hostname)) ref = (r.origin + r.pathname).slice(0, 200); } catch (e) {}
+  if (!has(CLICK) && !has(UTM) && !ref) return;
+  var cur = {};
+  try { var m = document.cookie.match(/(?:^|; )re_attr=([^;]*)/); if (m) cur = JSON.parse(decodeURIComponent(m[1])) || {}; } catch (e) { cur = {}; }
+  if (!has(CLICK) && !has(UTM) && cur.ref) return;
+  // Only a newer ad click replaces an ad-click ID. A later non-ad visit (a newsletter link with
+  // utm_* tags) updates the campaign tags but must not erase the click Google Ads credits.
+  if (has(CLICK)) { CLICK.forEach(function (k) { delete cur[k]; if (qs.get(k)) cur[k] = qs.get(k); }); cur._ts = new Date().toISOString(); }
+  if (has(UTM)) { UTM.forEach(function (k) { delete cur[k]; if (qs.get(k)) cur[k] = qs.get(k); }); }
+  if (ref && !cur.ref) cur.ref = ref;
+  if (!cur._ts) cur._ts = new Date().toISOString();
+  document.cookie = 're_attr=' + encodeURIComponent(JSON.stringify(cur)) +
+    ';max-age=' + MAXAGE + ';path=/;domain=.roengine.com;samesite=lax;secure';
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stump the labor guide — RO Engine</title>
+<meta name="description" content="Name a car and a job, any job — even the ones labor guides have no time for. RO Engine's AI labor estimator gives the hours and what has to come off to get there. No signup.">
+<link rel="canonical" href="https://roengine.com/labor/">
+<meta name="theme-color" content="#0b1524">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RO Engine">
+<meta property="og:url" content="https://roengine.com/labor/">
+<meta property="og:title" content="Stump the labor guide — any job, any car, a real time">
+<meta property="og:description" content="A car and a job in. Labor hours out, with what comes off to get there. Even the jobs book time skips. No signup.">
+<meta property="og:image" content="https://roengine.com/assets/brand/og-image.png?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/brand/roe-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/roe-icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* ── Tokens ──────────────────────────────────────────────────────────── */
+:root{
+  --night:#0b1524; --night-2:#12233d; --navy:#14263f; --blue:#2d4d78; --blue-v:#3f7fc4;
+  --teal:#3fb5ae; --teal-b:#4fd1c9; --teal-w:#e8f8f6;
+  --ink:#101a26; --ink-2:#4a5c70; --ink-3:#8598ab; --line:#e2ecf4; --paper:#f6f8fb; --w:#fff;
+  --red:#e0625c; --amber:#e3a33b; --green:#2f9e69;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --display:'Archivo',system-ui,sans-serif; --body:'Plus Jakarta Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--w);color:var(--ink-2);font-family:var(--body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,svg{display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);color:var(--ink);margin:0;letter-spacing:-.02em;line-height:1.05}
+h2{font-size:clamp(32px,4.4vw,52px);font-weight:800;font-stretch:108%}
+.eyebrow{font-family:var(--display);font-weight:700;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--teal)}
+.lead{font-size:19px;color:var(--ink-2);max-width:640px}
+section{padding:110px 0}
+@media (max-width:720px){section{padding:76px 0}body{font-size:16px}}
+
+/* ── Logo (direction A) ──────────────────────────────────────────────── */
+.mk{display:inline-flex;align-items:flex-start;font-family:var(--display);font-weight:900;font-stretch:118%;letter-spacing:-.035em;line-height:.8;color:var(--navy)}
+/* RO raised to the power e: a true math-italic exponent (STIX Two), a nod to AI's exponential curve. */
+.mk .e{font-family:'STIX Two Text',Georgia,serif;font-style:italic;font-weight:600;font-size:.72em;letter-spacing:0;color:var(--teal);line-height:.7;margin-left:.05em;transform:translateY(-.18em)}
+.on-dark .mk{color:#fff}.on-dark .mk .e{color:var(--teal-b)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand .mk{font-size:30px}
+.brand .nm{font-family:var(--display);font-weight:700;font-size:19px;color:var(--ink);letter-spacing:-.01em;line-height:1}
+.brand .tg{display:block;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-top:4px}
+.on-dark .brand .nm{color:#fff}
+/* Automotive Intelligence — the initials are A.I. */
+.brand .tg b{color:var(--teal);font-weight:800}
+.on-dark .brand .tg b{color:var(--teal-b)}
+
+/* ── Buttons ─────────────────────────────────────────────────────────── */
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--body);font-weight:700;font-size:16px;text-decoration:none;border-radius:12px;padding:15px 24px;transition:transform .2s var(--ease),box-shadow .2s var(--ease),background .2s}
+.btn svg{width:18px;height:18px}
+.btn-p{background:var(--teal);color:#062a28;box-shadow:0 10px 30px -10px rgba(63,181,174,.7)}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 16px 36px -12px rgba(63,181,174,.8)}
+.btn-g{color:#fff;border:1px solid rgba(255,255,255,.22)}
+.btn-g:hover{background:rgba(255,255,255,.07)}
+.btn-d{background:var(--navy);color:#fff}
+.btn-d:hover{transform:translateY(-2px)}
+
+/* ── Nav ─────────────────────────────────────────────────────────────── */
+.nav{position:sticky;top:0;z-index:50;transition:background .3s,border-color .3s,backdrop-filter .3s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(11,21,36,.86);backdrop-filter:blur(14px);border-color:rgba(255,255,255,.08)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:72px}
+.nav .links{margin-left:auto;display:flex;gap:26px;align-items:center}
+.nav .links a{color:#c8d6e6;text-decoration:none;font-weight:600;font-size:15px}
+.nav .links a:hover{color:#fff}
+.nav .btn{padding:10px 18px;font-size:14.5px}
+@media (max-width:860px){.nav .links a.hide-m{display:none}}
+.nav .btn{white-space:nowrap}
+@media (max-width:520px){.brand .tg{display:none}.brand .nm{font-size:17px}.nav .btn{padding:9px 14px;font-size:13.5px}.nav .wrap{gap:14px}}
+footer{background:var(--night);border-top:1px solid rgba(255,255,255,.07);color:#7f93aa;font-size:14px;padding:30px 0}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer a{color:#b7c7da;text-decoration:none}
+
+/* ── Try it on your VIN ─────────────────────────────────────────────── */
+.tv-hero{background:radial-gradient(1100px 520px at 80% 0%,rgba(63,181,174,.16),transparent 60%),linear-gradient(180deg,var(--night),var(--night-2));color:#c8d6e6;margin-top:-72px;padding:132px 0 72px}
+.tv-hero h1{color:#fff;font-size:clamp(36px,5.6vw,64px);font-weight:900;font-stretch:112%;max-width:900px}
+.tv-hero h1 .hl{color:var(--teal-b)}
+.tv-hero .lead{color:#b7c7da;margin-top:18px}
+.tv-form{margin-top:34px;display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) auto auto;gap:12px;align-items:end;max-width:980px}
+.tv-form label{display:block;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8fa6bf;margin-bottom:7px}
+.tv-form input{width:100%;height:54px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;font:600 18px var(--body);padding:0 16px;outline:none}
+.tv-form input#vin{font-family:'JetBrains Mono',ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}
+.tv-form input:focus{border-color:var(--teal-b);background:rgba(255,255,255,.09)}
+.tv-sched{display:flex;height:54px;border:1px solid rgba(255,255,255,.16);border-radius:12px;overflow:hidden}
+.tv-sched button{border:0;background:transparent;color:#b7c7da;font:600 14.5px var(--body);padding:0 14px;cursor:pointer}
+.tv-sched button[aria-pressed="true"]{background:rgba(79,209,201,.16);color:#fff}
+.tv-form .btn{height:54px;border:0;cursor:pointer}
+@media (max-width:860px){.tv-form{grid-template-columns:1fr 1fr}.tv-form .vinf{grid-column:1/-1}.tv-form .btn{grid-column:1/-1;justify-content:center}}
+.tv-samples{margin-top:26px;max-width:980px}
+.tv-samples p{margin:0 0 10px;font-size:14.5px;color:#8fa6bf}
+.tv-chips{display:flex;flex-wrap:wrap;gap:8px}
+.tv-chips button{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:#dbe6f2;font:600 14px var(--body);border-radius:999px;padding:8px 14px;cursor:pointer}
+.tv-chips button:hover{border-color:var(--teal-b);color:#fff}
+.tv-chips button small{color:#8fa6bf;font-weight:500;margin-left:6px}
+.tv-err{margin-top:14px;color:#ffb4ae;font-weight:600;min-height:1em}
+.tv-out{padding:64px 0 96px;background:var(--paper);display:none;scroll-margin-top:72px}
+.tv-out.on{display:block}
+.tv-car{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.tv-car h2{font-size:clamp(26px,3.4vw,40px)}
+.tv-car .mi{font-family:var(--display);font-weight:700;color:var(--ink-3);font-size:18px}
+.tv-note{margin:14px 0 0;max-width:860px;font-size:15px;color:var(--ink-2)}
+.tv-note b{color:var(--ink)}
+.tv-groups{margin-top:30px;display:grid;gap:28px}
+.tv-group h3{font-size:14px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;display:flex;align-items:center;gap:10px}
+.tv-group h3 i{display:inline-block;width:10px;height:10px;border-radius:50%}
+.tv-group.over h3{color:var(--red)}.tv-group.over h3 i{background:var(--red)}
+.tv-group.now h3{color:#b9771a}.tv-group.now h3 i{background:var(--amber)}
+.tv-group.soon h3{color:#2b8d87}.tv-group.soon h3 i{background:var(--teal)}
+.tv-items{margin-top:12px;display:grid;gap:12px}
+.tv-item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:0 10px 30px -24px rgba(16,26,38,.4)}
+.tv-item .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;align-items:baseline}
+.tv-item h4{margin:0;font-family:var(--display);font-size:20px;color:var(--ink);letter-spacing:-.01em}
+.tv-item .when{font-size:13.5px;font-weight:700;color:var(--ink-3)}
+.tv-item .sum{margin:6px 0 0;color:var(--ink-2)}
+.tv-item dl{margin:14px 0 0;display:grid;gap:10px}
+.tv-item dt{font-family:var(--display);font-weight:800;font-size:14px;color:var(--ink)}
+.tv-item dd{margin:2px 0 0;font-size:15.5px}
+.tv-hook{margin-top:40px;background:var(--night);color:#c8d6e6;border-radius:20px;padding:30px;display:grid;gap:18px}
+.tv-hook h3{color:#fff;font-size:clamp(22px,2.6vw,30px)}
+.tv-hook p{margin:0;max-width:760px}
+.tv-acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tv-acts .btn{padding:12px 18px;font-size:15px;border:0;cursor:pointer}
+.tv-acts .btn-g,.tv-mail .btn-g{background:transparent;border:1px solid rgba(255,255,255,.22)}
+.tv-mail{display:none;gap:8px;flex-wrap:wrap;align-items:center}
+.tv-mail.on{display:flex}
+.tv-mail input{height:46px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font:500 16px var(--body);padding:0 12px;min-width:260px}
+.tv-msg{font-size:14.5px;color:var(--teal-b);font-weight:600}
+.tv-empty{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;max-width:860px}
+.tv-empty h3{font-size:24px}
+.tv-empty p{margin:10px 0 0}
+.hp{position:absolute;left:-9999px}
+
+
+/* ── Stump the labor guide ───────────────────────────────────────────── */
+.lb-form{grid-template-columns:110px minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr)}
+.lb-form .jobf{grid-column:1/-2}
+.lb-form .btn{grid-column:-2/-1}
+.tv-form input#job{font-size:17px}
+@media (max-width:860px){.lb-form{grid-template-columns:90px 1fr}.lb-form .jobf,.lb-form .btn,.lb-form .wide{grid-column:1/-1}}
+.lb-wait{margin-top:18px;color:#b7c7da;font-weight:600;display:none;align-items:center;gap:12px}
+.lb-wait.on{display:flex}
+.lb-wait i{width:18px;height:18px;border-radius:50%;border:3px solid rgba(79,209,201,.25);border-top-color:var(--teal-b);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.lb-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:0 20px 50px -34px rgba(16,26,38,.5);max-width:900px}
+.lb-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px}
+.lb-hours{font-family:var(--display);font-weight:900;font-stretch:112%;font-size:clamp(54px,8vw,84px);line-height:1;color:var(--ink);letter-spacing:-.03em}
+.lb-hours small{font-size:.4em;color:var(--ink-3);font-weight:800;margin-left:6px}
+.lb-range{font-weight:700;color:var(--ink-3)}
+.lb-job{margin:10px 0 0;font-family:var(--display);font-weight:800;font-size:22px;color:var(--ink)}
+.lb-car{margin:2px 0 0;color:var(--ink-2)}
+.lb-cols{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media (max-width:720px){.lb-cols{grid-template-columns:1fr}}
+.lb-cols h4{margin:0 0 8px;font-family:var(--display);font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+.lb-cols ul{margin:0;padding-left:20px}
+.lb-cols li{margin:4px 0;font-size:15.5px}
+.lb-notes{margin:20px 0 0;font-size:15px;color:var(--ink-2);border-top:1px solid var(--line);padding-top:16px}
+.lb-fine{margin:16px 0 0;font-size:13.5px;color:var(--ink-3)}
+</style>
+<!-- Meta Pixel (dataset 1693754829035693 · ad account 3514465940926) -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1693754829035693');
+fbq('track', 'PageView');
+// Any "Set up my shop" link → InitiateCheckout (the trial itself finishes on app.roengine.com).
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="https://app.roengine.com/signup"]');
+  if (a) fbq('track', 'InitiateCheckout');
+}, true);
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1693754829035693&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel -->
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+</defs></svg>
+<nav class="nav on-dark solid" id="nav">
+  <div class="wrap">
+    <a href="/" class="brand" aria-label="RO Engine home"><img src="/assets/brand/roe-mark-on-dark.svg" alt="" width="77" height="30" style="height:30px;width:auto"><span><span class="nm">RO Engine</span><span class="tg"><b>A</b>utomotive <b>I</b>ntelligence</span></span></a>
+    <div class="links">
+      <a href="/#story" class="hide-m">How it works</a>
+      <a href="/#pricing" class="hide-m">Pricing</a>
+      <a href="/compare/" class="hide-m">Compare</a>
+      <a href="/changelog/" class="hide-m">What&rsquo;s new</a>
+      <a href="https://app.roengine.com/signup" class="btn btn-p">Set up my shop</a>
+    </div>
+  </div>
+</nav>
+
+<header class="tv-hero on-dark">
+  <div class="wrap">
+    <div class="eyebrow">Stump the labor guide</div>
+    <h1 style="margin-top:14px">Any job. Any car. <span class="hl">A real time.</span></h1>
+    <p class="lead">Name a car and a job, even one your labor guide has no time for: a mirror motor without the mirror, a washer bottle, sunroof drains. RO Engine works out the hours from what has to come off to do it. No signup.</p>
+    <form class="tv-form lb-form" id="lb" autocomplete="off">
+      <div><label for="yr">Year</label><input id="yr" inputmode="numeric" maxlength="4" placeholder="2015"></div>
+      <div><label for="mk">Make</label><input id="mk" maxlength="30" placeholder="Chevrolet"></div>
+      <div class="wide"><label for="md">Model</label><input id="md" maxlength="40" placeholder="Equinox"></div>
+      <div class="wide"><label for="en">Engine <span style="text-transform:none;letter-spacing:0;font-weight:500">(optional)</span></label><input id="en" maxlength="40" placeholder="2.4L"></div>
+      <div class="jobf"><label for="job">The job</label><input id="job" maxlength="120" placeholder="Windshield washer reservoir replacement"></div>
+      <button class="btn btn-p" type="submit">Time this job <svg><use href="#i-arrow"/></svg></button>
+    </form>
+    <div class="lb-wait" id="wait"><i></i><span id="waitmsg">Two AI models are working it out…</span></div>
+    <div class="tv-err" id="err" role="alert"></div>
+    <div class="tv-samples">
+      <p>Or try one of these:</p>
+      <div class="tv-chips" id="chips"></div>
+    </div>
+  </div>
+</header>
+
+<section class="tv-out" id="out" aria-live="polite">
+  <div class="wrap" id="res"></div>
+</section>
+
+<footer class="on-dark">
+  <div class="wrap">
+    <a href="/" class="brand"><img src="/assets/brand/roe-mark-on-dark.svg" alt="" width="62" height="24" style="height:24px;width:auto"><span><span class="nm" style="font-size:16px">RO Engine</span><span class="tg"><b>A</b>utomotive <b>I</b>ntelligence</span></span></a>
+    <span>© 2026 RO Engine · <a href="mailto:joe@roengine.com">joe@roengine.com</a> · <a href="/changelog/">Release notes</a> · <a href="/compare/">Compare</a> · <a href="/card-fees/">Card fees</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/quickbooks/">QuickBooks terms</a> · Built by a shop owner, for shop owners.</span>
+  </div>
+</footer>
+<script>
+(function () {
+  // The API runs in the RO Engine app (vehicle + job text only, never shop data). A local preview can point it elsewhere with ?api=.
+  var PROD_API = 'https://autohouse.roengine.com/api/public/try-labor';
+  var qs = new URLSearchParams(location.search);
+  var API = qs.get('api') || PROD_API;
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var SAMPLES = [
+    [2016, 'Honda', 'Accord', '2.4L', 'Driver side mirror motor replacement (motor only)', 'Mirror motor'],
+    [2015, 'Chevrolet', 'Equinox', '2.4L', 'Windshield washer reservoir replacement', 'Washer bottle'],
+    [2013, 'Volkswagen', 'Jetta', '2.0L', 'Sunroof drain tubes clear and test', 'Sunroof drains'],
+    [2017, 'Toyota', 'Camry', '2.5L', 'Headlight mounting tab repair kit, driver side', 'Headlight tabs'],
+    [2014, 'Ford', 'F-150', '3.5L EcoBoost', 'Cam phaser replacement, both banks', 'Cam phasers'],
+  ];
+  SAMPLES.forEach(function (s) {
+    var b = document.createElement('button'); b.type = 'button';
+    b.innerHTML = esc(s[5]) + '<small>' + esc(s[0] + ' ' + s[2]) + '</small>';
+    b.onclick = function () { $('yr').value = s[0]; $('mk').value = s[1]; $('md').value = s[2]; $('en').value = s[3]; $('job').value = s[4]; go(); };
+    $('chips').appendChild(b);
+  });
+  var MSGS = ['Two AI models are working it out…', 'Listing what has to come off first…', 'Comparing the two answers…', 'Almost there — big jobs take a minute…'];
+  var timer = null, busy = false;
+  function wait(on) {
+    $('wait').classList.toggle('on', on); clearInterval(timer);
+    if (on) { var i = 0; $('waitmsg').textContent = MSGS[0]; timer = setInterval(function () { i = Math.min(i + 1, MSGS.length - 1); $('waitmsg').textContent = MSGS[i]; }, 9000); }
+  }
+  function go() {
+    if (busy) return;
+    var p = { year: $('yr').value.trim(), make: $('mk').value.trim(), model: $('md').value.trim(), engine: $('en').value.trim(), job: $('job').value.trim() };
+    $('err').textContent = '';
+    if (!/^\d{4}$/.test(p.year)) { $('err').textContent = 'Enter the model year.'; return; }
+    if (!p.make || !p.model) { $('err').textContent = 'Enter the make and model.'; return; }
+    if (p.job.length < 4) { $('err').textContent = 'Describe the job, like “washer bottle replacement”.'; return; }
+    busy = true; wait(true);
+    if (window.gtag) gtag('event', 'labor_try', { job: p.job.slice(0, 60) });
+    var u = API + '?' + new URLSearchParams(p).toString();
+    fetch(u).then(function (r) { return r.json().catch(function () { return { error: 'Something went wrong. Try again in a minute.' }; }); })
+      .then(function (d) { busy = false; wait(false); if (d.status !== 'ok') { $('err').textContent = d.error || 'Something went wrong.'; return; } show(d); })
+      .catch(function () { busy = false; wait(false); $('err').textContent = 'Couldn’t reach the estimator. Try again in a minute.'; });
+  }
+  function list(xs) { return xs && xs.length ? '<ul>' + xs.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '<p style="margin:0">—</p>'; }
+  function show(d) {
+    var range = d.low !== d.high ? 'range ' + d.low + '–' + d.high + ' h' : '';
+    var how = d.method === 'agreed' ? 'Two AI models agreed.' : d.method === 'reconciled' ? 'Two AI models disagreed; a third weighed both and settled it.' : 'One model answered.';
+    $('res').innerHTML =
+      '<div class="lb-card">' +
+        '<div class="lb-top"><div class="lb-hours">' + esc(d.hours) + '<small>hours</small></div><div class="lb-range">' + esc(range) + '</div></div>' +
+        '<p class="lb-job">' + esc(d.job) + '</p>' +
+        '<p class="lb-car">' + esc(d.vehicle.line) + (d.vehicle.powertrain ? ' · ' + esc(d.vehicle.powertrain) : '') + (d.scope ? ' · ' + esc(d.scope) : '') + '</p>' +
+        '<div class="lb-cols"><div><h4>What comes off</h4>' + list(d.access) + '</div><div><h4>Included in the time</h4>' + list(d.includes) + '</div></div>' +
+        (d.notes ? '<p class="lb-notes">' + esc(d.notes) + '</p>' : '') +
+        '<p class="lb-fine">' + esc(how) + ' In RO Engine this lands on the repair order as a draft with parts and a customer description, and your advisor reviews it before anything is quoted.</p>' +
+      '</div>' +
+      '<div class="tv-hook"><h3>Every job gets a time. In your own shop, on every RO.</h3>' +
+        '<p>RO Engine times the whole job the way you bill it, prices a second job that shares the teardown as an add-on, and gets better every time the AI does. No labor-guide subscription to buy.</p>' +
+        '<div class="tv-acts"><a class="btn btn-p" href="https://app.roengine.com/signup">Set up my shop — 90 days free</a><a class="btn btn-g" href="https://demo.roengine.com">See the demo shop</a></div></div>';
+    $('out').classList.add('on');
+    $('out').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  $('lb').addEventListener('submit', function (e) { e.preventDefault(); go(); });
+})();
+</script>
+</body>
+</html>

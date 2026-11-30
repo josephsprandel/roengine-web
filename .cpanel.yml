@@ -26,6 +26,7 @@ deployment:
     - /bin/cp -Rf terms $DEPLOYPATH
     - /bin/cp -Rf quickbooks $DEPLOYPATH
     - /bin/cp -Rf try $DEPLOYPATH
+    - /bin/cp -Rf labor $DEPLOYPATH
     - /bin/cp -Rf demo $DEPLOYPATH
     - /bin/cp -Rf changelog $DEPLOYPATH
     # roengine.com/login → login.roengine.com (a forwarding page: .htaccess isn't deployed)
