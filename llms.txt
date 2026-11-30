@@ -47,6 +47,7 @@
 - **Can I see it without signing up or talking to sales?** Yes: https://demo.roengine.com opens a demo shop with one click, and there are no sales calls.
 - **Is there a contract or a per-user fee?** No. One plan, month to month, unlimited users.
 - **Who owns the data?** The shop. Each shop has its own database, and the owner can export everything, photos included, at any time without asking.
+- **What happens to my data if I leave, or if RO Engine goes away?** It stays yours. The full export (every table as CSV and JSON with a README, plus every photo filed by repair order) is built into Settings, needs no request and isn't tied to billing, so a shop that has cancelled can still sign in and take everything. The files are plain, documented formats any other system or spreadsheet can read.
 - **Does it work on a phone or tablet?** Yes. It runs in the browser on computers, tablets and phones, with a phone app for techs and a phone check-in for the front desk.
 - **Is the AI replacing the service advisor?** No. The AI drafts and checks; a person approves every recommendation, estimate and change before a customer sees it.
 
