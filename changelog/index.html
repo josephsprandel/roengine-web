@@ -66,97 +66,120 @@ src="https://www.facebook.com/tr?id=1693754829035693&ev=PageView&noscript=1"
 <h1>Release notes</h1>
 <p class="lede">What changed in RO Engine, dated. Tell me what's broken and it shows up here. — Joe</p>
 
-<div class="release"><b>Current release: 1.0.0</b> · build <code>d72665d1</code> · November 5, 2026<br>
-Changes run at AutoHouse first. Anything tagged <span class="tag">AutoHouse first</span> reaches every shop with the next release.</div>
+<div class="release"><b>Current release: 1.0.0</b> · build <code>23f426c5</code> · November 29, 2026<br>
+Changes run at AutoHouse first. Anything tagged reaches every shop with the next release.</div>
+
+<h2>November 30, 2026</h2>
+<ul>
+<li><b>Who worked on it, in the service history.</b> A car's service history now shows the tech on each past visit, in the Vehicle Service History window on the RO and on the car's full history page. Visits from before RO Engine show the tech your old system had, where it had one. <span class="tag">AutoHouse first</span></li>
+<li><b>A suggested reply, ready in the box.</b> Open a conversation in Communications and, when the customer's last text hasn't been answered, the reply box already holds a suggested reply. Check it, change anything, and send. Another writes a different one, Clear empties the box. It never sends by itself and never quotes prices. <span class="tag">AutoHouse first</span></li>
+<li><b>Quick replies in the text box.</b> The speech-bubble button beside Send drops a saved reply into the box. “Book an appointment” sends the customer your online booking link and the phone assistant's number, with their name filled in. Edit them or add your own in Settings → Communications → Quick replies. <span class="tag">AutoHouse first</span></li>
+<li><b>Order a part number for stock in PartsTech.</b> Parts Manager → Order in PartsTech opens PartsTech with no car, in a cart stamped with the next stock PO number. Search the part number and check out there; the order shows up in Purchase Orders as a stock PO, already ordered, with the confirmation number. Needs the latest RO Engine Parts extension. <span class="tag">AutoHouse first</span></li>
+<li><b>Approved recommendations stay where they were approved.</b> Under Not on this RO, an RO now lists only the car's recommendations that are still pending or were declined. Once the customer approves a recommendation, it stays on the RO where they approved it and no longer shows up on the car's later visits. <span class="tag">AutoHouse first</span></li>
+</ul>
+
+<h2>November 29, 2026</h2>
+<ul>
+<li><b>Mnemos catches the work that goes with the work.</b> Mnemos now reads every estimate and every finished bill like an experienced service manager, and flags the companion items a job needs but doesn't have: coolant after a water pump, refrigerant after an A/C part, brake fluid after a caliper, the alignment after suspension parts. He reasons from the car (an electric steering rack needs no fluid), and it's advice: nothing changes until you click.</li>
+<li><b>The alignment goes with the suspension work.</b> When Mnemos flags the alignment in Send to customer, one click makes it go with the suspension work: one alignment, charged once, that the customer can't approve or decline on its own. It's included if they approve any of that work and comes off if they decline it all, and Add to RO brings it along with the work.</li>
+<li><b>Mnemos checks the estimate before it goes.</b> When you open Send to customer, Mnemos now reads the estimate first and lists anything to look at: suspension work with no alignment (or one the customer could decline separately), an alignment with worn parts left off, a part with no price, the same part twice, work already on the RO, a critical item with no findings. It never stops you sending: fix what you want and click Check again.</li>
+<li><b>Alignment, explained in 43 seconds.</b> Wheel alignment recommendations now come with their own short film on the customer's estimate: how tires that aren't straight scrub sideways (about 28 feet every mile), wear out early and cost fuel, and why an alignment puts money back in your pocket. Like the spark plug film, it plays on the estimate and ends on your shop's own screen.</li>
+<li><b>A short film that shows why.</b> Spark plug recommendations now come with a 36-second film on the customer's estimate: what a worn plug does, and why it ends up hurting the catalytic converter. It plays right on the estimate and finishes on your shop's own screen, with your name, your logo and a Call us button. Nothing to set up: it's added whenever you recommend spark plugs.</li>
+<li><b>Techs' notes stay theirs; customers get them clean.</b> Techs can write findings their own way, shorthand and all, and their words are kept exactly as typed. A few seconds later RO Engine writes the plain-language version your customer reads, and rewrites it whenever the notes change. Send to customer starts from that clean version. On the RO, “Customer sees:” under the findings shows what goes out.</li>
+<li><b>Mnemos checks the words on the bill.</b> When Mnemos reviews a finished RO, he now reads the words too. A customer description that's missing, still says “will” on a finished job, or claims something the job doesn't show gets a card that rewrites it. And if a tech's findings read like a customer description instead of what they found, he points it out.</li>
+<li><b>Every job explains itself.</b> Each job and recommendation now gets a plain-English description for the customer on its own, a few seconds after you add it: what will be done and why. When the job is finished it switches to past tense for the invoice. It never writes over wording you typed. Change any of it in the card's “Customer description” box.</li>
+<li><b>Mnemos keeps up.</b> Mnemos now learns each change in RO Engine the day it reaches your shop (the same notes you read here) and knows how recommendations, approvals and Add to RO work. He also sees what you did with his Approve cards, so you don't have to tell him.</li>
+</ul>
 
 <h2>November 28, 2026</h2>
 <ul>
-<li><b>Every change on the repair order.</b> The RO's Activity now lists every edit: each line added, re-priced or removed, each inspection's status and finding, odometer, advisor, technician and title changes, grouped by who made them and in the order they happened. Changes made by the AI or the phone assistant say so, and the record can't be edited or deleted. <span class="tag">AutoHouse first</span></li>
-<li><b>See when the customer looks.</b> Every time a customer opens their invoice (from the text, the email, or their online account) or taps the review request, it's on the RO, like estimate views already were. Your own staff opening the page doesn't count. <span class="tag">AutoHouse first</span></li>
+<li><b>Every car, pictured.</b> Each RO now shows the customer's own car: its real year, make and model in its real paint, taken from the check-in photo or the colour on file. Look for it on the Repair Orders list and next to the RO number. The customer's estimate shows it too.</li>
+<li><b>Every change on the repair order.</b> The RO's Activity now lists every edit: each line added, re-priced or removed, each inspection's status and finding, odometer, advisor, technician and title changes, grouped by who made them and in the order they happened. Changes made by the AI or the phone assistant say so, and the record can't be edited or deleted.</li>
+<li><b>See when the customer looks.</b> Every time a customer opens their invoice (from the text, the email, or their online account) or taps the review request, it's on the RO, like estimate views already were. Your own staff opening the page doesn't count.</li>
 </ul>
 
 <h2>November 27, 2026</h2>
 <ul>
-<li><b>Sold by the foot.</b> Bulk brake line and anything else off a roll can be counted and sold by the foot. Set the part's Sold as to Feet and enter the roll's length: receiving 2 rolls of 25 ft adds 50 ft to the shelf, and an RO charges per foot. <span class="tag">AutoHouse first</span></li>
+<li><b>Sold by the foot.</b> Bulk brake line and anything else off a roll can be counted and sold by the foot. Set the part's Sold as to Feet and enter the roll's length: receiving 2 rolls of 25 ft adds 50 ft to the shelf, and an RO charges per foot.</li>
 </ul>
 
 <h2>November 24, 2026</h2>
 <ul>
-<li><b>Fluid capacities the manual leaves out.</b> Owner's manuals often skip axle, transfer case, angle gear and some transmission capacities. Enter them once per platform from your own service information, with where they came from, in Settings → Shop-Verified Fluids. After someone else confirms an entry, the fluid lookup and Mnemos show it labelled Shop-verified. A figure the manual prints is never replaced: if yours disagrees, both show. Your entries stay in your shop. <span class="tag">AutoHouse first</span></li>
+<li><b>Fluid capacities the manual leaves out.</b> Owner's manuals often skip axle, transfer case, angle gear and some transmission capacities. Enter them once per platform from your own service information, with where they came from, in Settings → Shop-Verified Fluids. After someone else confirms an entry, the fluid lookup and Mnemos show it labelled Shop-verified. A figure the manual prints is never replaced: if yours disagrees, both show. Your entries stay in your shop.</li>
 </ul>
 
 <h2>November 21, 2026</h2>
 <ul>
-<li><b>See which explanations work, and fix the ones that don't.</b> A new Explanations report shows, for every service, how often it was approved when advisors recommended it in person, how it does on estimate links (opened, approved, or followed by a call), and flags the ones that need a look. Rewrite one yourself or have AI draft a rewrite from the numbers; each version's results are tracked separately. <span class="tag">AutoHouse first</span></li>
+<li><b>See which explanations work, and fix the ones that don't.</b> A new Explanations report shows, for every service, how often it was approved when advisors recommended it in person, how it does on estimate links (opened, approved, or followed by a call), and flags the ones that need a look. Rewrite one yourself or have AI draft a rewrite from the numbers; each version's results are tracked separately.</li>
 <li><b>Closed days to Google.</b> Connect your Google Business Profile once, and every holiday or day off you add shows on Google Search and Maps. <span class="tag">Coming soon</span></li>
-<li><b>Estimates before the car arrives.</b> Send a booked customer what their car is likely due for before the visit, with the reason for each item (last done, or no record). Prices are padded about 15% so the bill comes in lower, the customer approves up to that price or says it was already done elsewhere, and if a job ends up costing more the approval resets. <span class="tag">AutoHouse first</span></li>
-<li><b>Open recalls on the invoice.</b> A recall confirmed open on the car's VIN prints in a red box near the top of the invoice, and a badge reminds the advisor to mention it at pick-up. <span class="tag">AutoHouse first</span></li>
-<li><b>Check in from a phone without the QR code.</b> On a phone or tablet, an RO's Check in opens right there with one tap, instead of showing a QR code your own screen can't scan. <span class="tag">AutoHouse first</span></li>
-<li><b>Order stock from the catalog.</b> The parts catalog now opens from Parts Manager with no RO: pick a car, add parts, and they become a draft stock order for each vendor. New parts join your inventory when the order is received. <span class="tag">AutoHouse first</span></li>
-<li><b>Tidy up your canned jobs.</b> RO Engine finds what's messy in your canned jobs (mixed title styles, placeholder lines, duplicates, fluids without a unit) and suggests fixes. Nothing changes until you tick them and click Apply, and Undo puts everything back. <span class="tag">AutoHouse first</span></li>
-<li><b>AI title cleanup: one style, your words.</b> Service titles tidied by AI now come out in one consistent style, and the AI only rearranges your words. It never drops one or changes a size or year. <span class="tag">AutoHouse first</span></li>
-<li><b>Decal presets: a table, and delete asks first.</b> Oil-change decal presets are edited in a table, and deleting one asks first. <span class="tag">AutoHouse first</span></li>
-<li><b>Appearance and About: same layout.</b> Your personal settings and the subscription page now match the rest of Settings. <span class="tag">AutoHouse first</span></li>
-<li><b>Recycle Bin: a table per tab.</b> Deleted repair orders, customers and vehicles are tables showing when and by whom, with Restore on the row. <span class="tag">AutoHouse first</span></li>
-<li><b>Printers and Shop Screen: same layout.</b> Recent prints and TV screen links are tables like the rest of Settings. <span class="tag">AutoHouse first</span></li>
-<li><b>Vendor Preferences: click a row to edit it.</b> Vendor preferences are one table per kind of vehicle; click one to change it. <span class="tag">AutoHouse first</span></li>
-<li><b>Shop Profile: same layout.</b> Your shop's profile now matches the rest of Settings, with Save pinned while you work and the timezone in Shop Information. <span class="tag">AutoHouse first</span></li>
-<li><b>Phone Assistant: same layout.</b> The phone assistant's settings now match the rest of Settings, with Save pinned while you work, greeting lines and call types as tables, and a check before anything is deleted. <span class="tag">AutoHouse first</span></li>
+<li><b>Estimates before the car arrives.</b> Send a booked customer what their car is likely due for before the visit, with the reason for each item (last done, or no record). Prices are padded about 15% so the bill comes in lower, the customer approves up to that price or says it was already done elsewhere, and if a job ends up costing more the approval resets.</li>
+<li><b>Open recalls on the invoice.</b> A recall confirmed open on the car's VIN prints in a red box near the top of the invoice, and a badge reminds the advisor to mention it at pick-up.</li>
+<li><b>Check in from a phone without the QR code.</b> On a phone or tablet, an RO's Check in opens right there with one tap, instead of showing a QR code your own screen can't scan.</li>
+<li><b>Order stock from the catalog.</b> The parts catalog now opens from Parts Manager with no RO: pick a car, add parts, and they become a draft stock order for each vendor. New parts join your inventory when the order is received.</li>
+<li><b>Tidy up your canned jobs.</b> RO Engine finds what's messy in your canned jobs (mixed title styles, placeholder lines, duplicates, fluids without a unit) and suggests fixes. Nothing changes until you tick them and click Apply, and Undo puts everything back.</li>
+<li><b>AI title cleanup: one style, your words.</b> Service titles tidied by AI now come out in one consistent style, and the AI only rearranges your words. It never drops one or changes a size or year.</li>
+<li><b>Decal presets: a table, and delete asks first.</b> Oil-change decal presets are edited in a table, and deleting one asks first.</li>
+<li><b>Appearance and About: same layout.</b> Your personal settings and the subscription page now match the rest of Settings.</li>
+<li><b>Recycle Bin: a table per tab.</b> Deleted repair orders, customers and vehicles are tables showing when and by whom, with Restore on the row.</li>
+<li><b>Printers and Shop Screen: same layout.</b> Recent prints and TV screen links are tables like the rest of Settings.</li>
+<li><b>Vendor Preferences: click a row to edit it.</b> Vendor preferences are one table per kind of vehicle; click one to change it.</li>
+<li><b>Shop Profile: same layout.</b> Your shop's profile now matches the rest of Settings, with Save pinned while you work and the timezone in Shop Information.</li>
+<li><b>Phone Assistant: same layout.</b> The phone assistant's settings now match the rest of Settings, with Save pinned while you work, greeting lines and call types as tables, and a check before anything is deleted.</li>
 </ul>
 
 <h2>November 20, 2026</h2>
 <ul>
-<li><b>Roles: click a role to edit it.</b> Roles &amp; Permissions is a table like the other settings lists, and a greyed-out delete tells you why. <span class="tag">AutoHouse first</span></li>
-<li><b>Accounting: same layout.</b> QuickBooks settings now match the rest of Settings, with Save mapping pinned while you work and the sync log as a table. <span class="tag">AutoHouse first</span></li>
-<li><b>Customer Payments: same layout, and a tidy discount rate.</b> Payment methods are a table you click to change and drag to reorder, and the cash/check discount rate shows as you typed it. <span class="tag">AutoHouse first</span></li>
-<li><b>Markup, labor matrix, margins and inventory: same layout.</b> These settings pages now match the rest of Settings, with Save pinned at the bottom while you work. <span class="tag">AutoHouse first</span></li>
-<li><b>Scheduling rules, tidied.</b> Settings → Scheduling's rules now match the rest of Settings: grouped capacity rules with Save pinned while you work, tech roles and block times as tables, and deleting a block time asks first. <span class="tag">AutoHouse first</span></li>
-<li><b>See whether the estimate explanations work.</b> RO^e now notes when a customer opens "What is it?" on an estimate link and reads "What happens if you wait?", and a new report shows how often those readers approve, and whether they still call the shop. <span class="tag">AutoHouse first</span></li>
-<li><b>Search your canned jobs.</b> Settings → Canned Jobs has a search box that looks inside each job's parts and labor too, so a part number or "5W-30" finds every job that uses it. <span class="tag">AutoHouse first</span></li>
-<li><b>Vendors and Team are tables too.</b> Click a vendor or a person to edit them, drag the dots to put your preferred vendors in order; Make Preferred and Deactivate live in the ⋮ menu at the end of a vendor's row. <span class="tag">AutoHouse first</span></li>
-<li><b>Settings lists: click a row to edit it.</b> Labor Rates, Job States, Canned Jobs and Part Types are now tables like the Repair Orders list: click a row to edit it, drag the dots on the left to reorder, and delete sits at the end of the row. <span class="tag">AutoHouse first</span></li>
-<li><b>Settings: Online Booking, Messaging and Invoices &amp; Tax in the new layout.</b> One Save pinned to the bottom of each page tells you when something is unsaved, so a switch at the top no longer waits on a button three cards down. On Messaging the switches are split into Texts to customers and Texts to your team. <span class="tag">AutoHouse first</span></li>
+<li><b>Roles: click a role to edit it.</b> Roles &amp; Permissions is a table like the other settings lists, and a greyed-out delete tells you why.</li>
+<li><b>Accounting: same layout.</b> QuickBooks settings now match the rest of Settings, with Save mapping pinned while you work and the sync log as a table.</li>
+<li><b>Customer Payments: same layout, and a tidy discount rate.</b> Payment methods are a table you click to change and drag to reorder, and the cash/check discount rate shows as you typed it.</li>
+<li><b>Markup, labor matrix, margins and inventory: same layout.</b> These settings pages now match the rest of Settings, with Save pinned at the bottom while you work.</li>
+<li><b>Scheduling rules, tidied.</b> Settings → Scheduling's rules now match the rest of Settings: grouped capacity rules with Save pinned while you work, tech roles and block times as tables, and deleting a block time asks first.</li>
+<li><b>See whether the estimate explanations work.</b> RO^e now notes when a customer opens "What is it?" on an estimate link and reads "What happens if you wait?", and a new report shows how often those readers approve, and whether they still call the shop.</li>
+<li><b>Search your canned jobs.</b> Settings → Canned Jobs has a search box that looks inside each job's parts and labor too, so a part number or "5W-30" finds every job that uses it.</li>
+<li><b>Vendors and Team are tables too.</b> Click a vendor or a person to edit them, drag the dots to put your preferred vendors in order; Make Preferred and Deactivate live in the ⋮ menu at the end of a vendor's row.</li>
+<li><b>Settings lists: click a row to edit it.</b> Labor Rates, Job States, Canned Jobs and Part Types are now tables like the Repair Orders list: click a row to edit it, drag the dots on the left to reorder, and delete sits at the end of the row.</li>
+<li><b>Settings: Online Booking, Messaging and Invoices &amp; Tax in the new layout.</b> One Save pinned to the bottom of each page tells you when something is unsaved, so a switch at the top no longer waits on a button three cards down. On Messaging the switches are split into Texts to customers and Texts to your team.</li>
 </ul>
 
 <h2>November 19, 2026</h2>
 <ul>
-<li><b>The invoice goes out when it’s paid.</b> Emailing or texting the invoice has moved from Close invoice to Post payment. Once the amount pays the invoice off, a Send the invoice box sits above the button, so the customer’s copy says Paid. Prefer the old way? Settings → Invoicing → Sending the invoice → When the invoice is closed. <span class="tag">AutoHouse first</span></li>
-<li><b>A $0 RO can close.</b> A no-charge visit, like a diagnosis or an inspection where the customer declined the work, now closes once its jobs are complete and shows Paid. <span class="tag">AutoHouse first</span></li>
+<li><b>The invoice goes out when it’s paid.</b> Emailing or texting the invoice has moved from Close invoice to Post payment. Once the amount pays the invoice off, a Send the invoice box sits above the button, so the customer’s copy says Paid. Prefer the old way? Settings → Invoicing → Sending the invoice → When the invoice is closed.</li>
+<li><b>A $0 RO can close.</b> A no-charge visit, like a diagnosis or an inspection where the customer declined the work, now closes once its jobs are complete and shows Paid.</li>
 </ul>
 
 <h2>November 16, 2026</h2>
 <ul>
-<li><b>Receiving: type the PO or RO an invoice goes to.</b> When a scanned invoice doesn’t match a purchase order, the list of open POs is now a search box: type a PO number, a vendor or an RO number. Pick an RO and you can make its PO right there, even when the invoice is for parts that were never put on the RO. <span class="tag">AutoHouse first</span></li>
-<li><b>Techs see where the part is.</b> In the tech app, a job that uses parts from your stock now lists them under From the shelf: the part, how many, and its shelf location. No prices. <span class="tag">AutoHouse first</span></li>
-<li><b>Shelf location on the RO.</b> A part that comes from your stock now shows its shelf location right on the RO’s part line, so whoever pulls it knows where to look. For reference only: it never prints on the invoice. <span class="tag">AutoHouse first</span></li>
-<li><b>Reopen a cancelled purchase order.</b> Cancelled a PO and the part showed up anyway? Open the cancelled PO in Parts Manager and click Reopen PO. It goes back to Ordered with its original order date, its RO parts count as ordered again, and you can receive against it and file the vendor’s invoice as usual. <span class="tag">AutoHouse first</span></li>
+<li><b>Receiving: type the PO or RO an invoice goes to.</b> When a scanned invoice doesn’t match a purchase order, the list of open POs is now a search box: type a PO number, a vendor or an RO number. Pick an RO and you can make its PO right there, even when the invoice is for parts that were never put on the RO.</li>
+<li><b>Techs see where the part is.</b> In the tech app, a job that uses parts from your stock now lists them under From the shelf: the part, how many, and its shelf location. No prices.</li>
+<li><b>Shelf location on the RO.</b> A part that comes from your stock now shows its shelf location right on the RO’s part line, so whoever pulls it knows where to look. For reference only: it never prints on the invoice.</li>
+<li><b>Reopen a cancelled purchase order.</b> Cancelled a PO and the part showed up anyway? Open the cancelled PO in Parts Manager and click Reopen PO. It goes back to Ordered with its original order date, its RO parts count as ordered again, and you can receive against it and file the vendor’s invoice as usual.</li>
 </ul>
 
 <h2>November 14, 2026</h2>
 <ul>
-<li><b>Delete a duplicate intake photo.</b> Shot the odometer twice at check-in? Each photo under Intake Photos on the RO now has a small trash button. It asks first, and the Activity Log notes who deleted what. A closed invoice keeps its photos. <span class="tag">AutoHouse first</span></li>
+<li><b>Delete a duplicate intake photo.</b> Shot the odometer twice at check-in? Each photo under Intake Photos on the RO now has a small trash button. It asks first, and the Activity Log notes who deleted what. A closed invoice keeps its photos.</li>
 </ul>
 
 <h2>November 13, 2026</h2>
 <ul>
-<li><b>Print the invoice the way the customer gets it.</b> Print on the RO now opens a small menu: just the invoice, or the invoice with its tech notes, photos and recommendations, the same pages the Email button sends. Handy for checking what the customer will see before it goes. <span class="tag">AutoHouse first</span></li>
+<li><b>Print the invoice the way the customer gets it.</b> Print on the RO now opens a small menu: just the invoice, or the invoice with its tech notes, photos and recommendations, the same pages the Email button sends. Handy for checking what the customer will see before it goes.</li>
 </ul>
 
 <h2>November 12, 2026</h2>
 <ul>
-<li><b>Tech notes, photos and recommendations go to the customer.</b> Emailing an invoice now adds a “What we found” page to the PDF: each job’s tech notes and photos, then what we recommend next with its price. It’s a tick box in Close invoice and Send invoice. And in Send to customer, a Tech notes switch puts the notes and photos on the quote too, ready to edit before it goes. <span class="tag">AutoHouse first</span></li>
-<li><b>Text an estimate to another number on the account.</b> When a customer has more than one phone number, Send to customer lets you pick which one gets the text: a spouse, a fleet’s dispatcher. It starts on the primary, and the Activity Log says who it went to. <span class="tag">AutoHouse first</span></li>
+<li><b>Tech notes, photos and recommendations go to the customer.</b> Emailing an invoice now adds a “What we found” page to the PDF: each job’s tech notes and photos, then what we recommend next with its price. It’s a tick box in Close invoice and Send invoice. And in Send to customer, a Tech notes switch puts the notes and photos on the quote too, ready to edit before it goes.</li>
+<li><b>Text an estimate to another number on the account.</b> When a customer has more than one phone number, Send to customer lets you pick which one gets the text: a spouse, a fleet’s dispatcher. It starts on the primary, and the Activity Log says who it went to.</li>
 </ul>
 
 <h2>November 11, 2026</h2>
 <ul>
-<li><b>Scan a stack of invoices at once.</b> Scan a whole stack as one PDF and RO Engine splits it: each invoice becomes its own scan, read on its own, in Receiving and on the Invoices tab. A two-page invoice stays together. Before, only the first invoice in a stack was read. <span class="tag">AutoHouse first</span></li>
-<li><b>Mnemos sorts out mixed-up POs and invoices.</b> A PO that doesn’t match its invoice? Click Ask Mnemos on the PO, in Receiving’s Invoice vs PO, or on an invoice card. Mnemos compares them, says what’s off and offers the fix: merge a part listed twice, move an invoice to the right PO, settle a price. You approve each change first. <span class="tag">AutoHouse first</span></li>
-<li><b>Every scanned invoice in one place.</b> Parts Manager has an Invoices tab: every vendor invoice that’s been scanned, newest first, with what was read off it and an Open button for the scan. Search by vendor, invoice #, PO, RO, or any part number or description on it. Each card says where it went: the PO it was received on, still waiting to be received, or set aside. <span class="tag">AutoHouse first</span></li>
-<li><b>Fix a part that came in twice on a PO.</b> When a vendor bills a part under its own item number, receiving could add it as a second line, so a PO for 4 tires read 8. Open the PO, click Duplicate on the extra line and pick the line it duplicates. They become one line, with the invoice’s price and the vendor’s number kept, and the shelf count is put right. Works on received and reconciled POs too. Receiving now also spots the maker’s number in the invoice line’s description, so this happens less. <span class="tag">AutoHouse first</span></li>
-<li><b>Total up recommendations.</b> Walking a customer through their options? Tick the box on each recommendation and a totals card opens below them: parts, labor, shop supplies, sales tax and the total, plus what the whole RO comes to with them. Untick them all and it goes away. Ticking doesn’t approve or save anything. <span class="tag">AutoHouse first</span></li>
-<li><b>Put checklist steps in order.</b> In the canned job editor, drag a checklist step by its grip to move it. Put the multipoint in the order your techs walk the car, and every new RO lists the steps that way, on the RO and in the tech app. <span class="tag">AutoHouse first</span></li>
-<li><b>Call-backs: I’m on it, and fewer repeat desk calls.</b> Seen a call-back and calling them yourself? Click I’m on it on the Call-backs card, and the phone assistant won’t ring the desk about it. It stays on the card until you click Handled. The assistant also stops calling about callers it already put through to someone, and when the desk says it’s already handled, that caller’s other call-backs are cleared too. <span class="tag">AutoHouse first</span></li>
+<li><b>Scan a stack of invoices at once.</b> Scan a whole stack as one PDF and RO Engine splits it: each invoice becomes its own scan, read on its own, in Receiving and on the Invoices tab. A two-page invoice stays together. Before, only the first invoice in a stack was read.</li>
+<li><b>Mnemos sorts out mixed-up POs and invoices.</b> A PO that doesn’t match its invoice? Click Ask Mnemos on the PO, in Receiving’s Invoice vs PO, or on an invoice card. Mnemos compares them, says what’s off and offers the fix: merge a part listed twice, move an invoice to the right PO, settle a price. You approve each change first.</li>
+<li><b>Every scanned invoice in one place.</b> Parts Manager has an Invoices tab: every vendor invoice that’s been scanned, newest first, with what was read off it and an Open button for the scan. Search by vendor, invoice #, PO, RO, or any part number or description on it. Each card says where it went: the PO it was received on, still waiting to be received, or set aside.</li>
+<li><b>Fix a part that came in twice on a PO.</b> When a vendor bills a part under its own item number, receiving could add it as a second line, so a PO for 4 tires read 8. Open the PO, click Duplicate on the extra line and pick the line it duplicates. They become one line, with the invoice’s price and the vendor’s number kept, and the shelf count is put right. Works on received and reconciled POs too. Receiving now also spots the maker’s number in the invoice line’s description, so this happens less.</li>
+<li><b>Total up recommendations.</b> Walking a customer through their options? Tick the box on each recommendation and a totals card opens below them: parts, labor, shop supplies, sales tax and the total, plus what the whole RO comes to with them. Untick them all and it goes away. Ticking doesn’t approve or save anything.</li>
+<li><b>Put checklist steps in order.</b> In the canned job editor, drag a checklist step by its grip to move it. Put the multipoint in the order your techs walk the car, and every new RO lists the steps that way, on the RO and in the tech app.</li>
+<li><b>Call-backs: I’m on it, and fewer repeat desk calls.</b> Seen a call-back and calling them yourself? Click I’m on it on the Call-backs card, and the phone assistant won’t ring the desk about it. It stays on the card until you click Handled. The assistant also stops calling about callers it already put through to someone, and when the desk says it’s already handled, that caller’s other call-backs are cleared too.</li>
 </ul>
 
 <h2>November 10, 2026</h2>
@@ -184,99 +207,99 @@ Changes run at AutoHouse first. Anything tagged <span class="tag">AutoHouse firs
 <li><b>The invoice names the tech who did the work.</b> Closing an invoice hands the RO from whoever has it at the desk to the tech whose jobs carry the most hours, and that's the Technician on the invoice, in Tech hours and in the reports by technician. Only people with the new Does repair work permission (Technician and Owner by default) are credited with jobs.</li>
 <li><b>See the parts invoice from the RO.</b> Actions → Parts invoices shows the vendor's invoice for the RO's parts, the paper scanned or photographed when the parts came in. Works on closed ROs too.</li>
 <li><b>Every approval is on the RO's Activity,</b> the customer's and the advisor's, by service name, plus the invoice being closed, reopened or voided (with the reason), payments, jobs completed, discount changes and parts received. A price, quantity or labor time that changes on work the customer already approved is recorded too, before and after.</li>
-<li><b>Scan invoices at the counter.</b> Put a stack of vendor invoices in the scanner and press its button. ROe Print on that PC sends each scan to RO Engine, where it's read, matched to its PO, and waits in Receiving → Scanned invoices for you to check and receive. Works with any scanner that saves PDFs to a folder. <span class="tag">AutoHouse first</span></li>
+<li><b>Scan invoices at the counter.</b> Put a stack of vendor invoices in the scanner and press its button. ROe Print on that PC sends each scan to RO Engine, where it's read, matched to its PO, and waits in Receiving → Scanned invoices for you to check and receive. Works with any scanner that saves PDFs to a folder.</li>
 <li><b>Sort the Hours manager tables.</b> Click a column on the Timesheet, Tech pay or Payroll table to sort, again to reverse. Clock In and Clock Out sort by time of day.</li>
 <li><b>Any canned job can have a checklist.</b> A brake service or a battery replacement carries its check steps, and the tech gets them on the RO. Jobs brought over from ShopWare get their inspections back as a checklist.</li>
-<li><b>Add a check-in photo after the job has started.</b> Add photo on the RO's Intake Photos, labeled by what it shows. Checking a car in again no longer moves a job that's under way back to Checked In. <span class="tag">AutoHouse first</span></li>
-<li><b>Postpone an appointment without a new date.</b> Customer wants to put it off but doesn't know when? Clear the Arrival time on the RO. It comes off the Schedule, the RO and its estimate stay under Estimates, and the RO's Activity notes when it was booked for. Cleared it by mistake? Undo puts it right back. Set a new Arrival when they call back. <span class="tag">AutoHouse first</span></li>
+<li><b>Add a check-in photo after the job has started.</b> Add photo on the RO's Intake Photos, labeled by what it shows. Checking a car in again no longer moves a job that's under way back to Checked In.</li>
+<li><b>Postpone an appointment without a new date.</b> Customer wants to put it off but doesn't know when? Clear the Arrival time on the RO. It comes off the Schedule, the RO and its estimate stay under Estimates, and the RO's Activity notes when it was booked for. Cleared it by mistake? Undo puts it right back. Set a new Arrival when they call back.</li>
 </ul>
 
 <h2>November 7, 2026</h2>
 <ul>
-<li><b>Scan a whole shelf without stopping.</b> For an inventory count, the parts scanner has a Continuous mode: the camera stays open, and as you turn each box it keeps the sides by itself once you hold one still. Set the count with big + and − buttons, tap Next item, and keep going while everything uploads in the background. The photos are saved to be read later; stock doesn't change yet. <span class="tag">AutoHouse first</span></li>
+<li><b>Scan a whole shelf without stopping.</b> For an inventory count, the parts scanner has a Continuous mode: the camera stays open, and as you turn each box it keeps the sides by itself once you hold one still. Set the count with big + and − buttons, tap Next item, and keep going while everything uploads in the background. The photos are saved to be read later; stock doesn't change yet.</li>
 </ul>
 
 <h2>November 6, 2026</h2>
 <ul>
-<li><b>Phone orders get their PO first; stock POs are easy to read out.</b> For a phone or counter order on an RO, Order Parts makes the PO while you're on the call, with each part's number, quantity and cost, and shows the number to give the counter. Stock POs have short numbers like 26-45-03 (year, week, then the PO's place that week). When the vendor's invoice comes in and a price differs, reconciling it corrects the part's cost on the RO too while the invoice is open; the customer's price doesn't change. <span class="tag">AutoHouse first</span></li>
-<li><b>Repair recommendations come back on the next visit.</b> A repair recommendation the customer didn't do, declined ones included, now comes back on the car's next RO, the way maintenance ones always have. <span class="tag">AutoHouse first</span></li>
-<li><b>Every-RO jobs on online and phone bookings.</b> The jobs a shop adds to every RO, like a courtesy multipoint inspection, now go on ROs booked online and by the phone assistant too, the same as ones made at the counter. <span class="tag">AutoHouse first</span></li>
-<li><b>Mark a conversation as read.</b> In Communications, a customer's text that was handled another way, like a call back, can be marked read: it stops showing as waiting on the shop but stays in the inbox, and the customer's next message makes it waiting again. <span class="tag">AutoHouse first</span></li>
-<li><b>RO Financials.</b> A $ next to every RO's total turns green, yellow or red by how much the job makes, against margin targets each shop sets. Click it for the gross margin, profit per billed hour, what labor, parts and sublet sold for and cost, and a warning when a part has no cost entered. Owners can include what the techs are paid. <span class="tag">AutoHouse first</span></li>
-<li><b>Did you know? A daily tip from Mnemos.</b> Once a day on the dashboard, Mnemos opens with a short tip about something RO Engine can do, with a link to it and a "Tell me more" that asks Mnemos. Tips match what each person's login can use, and can be turned off. <span class="tag">AutoHouse first</span></li>
+<li><b>Phone orders get their PO first; stock POs are easy to read out.</b> For a phone or counter order on an RO, Order Parts makes the PO while you're on the call, with each part's number, quantity and cost, and shows the number to give the counter. Stock POs have short numbers like 26-45-03 (year, week, then the PO's place that week). When the vendor's invoice comes in and a price differs, reconciling it corrects the part's cost on the RO too while the invoice is open; the customer's price doesn't change.</li>
+<li><b>Repair recommendations come back on the next visit.</b> A repair recommendation the customer didn't do, declined ones included, now comes back on the car's next RO, the way maintenance ones always have.</li>
+<li><b>Every-RO jobs on online and phone bookings.</b> The jobs a shop adds to every RO, like a courtesy multipoint inspection, now go on ROs booked online and by the phone assistant too, the same as ones made at the counter.</li>
+<li><b>Mark a conversation as read.</b> In Communications, a customer's text that was handled another way, like a call back, can be marked read: it stops showing as waiting on the shop but stays in the inbox, and the customer's next message makes it waiting again.</li>
+<li><b>RO Financials.</b> A $ next to every RO's total turns green, yellow or red by how much the job makes, against margin targets each shop sets. Click it for the gross margin, profit per billed hour, what labor, parts and sublet sold for and cost, and a warning when a part has no cost entered. Owners can include what the techs are paid.</li>
+<li><b>Did you know? A daily tip from Mnemos.</b> Once a day on the dashboard, Mnemos opens with a short tip about something RO Engine can do, with a link to it and a "Tell me more" that asks Mnemos. Tips match what each person's login can use, and can be turned off.</li>
 </ul>
 
 <h2>November 5, 2026</h2>
 <ul>
-<li><b>Live activity shows estimate answers.</b> When a customer sends their answers on an estimate, the dashboard's Live activity says so ("approved $408 · 3/3", in bold). Lines are shorter and one line each, so more fit; point at one to read it all. <span class="tag">AutoHouse first</span></li>
-<li><b>Job board: job weight and one-line cards.</b> Each job on the dashboard board has a color for how big it is, from its sold labor hours: green light, amber medium, red heavy. "Collapse all" shows every job on one line and stacks the columns in rows, so everyone fits on screen. The hour lines are a shop setting. <span class="tag">AutoHouse first</span></li>
-<li><b>Zoom in on photos.</b> Open any photo on an RO full screen and use the zoom bar (+, −, Fit), the mouse wheel, a double-click or a pinch; drag to look around. Good for a part number, a tire date code or where a leak starts. <span class="tag">AutoHouse first</span></li>
-<li><b>More than one phone number per customer.</b> Add up to 10 numbers to a customer, each with an optional label ("Dispatch", "Randy's cell"). Handy for fleets and businesses. The first number is the primary, and calls and texts go to it. On the RO, the customer card shows the primary with a +2; point at it to see the others. <span class="tag">AutoHouse first</span></li>
-<li><b>Mnemos cards say exactly what Approve will do.</b> When Mnemos prepares something that needs your OK, the card has an "Approve will:" line worked out from the request itself, for example "Deletes customer (id 12)", with deletes in red. If it doesn't match what Mnemos said, Dismiss it. <span class="tag">AutoHouse first</span></li>
+<li><b>Live activity shows estimate answers.</b> When a customer sends their answers on an estimate, the dashboard's Live activity says so ("approved $408 · 3/3", in bold). Lines are shorter and one line each, so more fit; point at one to read it all.</li>
+<li><b>Job board: job weight and one-line cards.</b> Each job on the dashboard board has a color for how big it is, from its sold labor hours: green light, amber medium, red heavy. "Collapse all" shows every job on one line and stacks the columns in rows, so everyone fits on screen. The hour lines are a shop setting.</li>
+<li><b>Zoom in on photos.</b> Open any photo on an RO full screen and use the zoom bar (+, −, Fit), the mouse wheel, a double-click or a pinch; drag to look around. Good for a part number, a tire date code or where a leak starts.</li>
+<li><b>More than one phone number per customer.</b> Add up to 10 numbers to a customer, each with an optional label ("Dispatch", "Randy's cell"). Handy for fleets and businesses. The first number is the primary, and calls and texts go to it. On the RO, the customer card shows the primary with a +2; point at it to see the others.</li>
+<li><b>Mnemos cards say exactly what Approve will do.</b> When Mnemos prepares something that needs your OK, the card has an "Approve will:" line worked out from the request itself, for example "Deletes customer (id 12)", with deletes in red. If it doesn't match what Mnemos said, Dismiss it.</li>
 </ul>
 
 <h2>November 4, 2026</h2>
 <ul>
-<li><b>Tax ticks work both ways; alerts follow permissions.</b> Ticking Labor taxable (or Parts taxable) on a service now taxes it even when your shop doesn't normally tax labor. Call-back, customer text and estimate alerts go to everyone with the Text &amp; email customers permission, so a front-desk role of your own gets them too. <span class="tag">AutoHouse first</span></li>
-<li><b>Safer online pay, steadier parts carts.</b> A customer's pay page closes as soon as you reopen or void the invoice, so it can't charge the old amount, and there's one pay page at a time, so nobody pays twice. The same part bought from two stores in a PartsTech cart is one RO line for the total. Someone who opened their visits from an invoice link signs in with their phone or email before changing it. <span class="tag">AutoHouse first</span></li>
-<li><b>Printing from dark mode: white margins.</b> Invoices printed while the app was in dark mode came out with black margins. Printouts now always come out on plain white, on paper and as a PDF. <span class="tag">AutoHouse first</span></li>
-<li><b>Today on the Sales summary.</b> The Sales summary stays at the top of Reports with a Today line: what you've collected, split by payment type, and the work closed today including tax, kept up to date while the page is open. Today and Yesterday are in the range menu too. <span class="tag">AutoHouse first</span></li>
-<li><b>Put the reports board in your order.</b> Arrange board lists the pinned reports: drag one, or use Move to top and the arrows, and the board changes for everyone in the shop. A report you pin goes to the bottom until you move it. <span class="tag">AutoHouse first</span></li>
-<li><b>Canned jobs charge sales tax on labor again.</b> A canned job's labor was going on as not taxable, so an estimate built from one only taxed the shop supplies. Canned-job labor and parts now follow your Labor taxable and Parts taxable settings, like every other line. <span class="tag">AutoHouse first</span></li>
+<li><b>Tax ticks work both ways; alerts follow permissions.</b> Ticking Labor taxable (or Parts taxable) on a service now taxes it even when your shop doesn't normally tax labor. Call-back, customer text and estimate alerts go to everyone with the Text &amp; email customers permission, so a front-desk role of your own gets them too.</li>
+<li><b>Safer online pay, steadier parts carts.</b> A customer's pay page closes as soon as you reopen or void the invoice, so it can't charge the old amount, and there's one pay page at a time, so nobody pays twice. The same part bought from two stores in a PartsTech cart is one RO line for the total. Someone who opened their visits from an invoice link signs in with their phone or email before changing it.</li>
+<li><b>Printing from dark mode: white margins.</b> Invoices printed while the app was in dark mode came out with black margins. Printouts now always come out on plain white, on paper and as a PDF.</li>
+<li><b>Today on the Sales summary.</b> The Sales summary stays at the top of Reports with a Today line: what you've collected, split by payment type, and the work closed today including tax, kept up to date while the page is open. Today and Yesterday are in the range menu too.</li>
+<li><b>Put the reports board in your order.</b> Arrange board lists the pinned reports: drag one, or use Move to top and the arrows, and the board changes for everyone in the shop. A report you pin goes to the bottom until you move it.</li>
+<li><b>Canned jobs charge sales tax on labor again.</b> A canned job's labor was going on as not taxable, so an estimate built from one only taxed the shop supplies. Canned-job labor and parts now follow your Labor taxable and Parts taxable settings, like every other line.</li>
 </ul>
 
 <h2>November 3, 2026</h2>
 <ul>
 <li><b>A forgotten clock-out no longer locks the time clock.</b> Clock in the next day as usual: a shift left open more than 18 hours is saved at 0 hours with a note, so it never pays as one giant shift, and a manager sets the real time. The menu always shows the status that Clock in and Clock out will act on, and the Hours page won't let a shift be added on top of another one.</li>
 <li><b>The booking page opens ready.</b> Your shop's header and service menu are on the page the moment it loads, so nothing pops in or jumps around while a customer's phone catches up.</li>
-<li><b>A Notes tab on every repair order.</b> Next to Texts and Activity: the car's notes and the customer's notes, which follow them onto every RO, and this RO's own working notes, which the customer never sees. Write down the wheel lock key, the extended warranty and its contract number, or a credit owed, and it's there next visit for the advisor and, for the car's notes, the technician too. When a car or customer has notes, their card shows the first line in yellow. Each note shows who changed it last, and if two people edit at once, nobody's words get silently overwritten. <span class="tag">AutoHouse first</span></li>
-<li><b>Moving from ShopWare brings the details too.</b> Besides repair orders and stock, the import brings ShopWare's customer and vehicle notes, every phone number on a customer with whose number it is ("Randy", "Sarah"), and each car's engine code, build month, drivetrain and registration month. It only fills blanks, so nothing you've typed is replaced. <span class="tag">AutoHouse first</span></li>
-<li><b>Estimate one finding, not the whole inspection.</b> Each inspection item has a Create estimate button. The repair starts with just that item's notes and photos, and the customer sees what was found and the proposed repair as one item. <span class="tag">AutoHouse first</span></li>
-<li><b>One Add Service picker everywhere.</b> Past services, canned jobs or build from scratch, the same picker adds a service, a repair recommendation, a maintenance recommendation, an estimate from a finding, and the services in the New RO wizard. Add several, then Done. <span class="tag">AutoHouse first</span></li>
-<li><b>Receive what came, reconcile later.</b> When the vendor sends a box of 12 instead of the 10 you ordered, or the price changed, receiving records what arrived and flags the purchase order instead of stopping you. Needs reconciling lists them at the desk: accept the invoice and the PO and stock cost follow it. <span class="tag">AutoHouse first</span></li>
-<li><b>Receiving on your phone, and the invoice kept.</b> Scan the QR beside Scan Invoice and receiving opens on your phone, on the same PO, so you can count the boxes where they are. Every scanned invoice is filed on its purchase order as a small black-and-white copy, with a thumbnail you can open. <span class="tag">AutoHouse first</span></li>
-<li><b>Check-in that fits real cars.</b> The check-in list now shows cars due in the next days as well as the past ones, so a car dropped off early is there. For a car with no plate or an odometer that won't light up, say so and check it in anyway. The phone camera opens unzoomed and you can switch lenses. A VIN read at check-in now corrects a wrong year typed at booking. <span class="tag">AutoHouse first</span></li>
-<li><b>Add a vehicle without a VIN.</b> Year, make and model are enough; the VIN can come later from check-in or the OBD scan. <span class="tag">AutoHouse first</span></li>
-<li><b>A bigger box for texting customers.</b> Four lines to start, drag to make it taller, an emoji button, and a count that tells you when a long message, or one with an emoji, goes out as more than one text. <span class="tag">AutoHouse first</span></li>
-<li><b>Job time logging is your choice.</b> In Settings, settling time when a job finishes can be required or optional. Anyone not clocked in sees a small "Not clocked in" tab at the top with a Clock in button, not a pop-up. <span class="tag">AutoHouse first</span></li>
-<li><b>Mnemos changes show at once.</b> Approve a change Mnemos suggested and the repair order updates on the spot, no reload. Mnemos can also put an RO's services in order in one step. <span class="tag">AutoHouse first</span></li>
+<li><b>A Notes tab on every repair order.</b> Next to Texts and Activity: the car's notes and the customer's notes, which follow them onto every RO, and this RO's own working notes, which the customer never sees. Write down the wheel lock key, the extended warranty and its contract number, or a credit owed, and it's there next visit for the advisor and, for the car's notes, the technician too. When a car or customer has notes, their card shows the first line in yellow. Each note shows who changed it last, and if two people edit at once, nobody's words get silently overwritten.</li>
+<li><b>Moving from ShopWare brings the details too.</b> Besides repair orders and stock, the import brings ShopWare's customer and vehicle notes, every phone number on a customer with whose number it is ("Randy", "Sarah"), and each car's engine code, build month, drivetrain and registration month. It only fills blanks, so nothing you've typed is replaced.</li>
+<li><b>Estimate one finding, not the whole inspection.</b> Each inspection item has a Create estimate button. The repair starts with just that item's notes and photos, and the customer sees what was found and the proposed repair as one item.</li>
+<li><b>One Add Service picker everywhere.</b> Past services, canned jobs or build from scratch, the same picker adds a service, a repair recommendation, a maintenance recommendation, an estimate from a finding, and the services in the New RO wizard. Add several, then Done.</li>
+<li><b>Receive what came, reconcile later.</b> When the vendor sends a box of 12 instead of the 10 you ordered, or the price changed, receiving records what arrived and flags the purchase order instead of stopping you. Needs reconciling lists them at the desk: accept the invoice and the PO and stock cost follow it.</li>
+<li><b>Receiving on your phone, and the invoice kept.</b> Scan the QR beside Scan Invoice and receiving opens on your phone, on the same PO, so you can count the boxes where they are. Every scanned invoice is filed on its purchase order as a small black-and-white copy, with a thumbnail you can open.</li>
+<li><b>Check-in that fits real cars.</b> The check-in list now shows cars due in the next days as well as the past ones, so a car dropped off early is there. For a car with no plate or an odometer that won't light up, say so and check it in anyway. The phone camera opens unzoomed and you can switch lenses. A VIN read at check-in now corrects a wrong year typed at booking.</li>
+<li><b>Add a vehicle without a VIN.</b> Year, make and model are enough; the VIN can come later from check-in or the OBD scan.</li>
+<li><b>A bigger box for texting customers.</b> Four lines to start, drag to make it taller, an emoji button, and a count that tells you when a long message, or one with an emoji, goes out as more than one text.</li>
+<li><b>Job time logging is your choice.</b> In Settings, settling time when a job finishes can be required or optional. Anyone not clocked in sees a small "Not clocked in" tab at the top with a Clock in button, not a pop-up.</li>
+<li><b>Mnemos changes show at once.</b> Approve a change Mnemos suggested and the repair order updates on the spot, no reload. Mnemos can also put an RO's services in order in one step.</li>
 </ul>
 
 <h2>November 2, 2026</h2>
 <ul>
-<li><b>Labor rate history report.</b> Reports has a Labor rate history: when each hourly rate became your main rate, the first repair order at it, and the other rates you use, read from every labor line you've charged, imported history included. Your old system probably never kept a record of rate changes; this rebuilds one. It's under More reports. <span class="tag">AutoHouse first</span></li>
+<li><b>Labor rate history report.</b> Reports has a Labor rate history: when each hourly rate became your main rate, the first repair order at it, and the other rates you use, read from every labor line you've charged, imported history included. Your old system probably never kept a record of rate changes; this rebuilds one. It's under More reports.</li>
 </ul>
 
 <h2>November 1, 2026</h2>
 <ul>
 <li><b>RO Engine 1.0.</b> AutoHouse Automotive moved off ShopWare tonight and runs its whole shop on RO Engine from tomorrow: every repair order back to 2013, customers, texting consent and opt-outs, open jobs with their technicians, and the shelf.</li>
-<li><b>Moving from ShopWare brings your stock.</b> The import now brings every item you stock with its count, cost, price, location and minimum, plus ShopWare's tags as cross-reference numbers and barcodes, so a search or a shelf scan finds a part by any of its numbers. Parts that were only ever on repair orders stay in the history, not in stock. Until someone counts an item on the shelf, its count is marked "ShopWare count, not checked", and Mnemos tells you to look before promising it. <span class="tag">AutoHouse first</span></li>
-<li><b>The phone assistant can ring the desk about a waiting call-back.</b> Turn on Call-back escalation in Settings → Phone Assistant: a call-back nobody has handled after 15 open minutes makes the desk phone ring, and the assistant says who called, about which car and why. Say you've got it and it's marked handled. If nobody answers it tries once more, then alerts Owners and Managers and texts your call-back list. Open hours only, off until you turn it on. <span class="tag">AutoHouse first</span></li>
-<li><b>See RO Engine the way a technician does.</b> Click your name → View as Technician (or any role): the same buttons, prices hidden where they're hidden, read-only, with Exit at the top. Technicians no longer see send, close or void buttons they can't use. <span class="tag">AutoHouse first</span></li>
-<li><b>PAID only after a payment.</b> A $0 repair order with nothing paid is no longer marked PAID. <span class="tag">AutoHouse first</span></li>
-<li><b>Customers pay by card from a text.</b> Connect your shop's own Stripe account in Settings → Customer Payments, and every closed invoice's link gets a Pay button. Text payment link and Email payment link sit in the RO's Summary once every job is done and the invoice is closed. The customer pays from their phone, and the payment records itself on the RO. The money goes straight to your Stripe account; RO Engine takes no cut. Nothing payable shows until Stripe has finished verifying your shop. <span class="tag">AutoHouse first</span></li>
-<li><b>A receipt after every online payment.</b> The customer gets an email with the paid invoice attached and, if they've agreed to texts, a short text with a link to all their invoices. <span class="tag">AutoHouse first</span></li>
-<li><b>Money settings, easier to find.</b> RO Engine Subscription is what you pay us (was Billing). Invoices &amp; Tax holds RO numbering, tax and shop supplies (was Invoicing). Customer Payments puts your payment methods, the cash/check discount and online payments on one page. Old links still work. <span class="tag">AutoHouse first</span></li>
+<li><b>Moving from ShopWare brings your stock.</b> The import now brings every item you stock with its count, cost, price, location and minimum, plus ShopWare's tags as cross-reference numbers and barcodes, so a search or a shelf scan finds a part by any of its numbers. Parts that were only ever on repair orders stay in the history, not in stock. Until someone counts an item on the shelf, its count is marked "ShopWare count, not checked", and Mnemos tells you to look before promising it.</li>
+<li><b>The phone assistant can ring the desk about a waiting call-back.</b> Turn on Call-back escalation in Settings → Phone Assistant: a call-back nobody has handled after 15 open minutes makes the desk phone ring, and the assistant says who called, about which car and why. Say you've got it and it's marked handled. If nobody answers it tries once more, then alerts Owners and Managers and texts your call-back list. Open hours only, off until you turn it on.</li>
+<li><b>See RO Engine the way a technician does.</b> Click your name → View as Technician (or any role): the same buttons, prices hidden where they're hidden, read-only, with Exit at the top. Technicians no longer see send, close or void buttons they can't use.</li>
+<li><b>PAID only after a payment.</b> A $0 repair order with nothing paid is no longer marked PAID.</li>
+<li><b>Customers pay by card from a text.</b> Connect your shop's own Stripe account in Settings → Customer Payments, and every closed invoice's link gets a Pay button. Text payment link and Email payment link sit in the RO's Summary once every job is done and the invoice is closed. The customer pays from their phone, and the payment records itself on the RO. The money goes straight to your Stripe account; RO Engine takes no cut. Nothing payable shows until Stripe has finished verifying your shop.</li>
+<li><b>A receipt after every online payment.</b> The customer gets an email with the paid invoice attached and, if they've agreed to texts, a short text with a link to all their invoices.</li>
+<li><b>Money settings, easier to find.</b> RO Engine Subscription is what you pay us (was Billing). Invoices &amp; Tax holds RO numbering, tax and shop supplies (was Invoicing). Customer Payments puts your payment methods, the cash/check discount and online payments on one page. Old links still work.</li>
 </ul>
 
 <h2>October 31, 2026</h2>
 <ul>
-<li><b>Check-in reads everything the photos show.</b> The door label gives the VIN, build date and tire size. The plate gives the plate, the state, the registration sticker's month and the paint color. The vehicle card shows the registration date beside the plate, in red once it has passed, and you can set it in Edit Vehicle. <span class="tag">AutoHouse first</span></li>
-<li><b>Check-in photos show on the open RO right away,</b> each labeled by what it shows: door jamb, odometer, plate, exterior. No reload. <span class="tag">AutoHouse first</span></li>
-<li><b>A car checked in from the phone is spelled "Toyota", not "TOYOTA".</b> <span class="tag">AutoHouse first</span></li>
-<li><b>A calmer, roomier RO page.</b> Service cards are shorter, with one settings row, a one-line description that grows as you type, and the service total on a plain line instead of a navy bar. Parts and labor get column heads once instead of labels on every row. Every amount uses the same font, and the cards are evenly spaced. A discount you haven't given shows as a grey $0.00 you can click, not a red one. Void invoice and Delete RO moved into the Actions menu. <span class="tag">AutoHouse first</span></li>
+<li><b>Check-in reads everything the photos show.</b> The door label gives the VIN, build date and tire size. The plate gives the plate, the state, the registration sticker's month and the paint color. The vehicle card shows the registration date beside the plate, in red once it has passed, and you can set it in Edit Vehicle.</li>
+<li><b>Check-in photos show on the open RO right away,</b> each labeled by what it shows: door jamb, odometer, plate, exterior. No reload.</li>
+<li><b>A car checked in from the phone is spelled "Toyota", not "TOYOTA".</b></li>
+<li><b>A calmer, roomier RO page.</b> Service cards are shorter, with one settings row, a one-line description that grows as you type, and the service total on a plain line instead of a navy bar. Parts and labor get column heads once instead of labels on every row. Every amount uses the same font, and the cards are evenly spaced. A discount you haven't given shows as a grey $0.00 you can click, not a red one. Void invoice and Delete RO moved into the Actions menu.</li>
 </ul>
 
 <h2>October 29, 2026</h2>
 <ul>
-<li><b>My day.</b> Your day as blocks on an hour rail, from the tech app menu or the menu under your name. Jobs far over book are outlined in orange. Tap one, drag to how long it really took (or Keep book), tap where the rest went: another job on the same RO, Lunch, or something else. A lunch in the middle of a job comes out without touching either side. <span class="tag">AutoHouse first</span></li>
-<li><b>Settle your time when you finish a job.</b> Marking a job complete or sending it to the advisor shows your clocked time against book on every labor line, already filled in. Usually it's one tap. A line done along with another one is recorded as 0 under it, so we learn which jobs overlap. <span class="tag">AutoHouse first</span></li>
-<li><b>Clocking out while you're still on a job asks first,</b> with a way to fix the time. <span class="tag">AutoHouse first</span></li>
-<li><b>Job clock exceptions and a morning digest.</b> Jobs far over book, techs clocked in with little job time, clocks left on overnight, finished work never settled. They show on Hours and in a 6 AM email to whoever runs the floor. You set the thresholds. <span class="tag">AutoHouse first</span></li>
-<li><b>One address box.</b> Start typing and pick Google's suggestion: "202 N Redbud Ave, West Fork, AR 72774". City, state and ZIP still land where invoices and emails need them. <span class="tag">AutoHouse first</span></li>
-<li><b>Phone numbers format as you type,</b> (479) 301-2880, everywhere you enter one. A pasted +1 number comes out right. <span class="tag">AutoHouse first</span></li>
-<li><b>Shorter Settings pages.</b> Cards you set once fold to one line that shows what's set. Save buttons stay off until you've actually changed something. Opening a dropdown no longer nudges the page sideways. <span class="tag">AutoHouse first</span></li>
-<li><b>Decals and invoices show this visit's mileage,</b> not the highest mileage the car ever had. One mistyped reading from an old visit no longer follows the car around. <span class="tag">AutoHouse first</span></li>
+<li><b>My day.</b> Your day as blocks on an hour rail, from the tech app menu or the menu under your name. Jobs far over book are outlined in orange. Tap one, drag to how long it really took (or Keep book), tap where the rest went: another job on the same RO, Lunch, or something else. A lunch in the middle of a job comes out without touching either side.</li>
+<li><b>Settle your time when you finish a job.</b> Marking a job complete or sending it to the advisor shows your clocked time against book on every labor line, already filled in. Usually it's one tap. A line done along with another one is recorded as 0 under it, so we learn which jobs overlap.</li>
+<li><b>Clocking out while you're still on a job asks first,</b> with a way to fix the time.</li>
+<li><b>Job clock exceptions and a morning digest.</b> Jobs far over book, techs clocked in with little job time, clocks left on overnight, finished work never settled. They show on Hours and in a 6 AM email to whoever runs the floor. You set the thresholds.</li>
+<li><b>One address box.</b> Start typing and pick Google's suggestion: "202 N Redbud Ave, West Fork, AR 72774". City, state and ZIP still land where invoices and emails need them.</li>
+<li><b>Phone numbers format as you type,</b> (479) 301-2880, everywhere you enter one. A pasted +1 number comes out right.</li>
+<li><b>Shorter Settings pages.</b> Cards you set once fold to one line that shows what's set. Save buttons stay off until you've actually changed something. Opening a dropdown no longer nudges the page sideways.</li>
+<li><b>Decals and invoices show this visit's mileage,</b> not the highest mileage the car ever had. One mistyped reading from an old visit no longer follows the car around.</li>
 </ul>
 
 <h2>October 28, 2026</h2>
@@ -328,25 +351,25 @@ Changes run at AutoHouse first. Anything tagged <span class="tag">AutoHouse firs
 
 <h2>October 20, 2026</h2>
 <ul>
-<li><b>Labor matrix.</b> Set a multiplier by job size and a price by hours. It only touches estimated labor times; hours an advisor types are left alone. Estimated times over an hour round up to the next half hour, so 1.1 becomes 1.5. <span class="tag">AutoHouse first</span></li>
-<li><b>Taxable boxes on every service.</b> Tick parts, labor, or both. Customers can be marked tax exempt. <span class="tag">AutoHouse first</span></li>
-<li><b>Closed means closed.</b> An invoice can't close until every job is marked complete and the mileage out is in. A job that isn't getting done moves to recommendations instead of quietly dropping off. Once it's closed, every field is greyed out and an edit attempt tells you why. <span class="tag">AutoHouse first</span></li>
-<li><b>Clocking on a job makes it yours.</b> If nobody has it, it's yours. If someone else has it, you're asked: take it and clock on, or just clock on. If it moves, whoever had it gets a push alert. <span class="tag">AutoHouse first</span></li>
-<li><b>Count stock with the fluid scanner.</b> Scan a barcode, see what's on the shelf and what's spoken for on open ROs, tap in the count, scan the next one. Works with a handheld scanner too. <span class="tag">AutoHouse first</span></li>
-<li><b>Settings by role.</b> Shop settings are Owner only; workflow settings are Manager and Owner. <span class="tag">AutoHouse first</span></li>
+<li><b>Labor matrix.</b> Set a multiplier by job size and a price by hours. It only touches estimated labor times; hours an advisor types are left alone. Estimated times over an hour round up to the next half hour, so 1.1 becomes 1.5.</li>
+<li><b>Taxable boxes on every service.</b> Tick parts, labor, or both. Customers can be marked tax exempt.</li>
+<li><b>Closed means closed.</b> An invoice can't close until every job is marked complete and the mileage out is in. A job that isn't getting done moves to recommendations instead of quietly dropping off. Once it's closed, every field is greyed out and an edit attempt tells you why.</li>
+<li><b>Clocking on a job makes it yours.</b> If nobody has it, it's yours. If someone else has it, you're asked: take it and clock on, or just clock on. If it moves, whoever had it gets a push alert.</li>
+<li><b>Count stock with the fluid scanner.</b> Scan a barcode, see what's on the shelf and what's spoken for on open ROs, tap in the count, scan the next one. Works with a handheld scanner too.</li>
+<li><b>Settings by role.</b> Shop settings are Owner only; workflow settings are Manager and Owner.</li>
 </ul>
 
 <h2>October 19, 2026</h2>
 <ul>
-<li><b>Mnemos drafts labor times with our own AI estimator.</b> The advisor sets the final hours. <span class="tag">AutoHouse first</span></li>
-<li><b>Mnemos shops for parts when it writes a service:</b> SSF, O'Reilly, AutoZone and NAPA, through the RO Engine Parts extension and your own logins. <span class="tag">AutoHouse first</span></li>
-<li><b>Change the vehicle on an RO.</b> A misclick in the vehicle picker can be undone. An RO with no vehicle lists the customer's cars, or adds a new one. <span class="tag">AutoHouse first</span></li>
-<li><b>Move to Maintenance Recs or Repair Recs</b> from any service's menu. <span class="tag">AutoHouse first</span></li>
-<li><b>RO numbers in the Communications inbox</b> open that RO. <span class="tag">AutoHouse first</span></li>
-<li><b>Dates no longer jump to tomorrow in the evening.</b> Each shop runs on its own time zone. <span class="tag">AutoHouse first</span></li>
-<li><b>The AI phone finds the caller's car without the year.</b> <span class="tag">AutoHouse first</span></li>
-<li><b>"Take more photos"</b> after sending check-in photos from a phone. <span class="tag">AutoHouse first</span></li>
-<li><b>Text consent from online booking is saved with the exact wording</b> the customer agreed to. <span class="tag">AutoHouse first</span></li>
+<li><b>Mnemos drafts labor times with our own AI estimator.</b> The advisor sets the final hours.</li>
+<li><b>Mnemos shops for parts when it writes a service:</b> SSF, O'Reilly, AutoZone and NAPA, through the RO Engine Parts extension and your own logins.</li>
+<li><b>Change the vehicle on an RO.</b> A misclick in the vehicle picker can be undone. An RO with no vehicle lists the customer's cars, or adds a new one.</li>
+<li><b>Move to Maintenance Recs or Repair Recs</b> from any service's menu.</li>
+<li><b>RO numbers in the Communications inbox</b> open that RO.</li>
+<li><b>Dates no longer jump to tomorrow in the evening.</b> Each shop runs on its own time zone.</li>
+<li><b>The AI phone finds the caller's car without the year.</b></li>
+<li><b>"Take more photos"</b> after sending check-in photos from a phone.</li>
+<li><b>Text consent from online booking is saved with the exact wording</b> the customer agreed to.</li>
 </ul>
 
 <h2>October 18, 2026</h2>
@@ -361,19 +384,19 @@ Changes run at AutoHouse first. Anything tagged <span class="tag">AutoHouse firs
 <ul>
 <li><b>No card to start.</b> The 90-day trial starts with four fields: shop name, your name, email, shop link.</li>
 <li><b>Launch price: $199 a month, locked for as long as you stay.</b> Regular price $349.</li>
-<li><b>Check-in list on the phone.</b> Open check-in and see the cars due today, plus no-shows from the last 3 days, customer name first. Tap a car, shoot the VIN and odometer, hit Next car. <span class="tag">AutoHouse first</span></li>
-<li><b>Recalls, honestly.</b> The recall badge no longer implies a model's recalls are open on this car. It sends you to NHTSA's VIN lookup and saves the answer on the vehicle. <span class="tag">AutoHouse first</span></li>
+<li><b>Check-in list on the phone.</b> Open check-in and see the cars due today, plus no-shows from the last 3 days, customer name first. Tap a car, shoot the VIN and odometer, hit Next car.</li>
+<li><b>Recalls, honestly.</b> The recall badge no longer implies a model's recalls are open on this car. It sends you to NHTSA's VIN lookup and saves the answer on the vehicle.</li>
 </ul>
 
 <h2>October 16, 2026</h2>
 <ul>
-<li><b>Call-back alerts.</b> When the AI phone takes a call-back request, you get a dashboard card, a push alert, and a text to whoever you put on the list. <span class="tag">AutoHouse first</span></li>
-<li><b>We don't ask for your PartsTech password.</b> Parts ordering runs through the RO Engine Parts browser extension, signed in with your own PartsTech login. <span class="tag">AutoHouse first</span></li>
+<li><b>Call-back alerts.</b> When the AI phone takes a call-back request, you get a dashboard card, a push alert, and a text to whoever you put on the list.</li>
+<li><b>We don't ask for your PartsTech password.</b> Parts ordering runs through the RO Engine Parts browser extension, signed in with your own PartsTech login.</li>
 </ul>
 
 <h2>October 15, 2026</h2>
 <ul>
-<li><b>Shop in PartsTech from the RO.</b> PartsTech opens with the vehicle loaded. Your cart comes back onto the RO, and checkout is recorded as POs with confirmation numbers. <span class="tag">AutoHouse first</span></li>
+<li><b>Shop in PartsTech from the RO.</b> PartsTech opens with the vehicle loaded. Your cart comes back onto the RO, and checkout is recorded as POs with confirmation numbers.</li>
 <li><b>Check in from any phone.</b> Scan the QR code on the RO, shoot the VIN and odometer, and the desk fills in.</li>
 <li><b>Special orders follow the job.</b> Ordered parts are tied to their RO lines and show their status on the RO.</li>
 <li><b>Inventory if you want it.</b> Off by default. Parts come out of stock when the RO closes and go back if it's reopened or voided.</li>
