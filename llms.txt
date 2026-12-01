@@ -39,6 +39,7 @@
 - 90 days free; no card needed to start (a card or bank account can be added any time before the trial ends); cancel online.
 - Everything entered during the trial carries forward when the shop stays.
 - Texting and the AI phone switch on once the shop's number clears carrier registration (usually within two weeks); everything else works immediately.
+- **Bringing your data over:** Customers → Import takes a CSV export from any shop software or spreadsheet, customers and their cars together. The built-in AI assistant matches the columns for you, a Check step shows exactly what will come in before anything is saved, and nothing is duplicated or overwritten. No phone call or paid data migration needed.
 - Customer, vehicle and repair history migration is free; migration from Shop-Ware is already proven (full repair orders, inspections, photos, payments): https://roengine.com/shop-ware/
 
 ## Common questions
