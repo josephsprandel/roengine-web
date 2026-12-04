@@ -28,6 +28,9 @@ deployment:
     - /bin/cp -Rf try $DEPLOYPATH
     - /bin/cp -Rf labor $DEPLOYPATH
     - /bin/cp -Rf demo $DEPLOYPATH
+    # The tap-through sample estimate in the hero (built by roengine/scripts/estimate-demo/build.mjs)
+    - /bin/cp -Rf estimate $DEPLOYPATH
+    - /bin/cp -Rf start $DEPLOYPATH
     - /bin/cp -Rf changelog $DEPLOYPATH
     # roengine.com/login → login.roengine.com (a forwarding page: .htaccess isn't deployed)
     - /bin/cp -Rf login $DEPLOYPATH

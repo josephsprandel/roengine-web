@@ -88,10 +88,20 @@ section{padding:110px 0}
 .vphone{width:min(100%,340px);padding:11px;border-radius:50px;background:linear-gradient(160deg,#25395a,#0a1322);box-shadow:0 50px 90px -40px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.08),0 0 80px -10px rgba(63,181,174,.35);transform:rotate(-2deg);transition:transform .6s var(--ease)}
 .vstage:hover .vphone{transform:rotate(0)}
 .vphone video{display:block;width:100%;height:auto;aspect-ratio:720/1560;border-radius:40px;background:#fff}
+/* The live sample estimate (/estimate/, built from the app's real estimate page by roengine/scripts/estimate-demo). Desktop:
+   it loads into the phone after the page, over its still, and the phone stands straight so it's easy to tap. Phones: the
+   still stays and a tap opens the sample full screen. */
+.vscreen{position:relative;border-radius:40px;overflow:hidden;background:#fff;aspect-ratio:390/844}
+.vscreen img{display:block;width:100%;height:100%;object-fit:cover}
+.vscreen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .4s}
+.vstage.live .vscreen iframe{opacity:1}
+.vstage.live .vphone{transform:none}
+.vtry{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:none;align-items:center;gap:8px;white-space:nowrap;padding:11px 18px;border-radius:999px;background:var(--teal);color:#0b1726;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 10px 30px -8px rgba(0,0,0,.6)}
+.vtry svg{width:16px;height:16px}
 .vcap{font-size:13.5px;color:#8ea3bb;text-align:center;max-width:320px}
 .vcap b{color:#dbe6f2;font-weight:600}
 /* Phones: as wide as the screen allows, so the estimate's own text reads near full size. */
-@media (max-width:980px){.vphone{transform:none;width:min(100%,360px);padding:8px;border-radius:42px}.vphone video{border-radius:34px}}
+@media (max-width:980px){.vphone{transform:none;width:min(100%,360px);padding:8px;border-radius:42px}.vphone video,.vscreen{border-radius:34px}.vscreen iframe{display:none}.vtry{display:inline-flex}}
 .hero .wrap.vh{grid-template-columns:1.15fr .85fr;grid-template-areas:"head video" "body video";row-gap:0}
 .vh .h-head{grid-area:head;align-self:end}.vh .h-body{grid-area:body;align-self:start}.vh .vstage{grid-area:video}
 /* Phones: the video is the proof — show it right under the headline, before the paragraph. */
@@ -692,12 +702,13 @@ src="https://www.facebook.com/tr?id=1693754829035693&ev=PageView&noscript=1"
 
     <div class="vstage" id="estimate">
       <div class="vphone">
-        <video autoplay muted loop playsinline preload="metadata" poster="/assets/video/estimate-demo-poster.jpg" aria-label="A customer opens their RO Engine estimate on a phone, reads why each service matters, unticks one, and approves the rest">
-          <source src="/assets/video/estimate-demo.webm" type="video/webm">
-          <source src="/assets/video/estimate-demo.mp4" type="video/mp4">
-        </video>
+        <div class="vscreen">
+<img src="/assets/video/estimate-live-poster.jpg" alt="A sample RO Engine estimate on a phone: a 2013 Toyota Highlander, every service explained, with short videos" width="390" height="844">
+          <iframe id="estFrame" title="A sample RO Engine estimate you can tap through. Nothing is sent." data-src="/estimate/" tabindex="0"></iframe>
+          <a class="vtry" href="/estimate/">Try it live <svg><use href="#i-arrow"/></svg></a>
+        </div>
       </div>
-      <p class="vcap"><b>A real estimate, as your customer sees it.</b> Every recommended service explains itself.</p>
+      <p class="vcap"><b>A real estimate, as your customer sees it.</b> Tap around: play the videos, approve, sign. Nothing is sent.</p>
     </div>
   </div>
 </header>
@@ -739,7 +750,7 @@ src="https://www.facebook.com/tr?id=1693754829035693&ev=PageView&noscript=1"
       <span class="or">or</span>
       <div class="amt later"><b>$1,000–$2,500</b><small>catalytic converter, later</small></div>
     </div>
-    <p class="rv">That's the estimate in the video, written for a real 2013 Highlander. Quick-lube chains taught customers that maintenance means an oil change and a sticker. If the shop doesn't explain the rest, nobody will.</p>
+    <p class="rv">That's the spark plug line in the sample estimate above, for a 2013 Highlander. Play its video. Quick-lube chains taught customers that maintenance means an oil change and a sticker. If the shop doesn't explain the rest, nobody will.</p>
   </div>
 </section>
 
@@ -1446,6 +1457,21 @@ document.querySelectorAll('.vid .play').forEach((b) => b.addEventListener('click
      "uploadDate":"2026-10-12","duration":"PT63S","embedUrl":"https://www.youtube-nocookie.com/embed/KS_asJ9icJo","contentUrl":"https://www.youtube.com/watch?v=KS_asJ9icJo","publisher":{"@id":"https://roengine.com/#org"}}
   ]
 }
+</script>
+<script>
+/* Hero: load the live sample estimate into the phone once the page is up (desktop only; phones get "Try it live"). */
+(function(){
+  var f=document.getElementById('estFrame'); if(!f) return;
+  var stage=f.closest('.vstage');
+  function go(){ if(matchMedia('(max-width:980px)').matches||f.src) return; f.addEventListener('load',function(){stage.classList.add('live')}); f.src=f.dataset.src }
+  if(document.readyState==='complete') setTimeout(go,300); else addEventListener('load',function(){setTimeout(go,300)});
+  addEventListener('resize',go);
+  /* What visitors do in it → Analytics (the sample posts these; it never calls a server). */
+  addEventListener('message',function(e){
+    var d=e.data; if(!d||d.source!=='roe-estimate-demo'||e.origin!==location.origin||d.event==='explain_shown') return;
+    if(window.gtag) gtag('event','estimate_demo',{action:d.event});
+  });
+})();
 </script>
 </body>
 </html>
