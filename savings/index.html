@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4VST4NBNJY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-4VST4NBNJY');
+</script>
+<!-- RO Engine attribution capture -->
+<script>
+(function () {
+  var MAXAGE = 60 * 60 * 24 * 90;
+  var CLICK = ['gclid','gbraid','wbraid','fbclid'], UTM = ['utm_source','utm_medium','utm_campaign','utm_content'];
+  var qs = new URLSearchParams(window.location.search);
+  var has = function (keys) { return keys.some(function (k) { return qs.get(k); }); };
+  // The first outside page that sent the visitor (origin + path only), kept from the first visit: a Meta ad
+  // link without tags still shows up as facebook.com.
+  var ref = '';
+  try { var r = new URL(document.referrer); if (/^https?:$/.test(r.protocol) && !/(^|[.])roengine[.]com$/.test(r.hostname)) ref = (r.origin + r.pathname).slice(0, 200); } catch (e) {}
+  if (!has(CLICK) && !has(UTM) && !ref) return;
+  var cur = {};
+  try { var m = document.cookie.match(/(?:^|; )re_attr=([^;]*)/); if (m) cur = JSON.parse(decodeURIComponent(m[1])) || {}; } catch (e) { cur = {}; }
+  if (!has(CLICK) && !has(UTM) && cur.ref) return;
+  // Only a newer ad click replaces an ad-click ID. A later non-ad visit (a newsletter link with
+  // utm_* tags) updates the campaign tags but must not erase the click Google Ads credits.
+  if (has(CLICK)) { CLICK.forEach(function (k) { delete cur[k]; if (qs.get(k)) cur[k] = qs.get(k); }); cur._ts = new Date().toISOString(); }
+  if (has(UTM)) { UTM.forEach(function (k) { delete cur[k]; if (qs.get(k)) cur[k] = qs.get(k); }); }
+  if (ref && !cur.ref) cur.ref = ref;
+  if (!cur._ts) cur._ts = new Date().toISOString();
+  document.cookie = 're_attr=' + encodeURIComponent(JSON.stringify(cur)) +
+    ';max-age=' + MAXAGE + ';path=/;domain=.roengine.com;samesite=lax;secure';
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopping for an AI phone? Cut your whole software bill to $199 instead | RO Engine</title>
+<meta name="description" content="An AI phone add-on alone runs $99 to $299 a month. RO Engine is $199 a month at launch with the AI phone, texting, online booking, inspections and the shop system all in. Tick what you pay for today and see the difference — every price from the company's own pricing page.">
+<link rel="canonical" href="https://roengine.com/savings/">
+<meta name="theme-color" content="#0b1524">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RO Engine">
+<meta property="og:url" content="https://roengine.com/savings/">
+<meta property="og:title" content="Don't add $199 to your software bill. Cut the whole bill to $199.">
+<meta property="og:description" content="One AI phone add-on costs about what RO Engine costs with everything in it. Tick what your shop pays for and see the difference.">
+<meta property="og:image" content="https://roengine.com/assets/brand/og-image.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Don't add $199 to your software bill. Cut the whole bill to $199.">
+<meta name="twitter:description" content="One AI phone add-on costs about what RO Engine costs with everything in it.">
+<meta name="twitter:image" content="https://roengine.com/assets/brand/og-image.png?v=2">
+<link rel="alternate" type="text/plain" title="LLM summary" href="https://roengine.com/llms.txt">
+<link rel="icon" href="/assets/brand/roe-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/roe-icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ── Tokens ──────────────────────────────────────────────────────────── */
+:root{
+  --night:#0b1524; --night-2:#12233d; --navy:#14263f; --blue:#2d4d78; --blue-v:#3f7fc4;
+  --teal:#3fb5ae; --teal-b:#4fd1c9; --teal-w:#e8f8f6;
+  --ink:#101a26; --ink-2:#4a5c70; --ink-3:#8598ab; --line:#e2ecf4; --paper:#f6f8fb; --w:#fff;
+  --red:#e0625c; --amber:#e3a33b; --green:#2f9e69;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --display:'Archivo',system-ui,sans-serif; --body:'Plus Jakarta Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--w);color:var(--ink-2);font-family:var(--body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,svg{display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);color:var(--ink);margin:0;letter-spacing:-.02em;line-height:1.05}
+h2{font-size:clamp(32px,4.4vw,52px);font-weight:800;font-stretch:108%}
+.eyebrow{font-family:var(--display);font-weight:700;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--teal)}
+.lead{font-size:19px;color:var(--ink-2);max-width:640px}
+section{padding:110px 0}
+@media (max-width:720px){section{padding:76px 0}body{font-size:16px}}
+
+/* ── Logo (direction A) ──────────────────────────────────────────────── */
+.mk{display:inline-flex;align-items:flex-start;font-family:var(--display);font-weight:900;font-stretch:118%;letter-spacing:-.035em;line-height:.8;color:var(--navy)}
+/* RO raised to the power e: a true math-italic exponent (STIX Two), a nod to AI's exponential curve. */
+.mk .e{font-family:'STIX Two Text',Georgia,serif;font-style:italic;font-weight:600;font-size:.72em;letter-spacing:0;color:var(--teal);line-height:.7;margin-left:.05em;transform:translateY(-.18em)}
+.on-dark .mk{color:#fff}.on-dark .mk .e{color:var(--teal-b)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand .mk{font-size:30px}
+.brand .nm{font-family:var(--display);font-weight:700;font-size:19px;color:var(--ink);letter-spacing:-.01em;line-height:1}
+.brand .tg{display:block;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-top:4px}
+.on-dark .brand .nm{color:#fff}
+/* Automotive Intelligence — the initials are A.I. */
+.brand .tg b{color:var(--teal);font-weight:800}
+.on-dark .brand .tg b{color:var(--teal-b)}
+
+/* ── Buttons ─────────────────────────────────────────────────────────── */
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--body);font-weight:700;font-size:16px;text-decoration:none;border-radius:12px;padding:15px 24px;transition:transform .2s var(--ease),box-shadow .2s var(--ease),background .2s}
+.btn svg{width:18px;height:18px}
+.btn-p{background:var(--teal);color:#062a28;box-shadow:0 10px 30px -10px rgba(63,181,174,.7)}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 16px 36px -12px rgba(63,181,174,.8)}
+.btn-g{color:#fff;border:1px solid rgba(255,255,255,.22)}
+.btn-g:hover{background:rgba(255,255,255,.07)}
+.btn-d{background:var(--navy);color:#fff}
+.btn-d:hover{transform:translateY(-2px)}
+
+/* ── Nav ─────────────────────────────────────────────────────────────── */
+.nav{position:sticky;top:0;z-index:50;transition:background .3s,border-color .3s,backdrop-filter .3s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(11,21,36,.86);backdrop-filter:blur(14px);border-color:rgba(255,255,255,.08)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:72px}
+.nav .links{margin-left:auto;display:flex;gap:26px;align-items:center}
+.nav .links a{color:#c8d6e6;text-decoration:none;font-weight:600;font-size:15px}
+.nav .links a:hover{color:#fff}
+.nav .btn{padding:10px 18px;font-size:14.5px}
+@media (max-width:860px){.nav .links a.hide-m{display:none}}
+.nav .btn{white-space:nowrap}
+@media (max-width:520px){.brand .tg{display:none}.brand .nm{font-size:17px}.nav .btn{padding:9px 14px;font-size:13.5px}.nav .wrap{gap:14px}}
+
+footer{background:var(--night);border-top:1px solid rgba(255,255,255,.07);color:#7f93aa;font-size:14px;padding:30px 0}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer a{color:#b7c7da;text-decoration:none}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cmp{margin-top:56px;border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:30px 0 22px;background:rgba(255,255,255,.035)}
+.cmp h3{color:#fff;font-size:clamp(22px,2.6vw,28px);font-weight:800;padding:0 32px}
+.cmp .sub2{margin:8px 0 18px;color:#9fb3c8;font-size:15.5px;padding:0 32px;max-width:760px}
+.cmp .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cmp table{border-collapse:collapse;width:100%;min-width:900px;font-size:14px}
+.cmp th,.cmp td{padding:12px 14px;text-align:left;vertical-align:top;border-top:1px solid rgba(255,255,255,.09)}
+.cmp thead th{border-top:0;font-family:var(--display);font-weight:700;font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:#9fb3c8;white-space:nowrap}
+.cmp thead th.us{color:var(--teal-b)}
+.cmp tbody th{color:#dbe6f2;font-weight:600;min-width:170px}
+.cmp th:first-child,.cmp td:first-child{position:sticky;left:0;background:#101e33;padding-left:32px}
+.cmp td{color:#9fb3c8;line-height:1.35}
+.cmp td.us{color:#fff;background:rgba(79,209,201,.07)}
+.cmp .y{color:#dbe6f2}
+.cmp .y::before,.cmp td.us::before{content:"✓ ";color:var(--teal-b);font-weight:800}
+.cmp td.us.plain::before{content:""}
+.cmp .x{color:#6f849b}
+.cmp .note{margin:16px 0 0;font-size:13px;color:#8fa4ba;padding:0 32px;max-width:900px}
+@media (max-width:720px){.cmp{padding:24px 0 18px}.cmp h3,.cmp .sub2,.cmp .note{padding:0 20px}.cmp th:first-child,.cmp td:first-child{padding-left:20px}}
+/* ── Compare page (hero/final shared with /shop-ware/) ── */
+.btn-g{color:#fff;border:1px solid rgba(255,255,255,.22)}
+.btn-g:hover{background:rgba(255,255,255,.07)}
+.sw-hero{background:linear-gradient(180deg,var(--night),var(--night-2));color:#b7c7da;margin-top:-72px;padding:150px 0 96px}
+.sw-hero h1{color:#fff;font-size:clamp(36px,5.4vw,64px);font-weight:900;font-stretch:108%;max-width:17ch;margin-top:16px}
+.sw-hero h1 .hl{color:var(--teal-b)}
+.sw-hero .sub{font-size:19px;max-width:620px;margin:22px 0 30px}
+.sw-hero .sub b{color:#fff}
+.sw-hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+.sw-final{background:linear-gradient(180deg,var(--night),var(--night-2));color:#b7c7da;text-align:center}
+.sw-final h2{color:#fff}
+.sw-final .ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.cmp{margin-top:0}
+.calc{margin-top:56px}
+.calc-rows{padding:0 32px}
+.cr{display:grid;grid-template-columns:minmax(220px,1.1fr) minmax(200px,1fr) 120px;gap:8px 18px;align-items:center;padding:14px 0;border-top:1px solid rgba(255,255,255,.09)}
+.cr .ck{display:flex;gap:10px;align-items:center;color:#dbe6f2;font-weight:600;cursor:pointer}
+.cr .ck small{font-weight:500;color:#8fa4ba}
+.cr input[type=checkbox]{width:18px;height:18px;accent-color:var(--teal);flex:none}
+.cr select,.cr .amt input{font:inherit;font-size:14.5px;color:#fff;background:#0f1d31;border:1px solid rgba(255,255,255,.18);border-radius:9px;padding:8px 10px}
+.cr select{width:100%}
+.cr .plan-fixed{color:#9fb3c8;font-size:14.5px}
+.cr .amt{display:flex;align-items:center;gap:4px;color:#9fb3c8;justify-self:end}
+.cr .amt input{width:92px;text-align:right}
+.cr .cov{grid-column:1/-1;margin:0;font-size:13.5px;color:#8fa4ba;line-height:1.45;padding-left:28px}
+.cr .cov b{color:#b7c7da;font-weight:600}.cr .cov b.no{color:#c99a9a}
+.cr:not(.on) .cov{opacity:.7}
+.cr.on .ck span{color:#fff}
+.calc-total{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 32px 0;padding:18px 20px;border-radius:16px;background:rgba(79,209,201,.07);border:1px solid rgba(79,209,201,.22)}
+.calc-total span{display:block;font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#9fb3c8}
+.calc-total b{display:block;font-family:var(--display);font-weight:900;font-size:clamp(26px,3vw,34px);color:#fff;margin-top:4px}
+.calc-total small{color:#8fa4ba;font-size:13px}
+.calc-total .res b{color:var(--teal-b)}.calc-total .res.more b{color:#e8b37a}
+@media (max-width:720px){.calc-rows{padding:0 20px}.cr{grid-template-columns:1fr 110px}.cr select,.cr .plan-fixed{grid-column:1/-1;grid-row:2}.cr .amt{grid-row:1;grid-column:2}.cr .cov{padding-left:0}.calc-total{grid-template-columns:1fr;margin:18px 20px 0}}
+/* ── Pricing (dark section) ── */
+.pricing{background:linear-gradient(180deg,var(--night),var(--night-2));color:#b7c7da}
+/* ── Savings page ─────────────────────────────────────────────────── */
+.sv-hero h1{max-width:20ch}
+.sv-hero .sub{max-width:660px}
+.sv-band{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:6px 0 34px;max-width:860px}
+.sv-band div{border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 16px;background:rgba(255,255,255,.035)}
+.sv-band b{display:block;font-family:var(--display);font-weight:900;font-size:clamp(24px,2.8vw,30px);color:#fff;line-height:1.05}
+.sv-band span{font-size:14px;color:#9fb3c8}
+.sv-band .us b{color:var(--teal-b)}
+@media (max-width:720px){.sv-band{grid-template-columns:1fr}}
+.calc .after{display:flex;gap:14px;flex-wrap:wrap;margin:22px 32px 0}
+@media (max-width:720px){.calc .after{margin:22px 20px 0}}
+.cr .amt .plus{font-size:12.5px;color:#8fa4ba;white-space:nowrap}
+</style>
+<!-- Meta Pixel (dataset 1693754829035693 · ad account 3514465940926) -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1693754829035693');
+fbq('track', 'PageView');
+// Any "Set up my shop" link → InitiateCheckout (the trial itself finishes on app.roengine.com).
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="https://app.roengine.com/signup"]');
+  if (a) fbq('track', 'InitiateCheckout');
+}, true);
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1693754829035693&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel -->
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+</defs></svg>
+
+<nav class="nav on-dark solid" id="nav">
+  <div class="wrap">
+    <a href="/" class="brand" aria-label="RO Engine home"><img src="/assets/brand/roe-mark-on-dark.svg" alt="" width="77" height="30" style="height:30px;width:auto"><span><span class="nm">RO Engine</span><span class="tg"><b>A</b>utomotive <b>I</b>ntelligence</span></span></a>
+    <div class="links">
+      <a href="/#why" class="hide-m">Why it matters</a>
+      <a href="/#story" class="hide-m">How it works</a>
+      <a href="/#pricing" class="hide-m">Pricing</a>
+      <a href="/changelog/" class="hide-m">What&rsquo;s new</a>
+      <a href="https://app.roengine.com/signup" class="btn btn-p">Set up my shop</a>
+    </div>
+  </div>
+</nav>
+
+<header class="sw-hero sv-hero on-dark">
+  <div class="wrap">
+    <div class="eyebrow">Shopping for an AI phone?</div>
+    <h1>Don&rsquo;t add $199 to your software bill. <span class="hl">Cut the whole bill to $199.</span></h1>
+    <p class="sub">An AI phone add-on costs about what RO Engine costs with <b>everything</b> in it: the AI phone, two-way texting, online booking, inspections, parts ordering and the shop system itself. Before you bolt on one more subscription, tick what you pay for today.</p>
+    <div class="sv-band">
+      <div><b>$99&ndash;$299</b><span>a month for an AI phone add-on on its own</span></div>
+      <div><b>$918</b><span>a month for one example stack: Tekmetric Scale ($439) plus Steer Essentials ($479), list prices</span></div>
+      <div class="us"><b>$199</b><span>a month for RO Engine, everything included, AI phone too</span></div>
+    </div>
+    <div class="ctas">
+      <a class="btn btn-p" href="#cancel">Run my numbers <svg><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-g" href="https://app.roengine.com/signup">Set up my shop &mdash; free for 90 days</a>
+    </div>
+  </div>
+</header>
+
+<section class="pricing on-dark" style="padding-top:40px">
+  <div class="wrap">
+    <div class="cmp calc" id="cancel">
+      <h3>What you could cancel</h3>
+      <p class="sub2">Tick what your shop pays for today. Each line says what RO Engine covers and what it doesn&rsquo;t, so you only count what you&rsquo;d really drop. Prices are filled in where the company publishes them; type over any of them with your real bill.</p>
+      <div class="calc-rows">
+        <div class="cr"><label class="ck"><input type="checkbox" data-row><span>AI phone or answering service</span></label>
+          <select aria-label="Which AI phone" data-plan>
+            <option value="99">AutoShop Voice Starter &mdash; $99</option>
+            <option value="199" selected>AutoShop Voice Pro &mdash; $199</option>
+            <option value="499">AutoShop Voice Enterprise &mdash; $499</option>
+            <option value="119">VoiceController Starter &mdash; $119</option>
+            <option value="179">VoiceController Advanced &mdash; $179</option>
+            <option value="299">ShopVoice AI &mdash; $299 plus 30&cent; a minute</option>
+            <option value="149">Shopmonkey Concierge add-on &mdash; $149</option>
+            <option value="99">AutoLeap AIR add-on &mdash; from $99</option>
+            <option value="">Other &mdash; type yours</option>
+          </select>
+          <span class="amt">$<input type="number" min="0" step="1" inputmode="numeric" value="199" aria-label="AI phone, per month"></span>
+          <p class="cov"><b>RO Engine covers:</b> AI phone answering that books the work, 300 minutes a month included. Their plans count calls or minutes, so compare at your own call volume.</p></div>
+        <div class="cr"><label class="ck"><input type="checkbox" data-row><span>Shop management system</span></label>
+          <select aria-label="Which shop system" data-plan><option value="199">Tekmetric, entry plan &mdash; $199</option><option value="279">Shop-Ware, entry plan &mdash; $279</option><option value="239">Shopmonkey, entry plan &mdash; $239</option><option value="199">AutoLeap, entry plan &mdash; $199</option><option value="">Other &mdash; type yours</option></select>
+          <span class="amt">$<input type="number" min="0" step="1" inputmode="numeric" value="199" aria-label="Shop system, per month"></span>
+          <p class="cov"><b>RO Engine covers:</b> repair orders, estimates, invoicing, inspections, parts ordering and the rest of <a href="/compare/" style="color:var(--teal-b)">the comparison table</a>. Entry plans leave out texting and booking, so if you&rsquo;re on a higher tier, type in your real bill.</p></div>
+        <div class="cr"><label class="ck"><input type="checkbox" data-row><span>Steer</span></label>
+          <select aria-label="Steer plan" data-plan><option value="189">Booking Tool &mdash; $189</option><option value="479" selected>Essentials &mdash; $479</option><option value="629">Ultimate &mdash; $629</option></select>
+          <span class="amt">$<input type="number" min="0" step="1" inputmode="numeric" value="479" aria-label="Steer, per month"></span>
+          <p class="cov"><b>RO Engine covers:</b> online booking, service reminders, two-way texting, review requests, call summaries and transcripts, a customer portal. <b class="no">Not in RO Engine:</b> Reserve with Google, text and email marketing campaigns, Steer&rsquo;s websites.</p></div>
+        <div class="cr"><label class="ck"><input type="checkbox" data-row><span>AutoOps Pro <small>(Steer add-on)</small></span></label>
+          <span class="plan-fixed">AI voice, website chat &mdash; $80</span>
+          <span class="amt">$<input type="number" min="0" step="1" inputmode="numeric" value="80" aria-label="AutoOps Pro, per month"></span>
+          <p class="cov"><b>RO Engine covers:</b> AI phone answering. <b class="no">Not in RO Engine:</b> website chat.</p></div>
+        <div class="cr"><label class="ck"><input type="checkbox" data-row><span>Broadly</span></label>
+          <select aria-label="Broadly plan" data-plan><option value="199">AI Voice &mdash; $199</option><option value="299" selected>AI Front Desk &mdash; $299</option><option value="699">24/7 AI Workforce &mdash; $699</option></select>
+          <span class="amt">$<input type="number" min="0" step="1" inputmode="numeric" value="299" aria-label="Broadly, per month"></span>
+          <p class="cov"><b>RO Engine covers:</b> AI phone answering, appointments booked, review requests. <b class="no">Not in RO Engine:</b> review replies written for you, weekly social posts, directory listing sync and keyword tracking. AI Voice is the phone alone; the bigger plans add those extras, so count them only if you&rsquo;d drop them too.</p></div>
+        <div class="cr"><label class="ck"><input type="checkbox" data-row><span>Separate texting app or add-on</span></label>
+          <span class="plan-fixed">Your monthly bill</span>
+          <span class="amt">$<input type="number" min="0" step="1" inputmode="numeric" value="" placeholder="0" aria-label="Texting app, per month"></span>
+          <p class="cov"><b>RO Engine covers:</b> two-way texting from your shop number, 1,500 texts a month, in the same inbox as email and calls.</p></div>
+        <div class="cr"><label class="ck"><input type="checkbox" data-row><span>Online booking add-on</span></label>
+          <span class="plan-fixed">Your monthly bill</span>
+          <span class="amt">$<input type="number" min="0" step="1" inputmode="numeric" value="" placeholder="0" aria-label="Online booking add-on, per month"></span>
+          <p class="cov"><b>RO Engine covers:</b> online booking on your website, straight onto the schedule.</p></div>
+      </div>
+      <div class="calc-total" aria-live="polite">
+        <div><span>You pay today</span><b id="c-today">$0</b><small>a month, for what you ticked</small></div>
+        <div><span>RO Engine</span><b>$199</b><small>a month, everything included</small></div>
+        <div class="res"><span id="c-label">You&rsquo;d save</span><b id="c-diff">&mdash;</b><small id="c-year">Tick what you pay for</small></div>
+      </div>
+      <div class="after">
+        <a class="btn btn-p" href="https://app.roengine.com/signup">Set up my shop &mdash; free for 90 days <svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-g" href="/compare/">See it feature by feature</a>
+      </div>
+      <p class="note">AI phone plans from <a href="https://autoshopvoice.com/pricing" style="color:var(--teal-b)">autoshopvoice.com/pricing</a>, <a href="https://voicecontroller.ai/pricing" style="color:var(--teal-b)">voicecontroller.ai/pricing</a> and <a href="https://shopvoice.getnextlevelmarketing.com/" style="color:var(--teal-b)">ShopVoice AI&rsquo;s page</a>; Steer from <a href="https://steer.io/pricing" style="color:var(--teal-b)">steer.io/pricing</a>; Broadly from <a href="https://broadly.com/pricing/" style="color:var(--teal-b)">broadly.com/pricing</a> &mdash; checked December 13, 2026, monthly billing. Shopmonkey Concierge, AutoLeap AIR and the shop systems from <a href="/compare/" style="color:var(--teal-b)">our comparison</a>, checked November 21, 2026. Not counted above: VoiceController&rsquo;s $100 setup fee (its page shows one price per plan beside a monthly/yearly switch; we used the price shown), ShopVoice AI&rsquo;s 30 cents a minute of talk time, and Broadly&rsquo;s $99&ndash;$500 setup fee on a 12-month agreement. AutoOps Pro is priced per location. RO Engine&rsquo;s $199 is the launch price, locked in for as long as you stay; the regular price is $349. Prices change, so check theirs before you decide.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sw-final on-dark">
+  <div class="wrap">
+    <h2>Try it in your own shop for 90 days.</h2>
+    <div class="ctas">
+      <a class="btn btn-p" href="https://app.roengine.com/signup">Set up my shop &mdash; free for 90 days <svg><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-g" href="/#demo">Ask the shop owner first</a>
+    </div>
+  </div>
+</section>
+
+<footer class="on-dark">
+  <div class="wrap">
+    <a href="/" class="brand"><img src="/assets/brand/roe-mark-on-dark.svg" alt="" width="62" height="24" style="height:24px;width:auto"><span><span class="nm" style="font-size:16px">RO Engine</span><span class="tg"><b>A</b>utomotive <b>I</b>ntelligence</span></span></a>
+    <span>© 2026 RO Engine · <a href="mailto:joe@roengine.com">joe@roengine.com</a> · <a href="/changelog/">Release notes</a> · <a href="/compare/">Compare</a> · <a href="/card-fees/">Card fees</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/quickbooks/">QuickBooks terms</a> · Built by a shop owner, for shop owners.</span>
+  </div>
+</footer>
+<script>
+// "What you could cancel": monthly total of the ticked rows vs RO Engine's $199 (same logic as /compare/#cancel).
+// The first time a visitor gets a total, tell Meta and GA4 once: that's the "ran the numbers" audience for retargeting.
+(function () {
+  var ROE = 199, rows = document.querySelectorAll('#cancel .cr'), told = false
+  var money = function (n) { return '$' + Math.round(n).toLocaleString('en-US') }
+  var timer
+  // Wait until they stop adjusting (2 s), then send their final numbers once.
+  function tell(t, d) {
+    if (told) return
+    clearTimeout(timer)
+    if (!(t > 0)) return
+    timer = setTimeout(function () { send(t, d) }, 2000)
+  }
+  function send(t, d) {
+    if (told) return
+    told = true
+    var p = { monthly_today: Math.round(t), monthly_diff: Math.round(d), page: 'savings' }
+    try { if (window.fbq) fbq('trackCustom', 'SavingsCalc', p) } catch (e) {}
+    try { if (window.gtag) gtag('event', 'savings_calc', p) } catch (e) {}
+  }
+  function total(byUser) {
+    var t = 0, any = false
+    rows.forEach(function (r) {
+      var on = r.querySelector('[data-row]').checked
+      r.classList.toggle('on', on)
+      if (on) { any = true; t += Number(r.querySelector('.amt input').value) || 0 }
+    })
+    var d = t - ROE, res = document.querySelector('#cancel .res')
+    document.getElementById('c-today').textContent = money(t)
+    res.classList.toggle('more', any && d < 0)
+    document.getElementById('c-label').textContent = any && d < 0 ? 'RO Engine costs' : 'You’d save'
+    document.getElementById('c-diff').textContent = any ? money(Math.abs(d)) : '—'
+    document.getElementById('c-year').textContent = !any ? 'Tick what you pay for' : d < 0 ? 'more a month than what you ticked' : 'a month, ' + money(d * 12) + ' a year'
+    if (byUser) tell(t, d)
+  }
+  rows.forEach(function (r) {
+    var plan = r.querySelector('[data-plan]'), amt = r.querySelector('.amt input'), box = r.querySelector('[data-row]')
+    if (plan) plan.addEventListener('change', function () { if (plan.value) amt.value = plan.value; else { amt.value = ''; amt.focus() } box.checked = true; total(true) })
+    amt.addEventListener('input', function () { if (amt.value !== '') box.checked = true; total(true) })
+    box.addEventListener('change', function () { total(true) })
+  })
+  total(false)
+})()
+</script>
+</body>
+</html>

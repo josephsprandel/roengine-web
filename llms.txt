@@ -99,5 +99,6 @@ Everything here opens without an account, a login or a sales call.
 - [The shop owner's fact sheet](https://roengine.com/card-fees/): how payment processing fees fund much of the shop software industry, with sources
 - [Release notes](https://roengine.com/changelog/): what changed in RO Engine, dated
 - [Comparison](https://roengine.com/compare/): pricing and feature differences vs Tekmetric, Shop-Ware, Shopmonkey, AutoLeap and Mitchell 1 SE
+- [Savings calculator](https://roengine.com/savings/): tick the software and add-ons a shop pays for today (shop system, AI phone, Steer, Broadly, texting, booking) and compare the monthly total with RO Engine's $199 launch price; every price sourced and dated
 - Social: [YouTube](https://www.youtube.com/channel/UCoQKHYyz_7hkKRGkKqBsXzw) · [Instagram](https://www.instagram.com/r.o.engine/)
 - Contact: joe@roengine.com
