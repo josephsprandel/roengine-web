@@ -194,6 +194,8 @@ $email = field('email', 200);
 $phone = field('phone', 40);
 $bays  = field('bays', 20);
 $sms   = field('sms', 40);
+// Where the request came from when it isn't the page form: "website chat" (assets/chat.js). Optional.
+$source = preg_replace('/[^a-z0-9 _-]/i', '', field('source', 40)) ?? '';
 $notes = trim((string)($_POST['notes'] ?? ''));
 $notes = mb_substr($notes, 0, 2000);
 
@@ -233,6 +235,7 @@ $lead = [
     'first' => $first, 'last' => $last, 'shop' => $shop,
     'email' => $email, 'phone' => $phoneDigits, 'phone_display' => $phoneFmt,
     'bays'  => $bays,  'current_sms' => $sms, 'notes' => $notes,
+    'source' => $source !== '' ? $source : 'form',
     'ip' => $ip,
     'ua' => mb_substr((string)($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 300),
     'referer' => mb_substr((string)($_SERVER['HTTP_REFERER'] ?? ''), 0, 300),
@@ -259,7 +262,9 @@ function mg_send(string $key, array $fields): array {
 }
 
 $hot = in_array($sms, ['Shop-Ware', 'ShopWare'], true) ? ' [SHOPWARE]' : '';
-$subject = 'Question — ' . $shop . ' (' . ($bays !== '' ? $bays . ' bays, ' : '') . $sms . ')' . $hot;
+$subject = $source !== ''
+    ? 'Question (' . $source . ') — ' . $shop . $hot
+    : 'Question — ' . $shop . ' (' . ($bays !== '' ? $bays . ' bays, ' : '') . $sms . ')' . $hot;
 $body =
     "New question from roengine.com\n" .
     str_repeat('-', 46) . "\n" .
@@ -269,6 +274,7 @@ $body =
     "Phone       : $phoneFmt\n" .
     "Bays        : $bays\n" .
     "Current SMS : $sms\n" .
+    "Source      : " . ($source !== '' ? $source : 'question form') . "\n" .
     "Notes       : " . ($notes !== '' ? $notes : '(none)') . "\n" .
     str_repeat('-', 46) . "\n" .
     "IP: $ip\nReferer: {$lead['referer']}\nReceived: {$lead['received_at']} UTC\n";
