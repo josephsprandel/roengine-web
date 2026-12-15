@@ -21,6 +21,7 @@ deployment:
     - /bin/cp -Rf next $DEPLOYPATH
     - /bin/cp -Rf compare $DEPLOYPATH
     - /bin/cp -Rf savings $DEPLOYPATH
+    - /bin/cp -Rf ai-phone $DEPLOYPATH
     - /bin/cp -Rf claude $DEPLOYPATH
     - /bin/cp -Rf shop-ware $DEPLOYPATH
     - /bin/cp -Rf privacy $DEPLOYPATH

@@ -100,5 +100,6 @@ Everything here opens without an account, a login or a sales call.
 - [Release notes](https://roengine.com/changelog/): what changed in RO Engine, dated
 - [Comparison](https://roengine.com/compare/): pricing and feature differences vs Tekmetric, Shop-Ware, Shopmonkey, AutoLeap and Mitchell 1 SE
 - [Savings calculator](https://roengine.com/savings/): tick the software and add-ons a shop pays for today (shop system, AI phone, Steer, Broadly, texting, booking) and compare the monthly total with RO Engine's $199 launch price; every price sourced and dated
+- [AI phone answering](https://roengine.com/ai-phone/built-in/): what the built-in AI phone does — answers when the counter can't, books onto the shop's real schedule, caller ID pop-up, call-back alerts, declines sales calls, never quotes prices by phone; 300 minutes a month included in the $199 plan; with a sample booking call
 - Social: [YouTube](https://www.youtube.com/channel/UCoQKHYyz_7hkKRGkKqBsXzw) · [Instagram](https://www.instagram.com/r.o.engine/)
 - Contact: joe@roengine.com

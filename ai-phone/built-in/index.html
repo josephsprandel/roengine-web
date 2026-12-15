@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4VST4NBNJY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-4VST4NBNJY');
+</script>
+<!-- RO Engine attribution capture -->
+<script>
+(function () {
+  var MAXAGE = 60 * 60 * 24 * 90;
+  var CLICK = ['gclid','gbraid','wbraid','fbclid'], UTM = ['utm_source','utm_medium','utm_campaign','utm_content'];
+  var qs = new URLSearchParams(window.location.search);
+  var has = function (keys) { return keys.some(function (k) { return qs.get(k); }); };
+  // The first outside page that sent the visitor (origin + path only), kept from the first visit: a Meta ad
+  // link without tags still shows up as facebook.com.
+  var ref = '';
+  try { var r = new URL(document.referrer); if (/^https?:$/.test(r.protocol) && !/(^|[.])roengine[.]com$/.test(r.hostname)) ref = (r.origin + r.pathname).slice(0, 200); } catch (e) {}
+  if (!has(CLICK) && !has(UTM) && !ref) return;
+  var cur = {};
+  try { var m = document.cookie.match(/(?:^|; )re_attr=([^;]*)/); if (m) cur = JSON.parse(decodeURIComponent(m[1])) || {}; } catch (e) { cur = {}; }
+  if (!has(CLICK) && !has(UTM) && cur.ref) return;
+  // Only a newer ad click replaces an ad-click ID. A later non-ad visit (a newsletter link with
+  // utm_* tags) updates the campaign tags but must not erase the click Google Ads credits.
+  if (has(CLICK)) { CLICK.forEach(function (k) { delete cur[k]; if (qs.get(k)) cur[k] = qs.get(k); }); cur._ts = new Date().toISOString(); }
+  if (has(UTM)) { UTM.forEach(function (k) { delete cur[k]; if (qs.get(k)) cur[k] = qs.get(k); }); }
+  if (ref && !cur.ref) cur.ref = ref;
+  if (!cur._ts) cur._ts = new Date().toISOString();
+  document.cookie = 're_attr=' + encodeURIComponent(JSON.stringify(cur)) +
+    ';max-age=' + MAXAGE + ';path=/;domain=.roengine.com;samesite=lax;secure';
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI phone answering, built into your shop system | RO Engine</title>
+<meta name="description" content="RO Engine's AI phone answers your shop line when the counter can't, books the work onto your real schedule, and puts every call on the customer's record with the recording and transcript. Built in at $199 a month, not a $99–$299 add-on.">
+<link rel="canonical" href="https://roengine.com/ai-phone/built-in/">
+<meta name="theme-color" content="#0b1524">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RO Engine">
+<meta property="og:url" content="https://roengine.com/ai-phone/built-in/">
+<meta property="og:title" content="The AI phone that's part of your shop system, not bolted on.">
+<meta property="og:description" content="It answers, books onto your real schedule, and files the call on the customer. Built in at $199 a month with everything else.">
+<meta property="og:image" content="https://roengine.com/assets/brand/og-image.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The AI phone that's part of your shop system, not bolted on.">
+<meta name="twitter:description" content="It answers, books onto your real schedule, and files the call on the customer. Built in at $199 a month.">
+<meta name="twitter:image" content="https://roengine.com/assets/brand/og-image.png?v=2">
+<link rel="alternate" type="text/plain" title="LLM summary" href="https://roengine.com/llms.txt">
+<link rel="icon" href="/assets/brand/roe-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/roe-icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ── Tokens ──────────────────────────────────────────────────────────── */
+:root{
+  --night:#0b1524; --night-2:#12233d; --navy:#14263f; --blue:#2d4d78; --blue-v:#3f7fc4;
+  --teal:#3fb5ae; --teal-b:#4fd1c9; --teal-w:#e8f8f6;
+  --ink:#101a26; --ink-2:#4a5c70; --ink-3:#8598ab; --line:#e2ecf4; --paper:#f6f8fb; --w:#fff;
+  --red:#e0625c; --amber:#e3a33b; --green:#2f9e69;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --display:'Archivo',system-ui,sans-serif; --body:'Plus Jakarta Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--w);color:var(--ink-2);font-family:var(--body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,svg{display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);color:var(--ink);margin:0;letter-spacing:-.02em;line-height:1.05}
+h2{font-size:clamp(32px,4.4vw,52px);font-weight:800;font-stretch:108%}
+.eyebrow{font-family:var(--display);font-weight:700;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--teal)}
+.lead{font-size:19px;color:var(--ink-2);max-width:640px}
+section{padding:110px 0}
+@media (max-width:720px){section{padding:76px 0}body{font-size:16px}}
+
+/* ── Logo (direction A) ──────────────────────────────────────────────── */
+.mk{display:inline-flex;align-items:flex-start;font-family:var(--display);font-weight:900;font-stretch:118%;letter-spacing:-.035em;line-height:.8;color:var(--navy)}
+/* RO raised to the power e: a true math-italic exponent (STIX Two), a nod to AI's exponential curve. */
+.mk .e{font-family:'STIX Two Text',Georgia,serif;font-style:italic;font-weight:600;font-size:.72em;letter-spacing:0;color:var(--teal);line-height:.7;margin-left:.05em;transform:translateY(-.18em)}
+.on-dark .mk{color:#fff}.on-dark .mk .e{color:var(--teal-b)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand .mk{font-size:30px}
+.brand .nm{font-family:var(--display);font-weight:700;font-size:19px;color:var(--ink);letter-spacing:-.01em;line-height:1}
+.brand .tg{display:block;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-top:4px}
+.on-dark .brand .nm{color:#fff}
+/* Automotive Intelligence — the initials are A.I. */
+.brand .tg b{color:var(--teal);font-weight:800}
+.on-dark .brand .tg b{color:var(--teal-b)}
+
+/* ── Buttons ─────────────────────────────────────────────────────────── */
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--body);font-weight:700;font-size:16px;text-decoration:none;border-radius:12px;padding:15px 24px;transition:transform .2s var(--ease),box-shadow .2s var(--ease),background .2s}
+.btn svg{width:18px;height:18px}
+.btn-p{background:var(--teal);color:#062a28;box-shadow:0 10px 30px -10px rgba(63,181,174,.7)}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 16px 36px -12px rgba(63,181,174,.8)}
+.btn-g{color:#fff;border:1px solid rgba(255,255,255,.22)}
+.btn-g:hover{background:rgba(255,255,255,.07)}
+.btn-d{background:var(--navy);color:#fff}
+.btn-d:hover{transform:translateY(-2px)}
+
+/* ── Nav ─────────────────────────────────────────────────────────────── */
+.nav{position:sticky;top:0;z-index:50;transition:background .3s,border-color .3s,backdrop-filter .3s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(11,21,36,.86);backdrop-filter:blur(14px);border-color:rgba(255,255,255,.08)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:72px}
+.nav .links{margin-left:auto;display:flex;gap:26px;align-items:center}
+.nav .links a{color:#c8d6e6;text-decoration:none;font-weight:600;font-size:15px}
+.nav .links a:hover{color:#fff}
+.nav .btn{padding:10px 18px;font-size:14.5px}
+@media (max-width:860px){.nav .links a.hide-m{display:none}}
+.nav .btn{white-space:nowrap}
+@media (max-width:520px){.brand .tg{display:none}.brand .nm{font-size:17px}.nav .btn{padding:9px 14px;font-size:13.5px}.nav .wrap{gap:14px}}
+
+footer{background:var(--night);border-top:1px solid rgba(255,255,255,.07);color:#7f93aa;font-size:14px;padding:30px 0}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer a{color:#b7c7da;text-decoration:none}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cmp{margin-top:56px;border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:30px 0 22px;background:rgba(255,255,255,.035)}
+.cmp h3{color:#fff;font-size:clamp(22px,2.6vw,28px);font-weight:800;padding:0 32px}
+.cmp .sub2{margin:8px 0 18px;color:#9fb3c8;font-size:15.5px;padding:0 32px;max-width:760px}
+.cmp .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cmp table{border-collapse:collapse;width:100%;min-width:900px;font-size:14px}
+.cmp th,.cmp td{padding:12px 14px;text-align:left;vertical-align:top;border-top:1px solid rgba(255,255,255,.09)}
+.cmp thead th{border-top:0;font-family:var(--display);font-weight:700;font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:#9fb3c8;white-space:nowrap}
+.cmp thead th.us{color:var(--teal-b)}
+.cmp tbody th{color:#dbe6f2;font-weight:600;min-width:170px}
+.cmp th:first-child,.cmp td:first-child{position:sticky;left:0;background:#101e33;padding-left:32px}
+.cmp td{color:#9fb3c8;line-height:1.35}
+.cmp td.us{color:#fff;background:rgba(79,209,201,.07)}
+.cmp .y{color:#dbe6f2}
+.cmp .y::before,.cmp td.us::before{content:"✓ ";color:var(--teal-b);font-weight:800}
+.cmp td.us.plain::before{content:""}
+.cmp .x{color:#6f849b}
+.cmp .note{margin:16px 0 0;font-size:13px;color:#8fa4ba;padding:0 32px;max-width:900px}
+@media (max-width:720px){.cmp{padding:24px 0 18px}.cmp h3,.cmp .sub2,.cmp .note{padding:0 20px}.cmp th:first-child,.cmp td:first-child{padding-left:20px}}
+/* ── AI phone page ────────────────────────────────────────────────── */
+.ph-hero{background:linear-gradient(180deg,var(--night),var(--night-2));color:#b7c7da;margin-top:-72px;padding:150px 0 90px}
+.ph-hero .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.ph-hero h1{color:#fff;font-size:clamp(36px,5.2vw,62px);font-weight:900;font-stretch:108%;margin-top:16px}
+.ph-hero h1 .hl{color:var(--teal-b)}
+.ph-hero .sub{font-size:19px;max-width:600px;margin:22px 0 30px}
+.ph-hero .sub b{color:#fff}
+.ph-hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+.ph-hero .price{margin-top:22px;font-size:14.5px;color:#8fa4ba}
+.ph-hero .price b{color:#fff}
+.call{border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:24px;background:rgba(255,255,255,.04);box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.call .who{display:flex;align-items:center;gap:12px;color:#fff;font-weight:700}
+.call .dot{width:10px;height:10px;border-radius:50%;background:var(--teal-b);box-shadow:0 0 0 6px rgba(79,209,201,.18)}
+.call .who small{display:block;font-weight:500;color:#8fa4ba;font-size:13px}
+.call audio{width:100%;margin:18px 0 6px}
+.call ol{list-style:none;margin:14px 0 0;padding:0;font-size:14.5px}
+.call li{display:flex;gap:10px;padding:9px 0;border-top:1px solid rgba(255,255,255,.08);color:#c8d6e6}
+.call li::before{content:"✓";color:var(--teal-b);font-weight:800}
+.call .fine{font-size:12.5px;color:#7f93aa;margin:12px 0 0}
+@media (max-width:900px){.ph-hero .grid{grid-template-columns:1fr;gap:36px}}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.feat div{border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--w)}
+.feat h3{font-size:21px;font-weight:800;margin-bottom:8px}
+.feat p{margin:0;font-size:15.5px}
+@media (max-width:900px){.feat{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.feat{grid-template-columns:1fr}}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px;max-width:960px}
+.vs div{border-radius:18px;padding:24px 26px}
+.vs .bolt{border:1px solid var(--line);background:var(--paper)}
+.vs .built{border:1px solid rgba(63,181,174,.45);background:var(--teal-w)}
+.vs h3{font-size:19px;font-weight:800;margin-bottom:10px}
+.vs ul{margin:0;padding-left:20px;font-size:15.5px}
+.vs li{margin:6px 0}
+@media (max-width:720px){.vs{grid-template-columns:1fr}}
+.lines{max-width:760px;margin-top:26px;padding-left:20px}
+.lines li{margin:10px 0}
+.lines b{color:var(--ink)}
+.pricing .terms{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px;max-width:900px}
+.pricing .terms div{border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:16px 18px;background:rgba(255,255,255,.035)}
+.pricing .terms b{display:block;font-family:var(--display);font-weight:900;font-size:28px;color:#fff;line-height:1.1}
+.pricing .terms span{font-size:14px;color:#9fb3c8}
+@media (max-width:720px){.pricing .terms{grid-template-columns:1fr}}
+.sw-final{background:linear-gradient(180deg,var(--night),var(--night-2));color:#b7c7da;text-align:center}
+.sw-final h2{color:#fff}
+.sw-final .ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.pricing{background:linear-gradient(180deg,var(--night),var(--night-2));color:#b7c7da}
+.pricing h2{color:#fff}
+</style>
+<!-- Meta Pixel (dataset 1693754829035693 · ad account 3514465940926) -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1693754829035693');
+fbq('track', 'PageView');
+// Any "Set up my shop" link → InitiateCheckout (the trial itself finishes on app.roengine.com).
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="https://app.roengine.com/signup"]');
+  if (a) fbq('track', 'InitiateCheckout');
+}, true);
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1693754829035693&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel -->
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+</defs></svg>
+
+<nav class="nav on-dark solid" id="nav">
+  <div class="wrap">
+    <a href="/" class="brand" aria-label="RO Engine home"><img src="/assets/brand/roe-mark-on-dark.svg" alt="" width="77" height="30" style="height:30px;width:auto"><span><span class="nm">RO Engine</span><span class="tg"><b>A</b>utomotive <b>I</b>ntelligence</span></span></a>
+    <div class="links">
+      <a href="#what" class="hide-m">What it does</a>
+      <a href="#pricing" class="hide-m">Pricing</a>
+      <a href="/demo/?utm_source=roengine.com&amp;utm_medium=site&amp;utm_campaign=demo&amp;utm_content=ai-phone-nav" class="hide-m">Live demo</a>
+      <a href="https://app.roengine.com/signup" class="btn btn-p">Set up my shop</a>
+    </div>
+  </div>
+</nav>
+
+<header class="ph-hero on-dark">
+  <div class="wrap grid">
+    <div>
+      <div class="eyebrow">AI phone answering, built in</div>
+      <h1>The phone gets answered. <span class="hl">The car gets booked.</span></h1>
+      <p class="sub">RO Engine&rsquo;s AI phone picks up when the counter can&rsquo;t, day or night, and books the work <b>onto your real schedule</b>. The call lands on the customer&rsquo;s record with the recording, transcript and summary. It&rsquo;s part of the shop system, not another app to sync.</p>
+      <div class="ctas">
+        <a class="btn btn-p" href="https://app.roengine.com/signup">Set up my shop &mdash; free for 90 days <svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-g" href="#what">See what it does</a>
+      </div>
+      <p class="price"><b>$199 a month</b> with everything in it: the AI phone, texting, booking and the shop system. AI phone add-ons on their own run $99&ndash;$299 a month.</p>
+    </div>
+    <div class="call" id="listen">
+      <div class="who"><span class="dot"></span><span>Hear it book a car<small>A real booking call, names changed and re-voiced</small></span></div>
+      <audio controls preload="none" src="/assets/demo/otto-sample-call.mp3">Your browser can&rsquo;t play this recording.</audio>
+      <ol>
+        <li>Answers by name, not &ldquo;press 1&rdquo;</li>
+        <li>Finds an open slot on the shop&rsquo;s own calendar</li>
+        <li>Books it as a repair order, car and concern included</li>
+        <li>Files the call on the customer, with a summary</li>
+      </ol>
+      <p class="fine">Sample call recorded for the RO Engine demo shop.</p>
+    </div>
+  </div>
+</header>
+
+<section id="what" style="background:var(--paper)">
+  <div class="wrap">
+    <div class="eyebrow">What it does</div>
+    <h2 style="margin-top:12px">Everything a good front desk does on the phone.</h2>
+    <div class="feat">
+      <div><h3>Books on your real schedule</h3><p>Same calendar, hours and capacity rules as your online booking and your advisors. It finds, moves and cancels appointments, and a new booking arrives as a repair order.</p></div>
+      <div><h3>Knows who&rsquo;s calling</h3><p>A card pops up on the screen with the caller&rsquo;s name, their open repair orders and promised times, or their last visit.</p></div>
+      <div><h3>Every call in one inbox</h3><p>Recording, transcript and summary, in the same thread as that customer&rsquo;s texts and emails, linked to their repair orders.</p></div>
+      <div><h3>Call-backs don&rsquo;t sit</h3><p>When a caller asks for an advisor, it shows up as a card on the dashboard, a pop-up on every screen and, if you want, a text to your team.</p></div>
+      <div><h3>Sales calls go nowhere</h3><p>Listing verifications, card processing, loans and SEO pitches get a polite no. No message, no alert, nobody interrupted.</p></div>
+      <div><h3>Sounds like your shop</h3><p>Give it a name and a personality, from professional to a little roast. Change what it says in plain English, with guardrails and one-click restore.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="built-in">
+  <div class="wrap">
+    <div class="eyebrow">Built in, not bolted on</div>
+    <h2 style="margin-top:12px">An add-on answers the phone. Built in, it runs the desk.</h2>
+    <div class="vs">
+      <div class="bolt"><h3>An AI phone add-on</h3><ul>
+        <li>Another subscription on top of your shop system</li>
+        <li>Its own calendar, synced to yours or not</li>
+        <li>Calls live in its app, away from the customer&rsquo;s history</li>
+        <li>Your advisors check one more place</li>
+      </ul></div>
+      <div class="built"><h3>RO Engine&rsquo;s AI phone</h3><ul>
+        <li>Included in the $199 plan, no add-on</li>
+        <li>Books straight onto the schedule your team uses</li>
+        <li>Calls sit on the customer, next to their repair orders</li>
+        <li>One inbox for calls, texts and email</li>
+      </ul></div>
+    </div>
+    <h3 style="margin-top:56px;font-size:24px;font-weight:800">The lines it doesn&rsquo;t cross</h3>
+    <ul class="lines">
+      <li><b>No prices over the phone.</b> It gives your diagnostic rate and nothing else. Estimates come from your advisor once the car is in.</li>
+      <li><b>Your rules are hard limits.</b> It never books past a full or closed day, and the cars you want to talk about first go to a person, not onto the schedule.</li>
+      <li><b>Nothing is promised that your team didn&rsquo;t agree to.</b> A call-back is passed on to your people, never guaranteed by the AI.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="pricing on-dark" id="pricing">
+  <div class="wrap">
+    <div class="eyebrow">Pricing</div>
+    <h2 style="margin-top:12px">The AI phone is in the plan.</h2>
+    <p class="lead" style="color:#b7c7da;margin-top:16px">One price, unlimited users, month to month. The launch price is locked in for as long as you stay; the regular price is $349.</p>
+    <div class="terms">
+      <div><b>$199</b><span>a month for RO Engine with the AI phone, texting, booking, inspections and the shop system</span></div>
+      <div><b>300 min</b><span>of AI phone a month included, then $0.35 a minute</span></div>
+      <div><b>~2 weeks</b><span>for the phone carriers to register your shop&rsquo;s number; everything else works the day you sign up</span></div>
+    </div>
+    <p style="margin-top:26px"><a href="/savings/" style="color:var(--teal-b);font-weight:700">Paying for an AI phone and other add-ons now? See what you&rsquo;d cancel &rarr;</a></p>
+  </div>
+</section>
+
+<section class="sw-final on-dark">
+  <div class="wrap">
+    <h2>Let it answer your phone for 90 days.</h2>
+    <div class="ctas">
+      <a class="btn btn-p" href="https://app.roengine.com/signup">Set up my shop &mdash; free for 90 days <svg><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-g" href="/#demo">Ask the shop owner first</a>
+    </div>
+  </div>
+</section>
+
+<footer class="on-dark">
+  <div class="wrap">
+    <a href="/" class="brand"><img src="/assets/brand/roe-mark-on-dark.svg" alt="" width="62" height="24" style="height:24px;width:auto"><span><span class="nm" style="font-size:16px">RO Engine</span><span class="tg"><b>A</b>utomotive <b>I</b>ntelligence</span></span></a>
+    <span>© 2026 RO Engine · <a href="mailto:joe@roengine.com">joe@roengine.com</a> · <a href="/changelog/">Release notes</a> · <a href="/compare/">Compare</a> · <a href="/savings/">Savings</a> · <a href="/privacy/">Privacy</a> · Built by a shop owner, for shop owners.</span>
+  </div>
+</footer>
+<script>
+// First play of the sample call → one event to Meta and GA4 (an "listened to the phone" audience).
+(function () {
+  var a = document.querySelector('#listen audio'), told = false
+  if (a) a.addEventListener('play', function () {
+    if (told) return; told = true
+    try { if (window.fbq) fbq('trackCustom', 'PhoneSamplePlay') } catch (e) {}
+    try { if (window.gtag) gtag('event', 'phone_sample_play') } catch (e) {}
+  })
+})()
+</script>
+<script src="/assets/chat.js?v=1" defer></script>
+</body>
+</html>
