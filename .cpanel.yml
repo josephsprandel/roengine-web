@@ -18,6 +18,8 @@ deployment:
     - /bin/cp -Rf assets $DEPLOYPATH
     - /bin/cp -Rf card-fees $DEPLOYPATH
     - /bin/cp -Rf new $DEPLOYPATH
+    # Switching landing page (ads, the VISION booth), live 2026-12-16
+    - /bin/cp -Rf switch $DEPLOYPATH
     - /bin/cp -Rf next $DEPLOYPATH
     - /bin/cp -Rf compare $DEPLOYPATH
     - /bin/cp -Rf savings $DEPLOYPATH
