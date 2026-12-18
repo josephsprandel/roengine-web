@@ -66,22 +66,118 @@ src="https://www.facebook.com/tr?id=1693754829035693&ev=PageView&noscript=1"
 <h1>Release notes</h1>
 <p class="lede">What changed in RO Engine, dated. Tell me what's broken and it shows up here. — Joe</p>
 
-<div class="release"><b>Current release: 1.0.0</b> · build <code>23f426c5</code> · November 29, 2026<br>
+<div class="release"><b>Current release: 1.0.0</b> · build <code>30b01357</code> · December 18, 2026<br>
 Changes run at AutoHouse first. Anything tagged reaches every shop with the next release.</div>
+
+<h2>December 18, 2026</h2>
+<ul>
+<li><b>No nonsense goes to the customer.</b> Before an estimate goes out, Mnemos reads what the customer will read. A reading that makes no sense (the wrong unit, a decimal that could mean two things, a number that contradicts the recommendation), a misspelling or a garbled sentence now <i>holds</i> the send. One click puts in Mnemos's corrected wording (he never guesses a number), or send it anyway with a reason, which goes in the RO's log. Several holds fold into one line, and his notes sit beside the estimate, so the preview shows only what the customer will see.</li>
+<li><b>Paid too much? Give it back or keep it as credit.</b> When a check or cash is more than the customer owes, enter the whole amount: choose Give it back, or Keep as account credit for the next visit. Spend it later with the Account credit payment method. The customer's page shows their balance and records refunds.</li>
+<li><b>Warranty payments don't text your customer.</b> A pay request for a warranty company (No card fee, or a Who pays name) is recorded as usual, but your customer no longer gets a receipt for money they didn't pay.</li>
+<li><b>Text any number on the customer's list.</b> The RO's Text customer window lists every phone on file. Tick the spouse, the fleet dispatcher or the primary; each gets its own text, so a reply comes back from that phone only.</li>
+<li><b>Vendors in the address book.</b> Customers now has a Vendors tab, and Parts Manager links there: every vendor with phone (tap to call), account number, email, website and notes, searchable by name, part of the number or a word from the notes. Repeats fold together with Merge into…: purchase orders and history move over, and orders that still carry the old name go to the one you kept.</li>
+</ul>
+
+<h2>December 17, 2026</h2>
+<ul>
+<li><b>Mnemos shows new people around.</b> A five-minute Getting started walkthrough in Mnemos's panel: add a customer, put their car on file, write the first repair order, build and send the estimate, and order parts through PartsTech. Take me there opens each page.</li>
+<li><b>Mnemos watches the work.</b> When someone changes an RO, Mnemos looks it over once the edits settle and comments when something looks off. He doesn't repeat himself.</li>
+<li><b>Ask Mnemos what the car is due for.</b> The RO's recommendation button now asks Mnemos, who reads the maintenance schedule against the car's mileage and history and writes the recommendations, parts included.</li>
+<li><b>Change due on cash.</b> Take $780 for a $767.23 bill: Post payment shows the change to give back.</li>
+<li><b>Pay requests for a set amount.</b> Send a pay link for an exact amount, with No card fee for a warranty company paying with its own card.</li>
+<li><b>A signature box on printed invoices.</b> When the customer hasn't signed online, the printed invoice has Signature and Date lines.</li>
+<li><b>Unsent estimate edits are kept.</b> Close Send to customer without sending and your edits are still there next time.</li>
+<li><b>Errors you'll actually see.</b> We went through every screen and background job: where something used to fail quietly and look like "no data", it now says what went wrong.</li>
+<li><b>Fixed:</b> a customer could get the same review request or six-month reminder twice; the unfinished online booking alert now shows the customer's car.</li>
+</ul>
+
+<h2>December 16, 2026</h2>
+<ul>
+<li><b>Financials on every job.</b> The $ button that shows the RO's cost, profit and margin is now on each job and recommendation too.</li>
+<li><b>Apply the matrix to a whole job.</b> One click on a job's Parts bar puts every part back on your markup matrix price.</li>
+<li><b>A shop-only note under each job.</b> "Customer says the light came on yesterday, please advise": a note for the shop that the customer never sees.</li>
+<li><b>Settings search finds everything.</b> Every Settings page and card can now be found by searching for it.</li>
+</ul>
+
+<h2>December 14, 2026</h2>
+<ul>
+<li><b>Time off and shop events on the Schedule.</b> Click an empty slot to add a job, an employee's days off (one day, part of a day, or a range) or a shop event. They show on the Schedule and the shop board.</li>
+<li><b>Start an RO from a phone call.</b> When a customer on file calls and has nothing open, the caller pop-up has Create RO.</li>
+<li><b>Service history with prices.</b> The service history report can include prices, a switch you can limit by role.</li>
+<li><b>Fixed:</b> inspection notes typed on the RO could be lost after a "changed the same field" message; the check-in window now fits a phone screen.</li>
+</ul>
+
+<h2>December 13, 2026</h2>
+<ul>
+<li><b>Chat on your own website.</b> A chat button for your shop's website, answered by AI that knows your shop, with Text me back so a visitor can continue by text. Off until you turn it on in Settings → Customer Comms → Website Chat.</li>
+</ul>
+
+<h2>December 12, 2026</h2>
+<ul>
+<li><b>See who didn't finish booking.</b> Online booking saves the contact details from the first step. When someone stops partway, the desk gets their name, number, the car and what they wanted, so you can call and finish it, plus where your online bookings come from and where people drop off.</li>
+<li><b>Canned jobs find the parts for each car.</b> Add a canned job and RO Engine finds the right parts for this car, from your shelf first, then PartsTech. Recommendations use your canned jobs too, so a brake flush uses the fluid you've already set up.</li>
+<li><b>Old recommendations, today's prices.</b> A recommendation brought back from an earlier visit is re-priced, and shows "Price changed since …" when it has.</li>
+<li><b>Pre-visit estimates on the Schedule</b>, with their own icon and colour.</li>
+<li><b>Only OBD adapters in the Bluetooth list.</b> No more picking your scan adapter out of every speaker and headset in the building.</li>
+</ul>
+
+<h2>December 11, 2026</h2>
+<ul>
+<li><b>Counter sales.</b> Sell parts over the counter without an RO: no labor lines, just the parts, paid and done. Desk staff only, with a switch to hide it.</li>
+<li><b>Quote requests from your website.</b> A quote page for your site: the customer (or their AI assistant) picks the car and describes the job, and it arrives in RO Engine as an estimate to price.</li>
+<li><b>Autel MaxiSys reports on the RO.</b> Every diagnostic report the MaxiSys uploads to Autel Cloud lands on the RO for that car, with the RO Engine Parts extension.</li>
+<li><b>Parts Catalog without a VIN.</b> Pick the year, make and model to search PartsTech when the VIN isn't in yet.</li>
+<li><b>Cars you want to hear about first.</b> List the makes you'd rather talk about before booking (exotics, classics) and a maximum vehicle age; online booking asks those customers to call.</li>
+<li><b>Mnemos has a new voice</b>, and reads shop shorthand (".25 hrs", "ROs") as words.</li>
+<li><b>Fixed:</b> a customer's cancelled appointment now leaves the Schedule; voice input no longer types words twice.</li>
+</ul>
+
+<h2>December 10, 2026</h2>
+<ul>
+<li><b>Never miss a customer's answer.</b> When a customer approves or declines on their estimate, a pop-up stays on screen until someone acknowledges it, like the phone call pop-up.</li>
+<li><b>New date and time pickers</b> in your theme, with times in quarter hours and only your open hours to pick from.</li>
+<li><b>Fixed:</b> the shop-floor view could show a customer's phone number.</li>
+</ul>
+
+<h2>December 9, 2026</h2>
+<ul>
+<li><b>Speak the readings.</b> In the tech app, Speak readings fills in tire tread and brake pads from what the tech says ("tires 8 8 6 6, rear pads 7 millimeters"), and brake linings turn red, yellow or green from the reading.</li>
+</ul>
+
+<h2>December 8, 2026</h2>
+<ul>
+<li><b>Margin and approval reports.</b> Four new built-in reports on your margins and how many recommendations customers approve.</li>
+</ul>
+
+<h2>December 7, 2026</h2>
+<ul>
+<li><b>Pay from the customer portal.</b> Customers can pay an invoice from their online account.</li>
+<li><b>Appointment notices with calendar links.</b> Every new or moved appointment sends the customer the time by email and text, with Add to calendar links. A moved one reads Rescheduled, and Confirm only appears the day before.</li>
+<li><b>Stock orders through PartsTech</b>, a blank PO when you need one, and the day's SSF cart pulled onto one PO. The invoice reader matches RO numbers written on invoice lines.</li>
+<li><b>Tire program settings</b>, and the tire package's lifetime rotation and balance is tracked on the car.</li>
+<li><b>New caller? Create customer</b> from the caller pop-up with the number filled in.</li>
+<li><b>Fixed:</b> photos in the customer portal didn't load from November 29 to December 7.</li>
+</ul>
+
+<h2>December 5, 2026</h2>
+<ul>
+<li><b>Snap-on scans on the RO.</b> Code scans your Snap-on tool uploads to ALTUS show up on the RO for that car: pre-scan, post-scan, every code with what it means, and what cleared since the pre-scan.</li>
+<li><b>Explainer film: the battery manager.</b> Why a new battery needs registering, played right on the customer's estimate.</li>
+</ul>
 
 <h2>December 4, 2026</h2>
 <ul>
-<li><b>Estimates show the whole bill.</b> When a customer approves recommendations, the estimate now lists the work already on their repair order (the diagnosis, the oil change they came in for) and shows the subtotal, estimated taxes &amp; fees, and the estimated total, worked out the way the invoice will, on the page and where they sign. No more “I approved $600, why is it $820?” <span class="tag">AutoHouse first</span></li>
+<li><b>Estimates show the whole bill.</b> When a customer approves recommendations, the estimate now lists the work already on their repair order (the diagnosis, the oil change they came in for) and shows the subtotal, estimated taxes &amp; fees, and the estimated total, worked out the way the invoice will, on the page and where they sign. No more “I approved $600, why is it $820?”</li>
 </ul>
 
 <h2>November 30, 2026</h2>
 <ul>
-<li><b>Back to the matrix price in one click.</b> Open a part on the RO and, above Sell Price, Matrix price shows what your markup matrix charges for that cost. Click it to put the price back after an override, or to price a part brought over with an old price. It shows a check mark when the price already matches. <span class="tag">AutoHouse first</span></li>
-<li><b>Who worked on it, in the service history.</b> A car's service history now shows the tech on each past visit, in the Vehicle Service History window on the RO and on the car's full history page. Visits from before RO Engine show the tech your old system had, where it had one. <span class="tag">AutoHouse first</span></li>
-<li><b>A suggested reply, ready in the box.</b> Open a conversation in Communications and, when the customer's last text hasn't been answered, the reply box already holds a suggested reply. Check it, change anything, and send. Another writes a different one, Clear empties the box. It never sends by itself and never quotes prices. <span class="tag">AutoHouse first</span></li>
-<li><b>Quick replies in the text box.</b> The speech-bubble button beside Send drops a saved reply into the box. “Book an appointment” sends the customer your online booking link and the phone assistant's number, with their name filled in. Edit them or add your own in Settings → Communications → Quick replies. <span class="tag">AutoHouse first</span></li>
-<li><b>Order a part number for stock in PartsTech.</b> Parts Manager → Order in PartsTech opens PartsTech with no car, in a cart stamped with the next stock PO number. Search the part number and check out there; the order shows up in Purchase Orders as a stock PO, already ordered, with the confirmation number. Needs the latest RO Engine Parts extension. <span class="tag">AutoHouse first</span></li>
-<li><b>Approved recommendations stay where they were approved.</b> Under Not on this RO, an RO now lists only the car's recommendations that are still pending or were declined. Once the customer approves a recommendation, it stays on the RO where they approved it and no longer shows up on the car's later visits. <span class="tag">AutoHouse first</span></li>
+<li><b>Back to the matrix price in one click.</b> Open a part on the RO and, above Sell Price, Matrix price shows what your markup matrix charges for that cost. Click it to put the price back after an override, or to price a part brought over with an old price. It shows a check mark when the price already matches.</li>
+<li><b>Who worked on it, in the service history.</b> A car's service history now shows the tech on each past visit, in the Vehicle Service History window on the RO and on the car's full history page. Visits from before RO Engine show the tech your old system had, where it had one.</li>
+<li><b>A suggested reply, ready in the box.</b> Open a conversation in Communications and, when the customer's last text hasn't been answered, the reply box already holds a suggested reply. Check it, change anything, and send. Another writes a different one, Clear empties the box. It never sends by itself and never quotes prices.</li>
+<li><b>Quick replies in the text box.</b> The speech-bubble button beside Send drops a saved reply into the box. “Book an appointment” sends the customer your online booking link and the phone assistant's number, with their name filled in. Edit them or add your own in Settings → Communications → Quick replies.</li>
+<li><b>Order a part number for stock in PartsTech.</b> Parts Manager → Order in PartsTech opens PartsTech with no car, in a cart stamped with the next stock PO number. Search the part number and check out there; the order shows up in Purchase Orders as a stock PO, already ordered, with the confirmation number. Needs the latest RO Engine Parts extension.</li>
+<li><b>Approved recommendations stay where they were approved.</b> Under Not on this RO, an RO now lists only the car's recommendations that are still pending or were declined. Once the customer approves a recommendation, it stays on the RO where they approved it and no longer shows up on the car's later visits.</li>
 </ul>
 
 <h2>November 29, 2026</h2>
