@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4VST4NBNJY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-4VST4NBNJY');
+</script>
+<!-- RO Engine attribution capture -->
+<script>
+(function () {
+  var MAXAGE = 60 * 60 * 24 * 90;
+  var CLICK = ['gclid','gbraid','wbraid','fbclid'], UTM = ['utm_source','utm_medium','utm_campaign','utm_content'];
+  var qs = new URLSearchParams(window.location.search);
+  var has = function (keys) { return keys.some(function (k) { return qs.get(k); }); };
+  // The first outside page that sent the visitor (origin + path only), kept from the first visit: a Meta ad
+  // link without tags still shows up as facebook.com.
+  var ref = '';
+  try { var r = new URL(document.referrer); if (/^https?:$/.test(r.protocol) && !/(^|[.])roengine[.]com$/.test(r.hostname)) ref = (r.origin + r.pathname).slice(0, 200); } catch (e) {}
+  if (!has(CLICK) && !has(UTM) && !ref) return;
+  var cur = {};
+  try { var m = document.cookie.match(/(?:^|; )re_attr=([^;]*)/); if (m) cur = JSON.parse(decodeURIComponent(m[1])) || {}; } catch (e) { cur = {}; }
+  if (!has(CLICK) && !has(UTM) && cur.ref) return;
+  // Only a newer ad click replaces an ad-click ID. A later non-ad visit (a newsletter link with
+  // utm_* tags) updates the campaign tags but must not erase the click Google Ads credits.
+  if (has(CLICK)) { CLICK.forEach(function (k) { delete cur[k]; if (qs.get(k)) cur[k] = qs.get(k); }); cur._ts = new Date().toISOString(); }
+  if (has(UTM)) { UTM.forEach(function (k) { delete cur[k]; if (qs.get(k)) cur[k] = qs.get(k); }); }
+  if (ref && !cur.ref) cur.ref = ref;
+  if (!cur._ts) cur._ts = new Date().toISOString();
+  document.cookie = 're_attr=' + encodeURIComponent(JSON.stringify(cur)) +
+    ';max-age=' + MAXAGE + ';path=/;domain=.roengine.com;samesite=lax;secure';
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect your AI assistant to your repair shop | RO Engine</title>
+<meta name="description" content="If your repair shop runs on RO Engine, connect your own AI assistant to your account there: it reads your cars, estimates and invoices, and can book a visit or answer an estimate after you say yes. Works with Claude. ChatGPT and Gemini support is on the way.">
+<link rel="canonical" href="https://roengine.com/assistant/">
+<meta name="theme-color" content="#0b1524">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RO Engine">
+<meta property="og:url" content="https://roengine.com/assistant/">
+<meta property="og:title" content="Ask your AI assistant about your car. It can ask your shop.">
+<meta property="og:description" content="Connect Claude to your account at a shop that runs on RO Engine: your cars, estimates, invoices and visits, and booking after you say yes.">
+<meta property="og:image" content="https://roengine.com/assets/brand/og-image.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ask your AI assistant about your car. It can ask your shop.">
+<meta name="twitter:description" content="Connect Claude to your account at a shop that runs on RO Engine. ChatGPT and Gemini support is on the way.">
+<meta name="twitter:image" content="https://roengine.com/assets/brand/og-image.png?v=2">
+<link rel="alternate" type="text/plain" title="LLM summary" href="https://roengine.com/llms.txt">
+<link rel="icon" href="/assets/brand/roe-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/roe-icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ── Tokens ──────────────────────────────────────────────────────────── */
+:root{
+  --night:#0b1524; --night-2:#12233d; --navy:#14263f; --blue:#2d4d78; --blue-v:#3f7fc4;
+  --teal:#3fb5ae; --teal-b:#4fd1c9; --teal-w:#e8f8f6;
+  --ink:#101a26; --ink-2:#4a5c70; --ink-3:#8598ab; --line:#e2ecf4; --paper:#f6f8fb; --w:#fff;
+  --red:#e0625c; --amber:#e3a33b; --green:#2f9e69;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --display:'Archivo',system-ui,sans-serif; --body:'Plus Jakarta Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--w);color:var(--ink-2);font-family:var(--body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,svg{display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);color:var(--ink);margin:0;letter-spacing:-.02em;line-height:1.05}
+h2{font-size:clamp(32px,4.4vw,52px);font-weight:800;font-stretch:108%}
+.eyebrow{font-family:var(--display);font-weight:700;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--teal)}
+.lead{font-size:19px;color:var(--ink-2);max-width:680px}
+section{padding:110px 0}
+@media (max-width:720px){section{padding:76px 0}body{font-size:16px}}
+
+/* ── Logo ────────────────────────────────────────────────────────────── */
+.on-dark .brand .nm{color:#fff}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand .nm{font-family:var(--display);font-weight:700;font-size:19px;color:var(--ink);letter-spacing:-.01em;line-height:1}
+.brand .tg{display:block;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-top:4px}
+.brand .tg b{color:var(--teal);font-weight:800}
+.on-dark .brand .tg b{color:var(--teal-b)}
+
+/* ── Buttons ─────────────────────────────────────────────────────────── */
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--body);font-weight:700;font-size:16px;text-decoration:none;border-radius:12px;padding:15px 24px;transition:transform .2s var(--ease),box-shadow .2s var(--ease),background .2s}
+.btn svg{width:18px;height:18px}
+.btn-p{background:var(--teal);color:#062a28;box-shadow:0 10px 30px -10px rgba(63,181,174,.7)}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 16px 36px -12px rgba(63,181,174,.8)}
+.btn-g{color:#fff;border:1px solid rgba(255,255,255,.22)}
+.btn-g:hover{background:rgba(255,255,255,.07)}
+
+/* ── Nav ─────────────────────────────────────────────────────────────── */
+.nav{position:sticky;top:0;z-index:50;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(11,21,36,.86);backdrop-filter:blur(14px);border-color:rgba(255,255,255,.08)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:72px}
+.nav .links{margin-left:auto;display:flex;gap:26px;align-items:center}
+.nav .links a{color:#c8d6e6;text-decoration:none;font-weight:600;font-size:15px}
+.nav .links a:hover{color:#fff}
+.nav .btn{padding:10px 18px;font-size:14.5px;white-space:nowrap}
+@media (max-width:860px){.nav .links a.hide-m{display:none}}
+@media (max-width:520px){.brand .tg{display:none}.brand .nm{font-size:17px}.nav .btn{padding:9px 14px;font-size:13.5px}.nav .wrap{gap:14px}}
+
+footer{background:var(--night);border-top:1px solid rgba(255,255,255,.07);color:#7f93aa;font-size:14px;padding:30px 0}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer a{color:#b7c7da;text-decoration:none}
+
+/* ── Assistant page ──────────────────────────────────────────────────── */
+.as-hero{background:linear-gradient(180deg,var(--night),var(--night-2));color:#b7c7da;margin-top:-72px;padding:150px 0 90px}
+.as-hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.as-hero h1{color:#fff;font-size:clamp(36px,5.2vw,60px);font-weight:900;font-stretch:108%;margin-top:16px}
+.as-hero h1 .hl{color:var(--teal-b)}
+.as-hero .sub{font-size:19px;max-width:600px;margin:22px 0 30px}
+.as-hero .sub b{color:#fff}
+.as-hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:900px){.as-hero .grid{grid-template-columns:1fr;gap:36px}}
+.panel{border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:24px;background:rgba(255,255,255,.04);box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.panel .lbl{color:#fff;font-weight:700;font-size:15px}
+.panel .fine{font-size:13.5px;color:#8fa4ba;margin:14px 0 0}
+.panel .fine b{color:#dbe6f2}
+.panel ol{list-style:none;margin:16px 0 0;padding:0;font-size:14.5px}
+.panel li{display:flex;gap:10px;padding:9px 0;border-top:1px solid rgba(255,255,255,.08);color:#c8d6e6}
+.panel li::before{content:"✓";color:var(--teal-b);font-weight:800}
+
+/* The address box: big enough to read out loud, one tap to copy. */
+.addr{display:flex;align-items:stretch;margin-top:10px;border-radius:12px;overflow:hidden;border:1px solid rgba(79,209,201,.45);background:#0f1d31}
+.addr code{flex:1;min-width:0;padding:13px 14px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15.5px;color:#fff;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere}
+.addr button{flex:none;border:0;border-left:1px solid rgba(79,209,201,.45);background:rgba(79,209,201,.12);color:var(--teal-b);font:700 14px var(--body);padding:0 16px;cursor:pointer}
+.addr button:hover{background:rgba(79,209,201,.22)}
+@media (max-width:520px){.addr{flex-direction:column}.addr code{font-size:13px;padding:12px;white-space:nowrap;overflow-x:auto;overflow-wrap:normal}.addr button{border-left:0;border-top:1px solid rgba(79,209,201,.45);padding:10px 16px}.addr.light button{border-top-color:rgba(63,181,174,.5)}}
+.addr.light{border-color:rgba(63,181,174,.5);background:var(--w)}
+.addr.light code{color:var(--ink)}
+.addr.light button{background:var(--teal-w);color:#1f6f6a;border-left-color:rgba(63,181,174,.5)}
+
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.feat div{border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--w)}
+.feat h3{font-size:21px;font-weight:800;margin-bottom:8px}
+.feat p{margin:0;font-size:15.5px}
+@media (max-width:900px){.feat{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.feat{grid-template-columns:1fr}}
+
+.steps{list-style:none;counter-reset:s;margin:36px 0 0;padding:0;max-width:760px}
+.steps li{counter-increment:s;position:relative;padding:0 0 26px 58px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-family:var(--display);font-weight:900;color:var(--teal);background:var(--teal-w)}
+.steps h3{font-size:20px;font-weight:800;margin-bottom:4px}
+.steps p{margin:0;font-size:16px}
+.steps b{color:var(--ink)}
+.after{max-width:760px;margin-top:6px;padding:18px 22px;border-radius:14px;background:var(--paper);border:1px solid var(--line);font-size:15.5px}
+.after p{margin:0 0 8px}.after p:last-child{margin:0}
+.after b{color:var(--ink)}
+
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px;max-width:960px}
+.vs div{border-radius:18px;padding:24px 26px}
+.vs .no{border:1px solid var(--line);background:var(--paper)}
+.vs .yes{border:1px solid rgba(63,181,174,.45);background:var(--teal-w)}
+.vs h3{font-size:19px;font-weight:800;margin-bottom:10px}
+.vs ul{margin:0;padding-left:20px;font-size:15.5px}
+.vs li{margin:6px 0}
+@media (max-width:720px){.vs{grid-template-columns:1fr}}
+.lines{max-width:760px;margin-top:22px;padding-left:20px}
+.lines li{margin:10px 0}
+.lines b{color:var(--ink)}
+h3.sub-h{margin-top:56px;font-size:24px;font-weight:800}
+
+.shops{background:linear-gradient(180deg,var(--night),var(--night-2));color:#b7c7da}
+.shops h2,.shops h3{color:#fff}
+.shops .lead{color:#b7c7da}
+.ctrl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
+.ctrl div{border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:20px 22px;background:rgba(255,255,255,.035)}
+.ctrl h3{font-size:17px;font-weight:800;margin-bottom:8px;line-height:1.25}
+.ctrl p{margin:0;font-size:14.5px;color:#9fb3c8}
+.ctrl q{color:#dbe6f2}
+@media (max-width:900px){.ctrl{grid-template-columns:1fr}}
+.shops .lines b{color:#fff}
+.inc{margin-top:44px;display:flex;gap:22px;align-items:center;flex-wrap:wrap;border:1px solid rgba(79,209,201,.35);border-radius:18px;padding:22px 26px;background:rgba(79,209,201,.06)}
+.inc b.big{font-family:var(--display);font-weight:900;font-size:30px;color:#fff;line-height:1}
+.inc p{margin:0;flex:1;min-width:260px;font-size:15.5px}
+
+.sw-final{background:linear-gradient(180deg,var(--night),var(--night-2));color:#b7c7da;text-align:center;border-top:1px solid rgba(255,255,255,.07)}
+.sw-final h2{color:#fff}
+.sw-final .ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+</style>
+<!-- Meta Pixel (dataset 1693754829035693 · ad account 3514465940926) -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1693754829035693');
+fbq('track', 'PageView');
+// Any "Set up my shop" link → InitiateCheckout (the trial itself finishes on app.roengine.com).
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="https://app.roengine.com/signup"]');
+  if (a) fbq('track', 'InitiateCheckout');
+}, true);
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1693754829035693&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel -->
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+</defs></svg>
+
+<nav class="nav on-dark solid" id="nav">
+  <div class="wrap">
+    <a href="/" class="brand" aria-label="RO Engine home"><img src="/assets/brand/roe-mark-on-dark.svg" alt="" width="77" height="30" style="height:30px;width:auto"><span><span class="nm">RO Engine</span><span class="tg"><b>A</b>utomotive <b>I</b>ntelligence</span></span></a>
+    <div class="links">
+      <a href="#setup" class="hide-m">Connect it</a>
+      <a href="#shared" class="hide-m">What&rsquo;s shared</a>
+      <a href="#shops" class="hide-m">For shops</a>
+      <a href="https://app.roengine.com/signup" class="btn btn-p">Set up my shop</a>
+    </div>
+  </div>
+</nav>
+
+<header class="as-hero on-dark">
+  <div class="wrap grid">
+    <div>
+      <div class="eyebrow">Your AI assistant, connected to your shop</div>
+      <h1>Ask your AI assistant about your car. <span class="hl">It can ask your shop.</span></h1>
+      <p class="sub">If your repair shop runs on RO Engine, you can connect your own AI assistant to your account there. It reads <b>your cars, estimates, invoices and visits</b>, and after you say yes it can book a visit, send the shop a message or answer an estimate.</p>
+      <div class="ctas">
+        <a class="btn btn-p" href="#setup">Connect it in four steps <svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-g" href="#shops">I run a shop</a>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="lbl">The connector address</div>
+      <div class="addr"><code>https://connect.roengine.com/mcp</code><button type="button" data-copy="https://connect.roengine.com/mcp" aria-label="Copy the connector address">Copy</button></div>
+      <p class="fine"><b>Works with Claude.</b> ChatGPT and Gemini support is on the way.</p>
+      <ol>
+        <li>One address for every RO Engine shop</li>
+        <li>Sign in with a code your shop texts you</li>
+        <li>Only your own household&rsquo;s records</li>
+        <li>Nothing booked, sent or approved without your yes</li>
+      </ol>
+    </div>
+  </div>
+</header>
+
+<section id="owners" style="background:var(--paper)">
+  <div class="wrap">
+    <div class="eyebrow">For car owners</div>
+    <h2 style="margin-top:12px">What your assistant can do.</h2>
+    <p class="lead" style="margin-top:16px">Ask in your own words, the way you&rsquo;d ask the front counter. Your assistant answers from your shop&rsquo;s records, not from a guess.</p>
+    <div class="feat">
+      <div><h3>Your cars and what&rsquo;s due</h3><p>Each car on your account, the work your shop still recommends, and the maintenance coming due.</p></div>
+      <div><h3>What the shop found</h3><p>Open estimates with what the technician found, and each service explained in plain words.</p></div>
+      <div><h3>Visits and invoices</h3><p>Past visits and invoices, a car that&rsquo;s in the shop right now, and visits you&rsquo;ve booked.</p></div>
+      <div><h3>Book a visit</h3><p>Finds an open time and books it under your shop&rsquo;s own online booking rules, once you say yes.</p></div>
+      <div><h3>Message the shop</h3><p>Sends your shop a message for you, once you&rsquo;ve seen what it will say and said yes.</p></div>
+      <div><h3>Answer an estimate</h3><p>Approves or declines items on your estimate when you tell it to. It can also ask the shop to text you the pay link. It never takes or moves money.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="setup">
+  <div class="wrap">
+    <div class="eyebrow">Connect it</div>
+    <h2 style="margin-top:12px">Four steps in Claude.</h2>
+    <ol class="steps">
+      <li><h3>Open Connectors</h3><p>In Claude on the web or the desktop app, go to <b>Settings &rarr; Connectors</b> and choose <b>Add custom connector</b>.</p></li>
+      <li><h3>Paste the address</h3><p>Give it a name you&rsquo;ll recognize, like &ldquo;My repair shop,&rdquo; and paste this address:</p>
+        <div class="addr light" style="max-width:520px"><code>https://connect.roengine.com/mcp</code><button type="button" data-copy="https://connect.roengine.com/mcp" aria-label="Copy the connector address">Copy</button></div></li>
+      <li><h3>Sign in with your phone</h3><p>Enter the mobile number your shop has on file. Your shop texts you a code; type it in.</p></li>
+      <li><h3>Check the shop and approve</h3><p>The next screen names your shop and what will be shared. If it&rsquo;s right, approve it.</p></li>
+    </ol>
+    <div class="after">
+      <p><b>That&rsquo;s it.</b> Once it&rsquo;s added, it works in Claude&rsquo;s phone app and in Claude Duet too.</p>
+      <p><b>No code?</b> Your shop needs its customer portal turned on, and the code goes to the mobile number it has on file for you. Ask the shop to check both.</p>
+      <p><b>ChatGPT or Gemini?</b> Support is on the way. The connector is built to their published requirements, but we haven&rsquo;t connected from them yet, so we&rsquo;re not calling them ready.</p>
+    </div>
+  </div>
+</section>
+
+<section id="shared" style="background:var(--paper)">
+  <div class="wrap">
+    <div class="eyebrow">Your records, your call</div>
+    <h2 style="margin-top:12px">What&rsquo;s shared, and what isn&rsquo;t.</h2>
+    <p class="lead" style="margin-top:16px">Your assistant sees what your shop&rsquo;s customer portal shows you, and only while you&rsquo;re connected.</p>
+    <div class="vs">
+      <div class="yes"><h3>Your assistant can see</h3><ul>
+        <li>Your household&rsquo;s cars</li>
+        <li>Recommended work and maintenance due</li>
+        <li>Visits, invoices and estimates</li>
+        <li>Your messages with the shop</li>
+        <li>Visits you&rsquo;ve booked, and a car in the shop now</li>
+      </ul></div>
+      <div class="no"><h3>It never gets</h3><ul>
+        <li>Anyone else&rsquo;s records</li>
+        <li>A price that isn&rsquo;t written on your estimate: no quotes</li>
+        <li>Your money: it can&rsquo;t take or move a payment</li>
+        <li>A shop that didn&rsquo;t text you a code</li>
+      </ul></div>
+    </div>
+    <h3 class="sub-h">The rules built in</h3>
+    <ul class="lines">
+      <li><b>Only your own household.</b> The sign-in is your mobile number and a code sent to it; the records are the ones your shop keeps for you.</li>
+      <li><b>Prices only as written.</b> Your assistant can read the prices on an estimate your shop sent. It doesn&rsquo;t quote, and neither does RO Engine.</li>
+      <li><b>Each shop with its own code.</b> If you use more than one RO Engine shop, each one connects only with a code that shop texted you.</li>
+      <li><b>Your yes first.</b> Your assistant is told to show you exactly what it will book, send or approve, and to wait for your yes.</li>
+      <li><b>Your shop knows.</b> Anything your assistant approves is marked as approved by your AI assistant, not by you in person. You get a text or email listing what was approved, and your shop may call to confirm a larger approval.</li>
+      <li><b>Connections last 30 days.</b> After that, sign in again with a new code.</li>
+    </ul>
+    <h3 class="sub-h">To disconnect</h3>
+    <p style="max-width:760px;margin:14px 0 0">In Claude, go to <b style="color:var(--ink)">Settings &rarr; Connectors</b> and remove the connector. The connection also ends by itself after 30 days, and right away if your shop turns off its customer portal.</p>
+  </div>
+</section>
+
+<section class="shops on-dark" id="shops">
+  <div class="wrap">
+    <div class="eyebrow">For shop owners</div>
+    <h2 style="margin-top:12px">Your customers&rsquo; assistants can reach your shop.</h2>
+    <p class="lead" style="margin-top:16px">More people run errands through an AI assistant: look it up, book it, answer it. When one of your customers asks theirs about the car, it can read their records at your shop and book under your rules, instead of guessing. Shops on RO Engine are ready for that today.</p>
+    <h3 class="sub-h" style="font-size:22px">What you control</h3>
+    <div class="ctrl">
+      <div><h3>Booking and messages</h3><p>A switch: <q>Customers&rsquo; AI assistants may book and message.</q> Bookings follow your online booking rules and capacity. Turn it off and assistants only read.</p></div>
+      <div><h3>Approvals and pay links</h3><p>A switch: <q>Customers&rsquo; AI assistants may approve work and request payment links.</q> An assistant&rsquo;s approval is never a signature. It shows as <q>Approved by the customer&rsquo;s AI assistant, not by the customer in person</q> on the RO, in its activity log and in Messages.</p></div>
+      <div><h3>Call to confirm</h3><p>Flag assistant approvals over an amount you pick ($500 to start, or none). Over it, the RO gets a Call to confirm item until someone marks it confirmed with the customer. It never holds up the work.</p></div>
+    </div>
+    <ul class="lines" style="max-width:860px;margin-top:30px">
+      <li><b>It runs on your customer portal.</b> Turn the portal on in Settings and your customers can connect; turn it off and every connection to your shop stops.</li>
+      <li><b>Nothing new to learn.</b> Bookings land on the schedule like online bookings. Messages land in your one inbox.</li>
+      <li><b>No prices it shouldn&rsquo;t give.</b> It reads what&rsquo;s written on an estimate you sent, and never quotes.</li>
+      <li><b>Money stays with you.</b> It can ask you to text the pay link. It can&rsquo;t take or move a payment.</li>
+    </ul>
+    <div class="inc">
+      <b class="big">Included</b>
+      <p>It comes with RO Engine&rsquo;s one plan, like everything else. No add-on, no extra fee, nothing to install. Works with Claude today; ChatGPT and Gemini support is on the way.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sw-final on-dark">
+  <div class="wrap">
+    <h2>Be the shop their assistant can reach.</h2>
+    <div class="ctas">
+      <a class="btn btn-p" href="https://app.roengine.com/signup">Set up my shop &mdash; free for 90 days <svg><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-g" href="/#demo">Ask the shop owner first</a>
+    </div>
+  </div>
+</section>
+
+<footer class="on-dark">
+  <div class="wrap">
+    <a href="/" class="brand"><img src="/assets/brand/roe-mark-on-dark.svg" alt="" width="62" height="24" style="height:24px;width:auto"><span><span class="nm" style="font-size:16px">RO Engine</span><span class="tg"><b>A</b>utomotive <b>I</b>ntelligence</span></span></a>
+    <span>© 2026 RO Engine · <a href="mailto:joe@roengine.com">joe@roengine.com</a> · <a href="/changelog/">Release notes</a> · <a href="/compare/">Compare</a> · <a href="/savings/">Savings</a> · <a href="/privacy/">Privacy</a> · Built by a shop owner, for shop owners.</span>
+  </div>
+</footer>
+<script>
+// Copy the connector address. Falls back to selecting it (the code box is user-select:all).
+(function () {
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var text = b.getAttribute('data-copy'), done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy' }, 1800) }
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(done, function () { select(b) }) } else { select(b) }
+    })
+  })
+  function select(b) {
+    var c = b.parentNode.querySelector('code'), r = document.createRange(); r.selectNodeContents(c)
+    var s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Press Ctrl+C'
+  }
+})()
+</script>
+<script src="/assets/chat.js?v=1" defer></script>
+</body>
+</html>
