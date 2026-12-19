@@ -2,6 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- ChatGPT ads pixel (OpenAI Measurement Pixel). Events mirror the Meta pixel: page_viewed on load; custom
+     signup_click on any "Set up my shop" link (Meta's InitiateCheckout); custom demo_open into the demo shop;
+     lead_created on the contact form. The trial itself is measured on app.roengine.com/signup. -->
+<script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"BFt8yoQY2p8U84wGUfrtvP",debug:true});
+oaiq("measure","page_viewed",{type:"contents",contents:[{id:location.pathname,name:document.title.slice(0,100),content_type:"page"}]});
+document.addEventListener('click',function(e){if(!e.target.closest)return;
+  if(e.target.closest('a[href^="https://app.roengine.com/signup"]'))oaiq("measure","custom",{type:"custom"},{custom_event_name:"signup_click"});
+  if(e.target.closest('a[href^="https://demo.roengine.com"]'))oaiq("measure","custom",{type:"custom"},{custom_event_name:"demo_open"});
+},true);</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4VST4NBNJY"></script>
 <script>

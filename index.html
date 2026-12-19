@@ -2,6 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- ChatGPT ads pixel (OpenAI Measurement Pixel). Events mirror the Meta pixel: page_viewed on load; custom
+     signup_click on any "Set up my shop" link (Meta's InitiateCheckout); custom demo_open into the demo shop;
+     lead_created on the contact form. The trial itself is measured on app.roengine.com/signup. -->
+<script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"BFt8yoQY2p8U84wGUfrtvP",debug:true});
+oaiq("measure","page_viewed",{type:"contents",contents:[{id:location.pathname,name:document.title.slice(0,100),content_type:"page"}]});
+document.addEventListener('click',function(e){if(!e.target.closest)return;
+  if(e.target.closest('a[href^="https://app.roengine.com/signup"]'))oaiq("measure","custom",{type:"custom"},{custom_event_name:"signup_click"});
+  if(e.target.closest('a[href^="https://demo.roengine.com"]'))oaiq("measure","custom",{type:"custom"},{custom_event_name:"demo_open"});
+},true);</script>
 <meta name="business-profile-verification" content="QDRsqV6w3DKMhGB9BsW4m7gKSo8uUt6IX1a_dJb0I3g">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4VST4NBNJY"></script>
@@ -1419,7 +1428,7 @@ src="https://www.facebook.com/tr?id=1693754829035693&ev=PageView&noscript=1"
       try {
         const r = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
         const d = await r.json()
-        if (r.ok && d.ok) { window.fbq && fbq('track', 'Lead'); form.innerHTML = '<div class="sent"><b>Got it.</b><p>I\'ll be in touch within one business day — usually sooner.</p></div>'; return }
+        if (r.ok && d.ok) { window.fbq && fbq('track', 'Lead'); window.oaiq && oaiq('measure', 'lead_created', { type: 'customer_action' }); form.innerHTML = '<div class="sent"><b>Got it.</b><p>I\'ll be in touch within one business day — usually sooner.</p></div>'; return }
         throw new Error(d.error || 'Something went wrong.')
       } catch (err) {
         msg.textContent = err.message + ' You can also email joe@roengine.com.'
