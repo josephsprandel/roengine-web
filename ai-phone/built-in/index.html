@@ -24,7 +24,7 @@ document.addEventListener('click',function(e){if(!e.target.closest)return;
 <script>
 (function () {
   var MAXAGE = 60 * 60 * 24 * 90;
-  var CLICK = ['gclid','gbraid','wbraid','fbclid'], UTM = ['utm_source','utm_medium','utm_campaign','utm_content'];
+  var CLICK = ['gclid','gbraid','wbraid','fbclid','oppref'], UTM = ['utm_source','utm_medium','utm_campaign','utm_content'];
   var qs = new URLSearchParams(window.location.search);
   var has = function (keys) { return keys.some(function (k) { return qs.get(k); }); };
   // The first outside page that sent the visitor (origin + path only), kept from the first visit: a Meta ad

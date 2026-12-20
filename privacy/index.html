@@ -91,8 +91,8 @@ Contact the shop, and we'll help them with your request.</div>
 <li><b>Analytics.</b> Google Analytics sets cookies (<code>_ga</code>, <code>_ga_*</code>) and records the pages you
 view, how you arrived, your approximate location (from your IP address), and your device and browser.</li>
 <li><b>Ad and campaign tags.</b> If you arrive from an ad, a tagged link or another website, we store the details in a
-first-party cookie named <code>re_attr</code> for 90 days: Google's and Meta's click IDs (<code>gclid</code>,
-<code>gbraid</code>, <code>wbraid</code>, <code>fbclid</code>), campaign tags (<code>utm_source</code>,
+first-party cookie named <code>re_attr</code> for 90 days: Google's, Meta's and OpenAI's click IDs (<code>gclid</code>,
+<code>gbraid</code>, <code>wbraid</code>, <code>fbclid</code>, <code>oppref</code>), campaign tags (<code>utm_source</code>,
 <code>utm_medium</code>, <code>utm_campaign</code>, <code>utm_content</code>), the address of the first outside page
 that linked you here (without any search terms or other text after a "?"), and when we saw them.</li>
 <li><b>Meta Pixel.</b> Meta (Facebook and Instagram) sets cookies (<code>_fbp</code>, and <code>_fbc</code> when you arrive
@@ -100,6 +100,11 @@ from one of our Meta ads) and receives the pages you view, when you click "Set u
 question form, when you first open the chat and when you send your details from it, and, on our signup pages at app.roengine.com, when you submit the signup form and when your free trial
 starts — never what you type in any form, your shop's details or payment information — along with your IP address and
 browser. The shop app itself is never tagged.</li>
+<li><b>OpenAI Measurement Pixel (ChatGPT ads).</b> OpenAI sets cookies (<code>__obref</code>, and <code>__oppref</code>
+when you arrive from one of our ChatGPT ads) and receives the same events as the Meta Pixel above, with your IP address
+and browser. When you submit the signup form and when your free trial starts, our server also tells OpenAI that it
+happened, with the ChatGPT ad click ID if you came from one of our ads — and nothing else: no name, email, phone, shop
+details or payment information.</li>
 </ul>
 <h3>When you ask for a demo</h3>
 <p>Your name, shop name, email, phone, number of bays, current software and anything you write in the form, plus your

@@ -15,7 +15,7 @@
 <script>
 (function () {
   var MAXAGE = 60 * 60 * 24 * 90;
-  var CLICK = ['gclid','gbraid','wbraid'], UTM = ['utm_source','utm_medium','utm_campaign'];
+  var CLICK = ['gclid','gbraid','wbraid','oppref'], UTM = ['utm_source','utm_medium','utm_campaign'];
   var qs = new URLSearchParams(window.location.search);
   var has = function (keys) { return keys.some(function (k) { return qs.get(k); }); };
   if (!has(CLICK) && !has(UTM)) return;
