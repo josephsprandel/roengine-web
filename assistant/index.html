@@ -2,6 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- ChatGPT ads pixel (OpenAI Measurement Pixel). Events mirror the Meta pixel: page_viewed on load; custom
+     signup_click on any "Set up my shop" link (Meta's InitiateCheckout); custom demo_open into the demo shop;
+     lead_created on the contact form. The trial itself is measured on app.roengine.com/signup. -->
+<script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"BFt8yoQY2p8U84wGUfrtvP",debug:true});
+oaiq("measure","page_viewed",{type:"contents",contents:[{id:location.pathname,name:document.title.slice(0,100),content_type:"page"}]});
+document.addEventListener('click',function(e){if(!e.target.closest)return;
+  if(e.target.closest('a[href^="https://app.roengine.com/signup"]'))oaiq("measure","custom",{type:"custom"},{custom_event_name:"signup_click"});
+  if(e.target.closest('a[href^="https://demo.roengine.com"]'))oaiq("measure","custom",{type:"custom"},{custom_event_name:"demo_open"});
+},true);</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4VST4NBNJY"></script>
 <script>
@@ -38,20 +47,20 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Connect your AI assistant to your repair shop | RO Engine</title>
-<meta name="description" content="If your repair shop runs on RO Engine, connect your own AI assistant to your account there: it reads your cars, estimates and invoices, and can book a visit or answer an estimate after you say yes. Works with Claude. ChatGPT and Gemini support is on the way.">
+<meta name="description" content="If your repair shop runs on RO Engine, connect your own AI assistant to your account there: it reads your cars, estimates and invoices, and can book a visit or answer an estimate after you say yes. Works with Claude, ChatGPT and Gemini.">
 <link rel="canonical" href="https://roengine.com/assistant/">
 <meta name="theme-color" content="#0b1524">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RO Engine">
 <meta property="og:url" content="https://roengine.com/assistant/">
 <meta property="og:title" content="Ask your AI assistant about your car. It can ask your shop.">
-<meta property="og:description" content="Connect Claude to your account at a shop that runs on RO Engine: your cars, estimates, invoices and visits, and booking after you say yes.">
+<meta property="og:description" content="Connect Claude, ChatGPT or Gemini to your account at a shop that runs on RO Engine: your cars, estimates, invoices and visits, and booking after you say yes.">
 <meta property="og:image" content="https://roengine.com/assets/brand/og-image.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Ask your AI assistant about your car. It can ask your shop.">
-<meta name="twitter:description" content="Connect Claude to your account at a shop that runs on RO Engine. ChatGPT and Gemini support is on the way.">
+<meta name="twitter:description" content="Connect Claude, ChatGPT or Gemini to your account at a shop that runs on RO Engine.">
 <meta name="twitter:image" content="https://roengine.com/assets/brand/og-image.png?v=2">
 <link rel="alternate" type="text/plain" title="LLM summary" href="https://roengine.com/llms.txt">
 <link rel="icon" href="/assets/brand/roe-icon.svg" type="image/svg+xml">
@@ -243,7 +252,7 @@ src="https://www.facebook.com/tr?id=1693754829035693&ev=PageView&noscript=1"
     <div class="panel">
       <div class="lbl">The connector address</div>
       <div class="addr"><code>https://connect.roengine.com/mcp</code><button type="button" data-copy="https://connect.roengine.com/mcp" aria-label="Copy the connector address">Copy</button></div>
-      <p class="fine"><b>Works with Claude.</b> ChatGPT and Gemini support is on the way.</p>
+      <p class="fine"><b>Works with Claude, ChatGPT and Gemini.</b></p>
       <ol>
         <li>One address for every RO Engine shop</li>
         <li>Sign in with a code your shop texts you</li>
@@ -273,7 +282,8 @@ src="https://www.facebook.com/tr?id=1693754829035693&ev=PageView&noscript=1"
 <section id="setup">
   <div class="wrap">
     <div class="eyebrow">Connect it</div>
-    <h2 style="margin-top:12px">Four steps in Claude.</h2>
+    <h2 style="margin-top:12px">A few steps in your assistant.</h2>
+    <h3 class="sub-h">In Claude</h3>
     <ol class="steps">
       <li><h3>Open Connectors</h3><p>In Claude on the web or the desktop app, go to <b>Settings &rarr; Connectors</b> and choose <b>Add custom connector</b>.</p></li>
       <li><h3>Paste the address</h3><p>Give it a name you&rsquo;ll recognize, like &ldquo;My repair shop,&rdquo; and paste this address:</p>
@@ -284,8 +294,19 @@ src="https://www.facebook.com/tr?id=1693754829035693&ev=PageView&noscript=1"
     <div class="after">
       <p><b>That&rsquo;s it.</b> Once it&rsquo;s added, it works in Claude&rsquo;s phone app and in Claude Duet too.</p>
       <p><b>No code?</b> Your shop needs its customer portal turned on, and the code goes to the mobile number it has on file for you. Ask the shop to check both.</p>
-      <p><b>ChatGPT or Gemini?</b> Support is on the way. The connector is built to their published requirements, but we haven&rsquo;t connected from them yet, so we&rsquo;re not calling them ready.</p>
     </div>
+    <h3 class="sub-h">In ChatGPT</h3>
+    <ol class="steps">
+      <li><h3>Open Apps</h3><p>On chatgpt.com, go to <b>Settings &rarr; Apps</b> and add a custom app. If you don&rsquo;t see that option, turn on <b>Developer mode</b> under <b>Advanced settings</b> first.</p></li>
+      <li><h3>Paste the address</h3><p>Name it, paste <code>https://connect.roengine.com/mcp</code> (or your shop&rsquo;s own address), choose <b>OAuth</b> and create it.</p></li>
+      <li><h3>Sign in with your phone</h3><p>Connect, enter the mobile number your shop has on file, type the code it texts you, and approve.</p></li>
+    </ol>
+    <h3 class="sub-h">In Gemini</h3>
+    <ol class="steps">
+      <li><h3>Open Connected apps</h3><p>On gemini.google.com in a computer browser, go to <b>Settings &rarr; Connected apps</b> and add a custom app.</p></li>
+      <li><h3>Paste the address</h3><p>Name it and paste <code>https://connect.roengine.com/mcp</code> (or your shop&rsquo;s own address).</p></li>
+      <li><h3>Sign in with your phone</h3><p>Connect, enter the mobile number your shop has on file, type the code it texts you, and approve. After that it works in the Gemini phone app too.</p></li>
+    </ol>
   </div>
 </section>
 
@@ -319,7 +340,7 @@ src="https://www.facebook.com/tr?id=1693754829035693&ev=PageView&noscript=1"
       <li><b>Connections last 30 days.</b> After that, sign in again with a new code.</li>
     </ul>
     <h3 class="sub-h">To disconnect</h3>
-    <p style="max-width:760px;margin:14px 0 0">In Claude, go to <b style="color:var(--ink)">Settings &rarr; Connectors</b> and remove the connector. The connection also ends by itself after 30 days, and right away if your shop turns off its customer portal.</p>
+    <p style="max-width:760px;margin:14px 0 0">Remove it where you added it: in Claude, <b style="color:var(--ink)">Settings &rarr; Connectors</b>; in ChatGPT, <b style="color:var(--ink)">Settings &rarr; Apps</b>; in Gemini, <b style="color:var(--ink)">Settings &rarr; Connected apps</b>. The connection also ends by itself after 30 days, and right away if your shop turns off its customer portal.</p>
   </div>
 </section>
 
@@ -342,7 +363,7 @@ src="https://www.facebook.com/tr?id=1693754829035693&ev=PageView&noscript=1"
     </ul>
     <div class="inc">
       <b class="big">Included</b>
-      <p>It comes with RO Engine&rsquo;s one plan, like everything else. No add-on, no extra fee, nothing to install. Works with Claude today; ChatGPT and Gemini support is on the way.</p>
+      <p>It comes with RO Engine&rsquo;s one plan, like everything else. No add-on, no extra fee, nothing to install. Works with Claude, ChatGPT and Gemini.</p>
     </div>
   </div>
 </section>
