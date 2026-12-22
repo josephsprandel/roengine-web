@@ -40,6 +40,8 @@ deployment:
     - /bin/cp -Rf changelog $DEPLOYPATH
     # roengine.com/login → login.roengine.com (a forwarding page: .htaccess isn't deployed)
     - /bin/cp -Rf login $DEPLOYPATH
+    # roengine.com/roe-print → freeoilsticker.com/download (the ROe Sticker extension links here), 2026-12-21
+    - /bin/cp -Rf roe-print $DEPLOYPATH
     # Lead retention job, run by a cPanel cron — lives OUTSIDE public_html.
     - /bin/mkdir -p /home/roengine/ops
     - /bin/cp -f ops/lead-retention.php /home/roengine/ops/
