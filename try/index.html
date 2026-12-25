@@ -334,6 +334,8 @@ src="https://www.facebook.com/tr?id=1693754829035693&ev=PageView&noscript=1"
     };
     if (mf) mf.onsubmit = function (e) {
       e.preventDefault();
+      // A page left open for hours: the server reads an old page time as a bot.
+      if (hk && Date.now() / 1000 - ts > 3600) { ts = Math.floor(Date.now() / 1000) - 60; hk = ts.toString(36); }
       var fd = new FormData();
       fd.append('email', $('email').value.trim()); fd.append('kind', kind); fd.append('car', carLabel);
       fd.append('url', shareUrl()); fd.append('ts', ts); fd.append('hk', hk); fd.append('website', mf.website.value);

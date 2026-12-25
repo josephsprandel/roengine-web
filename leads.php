@@ -264,6 +264,7 @@ $qs = '?token=' . rawurlencode($supplied);
         <span class="shop"><?= e($l['shop'] ?? '') ?></span>
         <?php if (($l['current_sms'] ?? '') === 'ShopWare'): ?> <span class="tag sw">SHOPWARE</span><?php endif; ?>
         <?php if ($bad): ?> <span class="tag fail">NOT SENT</span><?php endif; ?>
+        <?php if (($l['suspect'] ?? '') !== ''): ?> <span class="tag fail" title="<?= e($l['suspect']) ?>">MAYBE SPAM, NOT EMAILED</span><?php endif; ?>
         <?php if (($l['notes'] ?? '') !== ''): ?><div class="notes">“<?= e($l['notes']) ?>”</div><?php endif; ?>
       </td>
       <td>

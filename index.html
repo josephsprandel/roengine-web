@@ -1018,7 +1018,7 @@ src="https://www.facebook.com/tr?id=1693754829035693&ev=PageView&noscript=1"
           </tbody>
         </table>
       </div>
-      <a class="more" href="/compare/#only">What we found only in RO Engine: 54 things the others don&rsquo;t list <svg style="width:16px;height:16px"><use href="#i-arrow"/></svg></a>
+      <a class="more" href="/compare/#only">What we found only in RO Engine: 52 things the others don&rsquo;t list <svg style="width:16px;height:16px"><use href="#i-arrow"/></svg></a>
       <p class="note">From each company&rsquo;s own pricing page, checked November 21, 2026, at monthly billing (Mitchell 1&rsquo;s texting, user and lease terms from our September 29 check). &ldquo;Not listed&rdquo; means we couldn&rsquo;t find it on their pricing page &mdash; ask them, they may offer it. Mitchell 1 sells Manager SE on a 12-month lease and doesn&rsquo;t publish the car-shop price. Prices change, so check theirs before you decide. The customers&rsquo; AI assistant row, added December 19, 2026, hasn&rsquo;t been checked against the others yet.</p>
     </div>
 </dialog>
@@ -1253,7 +1253,7 @@ src="https://www.facebook.com/tr?id=1693754829035693&ev=PageView&noscript=1"
           </tbody>
         </table>
       </div>
-      <a class="more" href="/compare/" data-open-cmp>See the full comparison, plus 54 things we found only in RO Engine <svg style="width:16px;height:16px"><use href="#i-arrow"/></svg></a>
+      <a class="more" href="/compare/" data-open-cmp>See the full comparison, plus 52 things we found only in RO Engine <svg style="width:16px;height:16px"><use href="#i-arrow"/></svg></a>
       <p class="note">From each company&rsquo;s own pricing page, checked November 21, 2026, at monthly billing (Mitchell 1&rsquo;s texting, user and lease terms from our September 29 check). &ldquo;Not listed&rdquo; means we couldn&rsquo;t find it on their pricing page &mdash; ask them, they may offer it. Mitchell 1 sells Manager SE on a 12-month lease and doesn&rsquo;t publish the car-shop price. Prices change, so check theirs before you decide.</p>
     </div>
   </div>
@@ -1425,6 +1425,11 @@ src="https://www.facebook.com/tr?id=1693754829035693&ev=PageView&noscript=1"
     form.addEventListener('input', () => { $('#hk').value = Number($('#ts').value).toString(36) }, { once: true })
     form.addEventListener('submit', async (e) => {
       e.preventDefault()
+      // A page left open for hours: form.php reads an old page time as a bot, so a typed-in form gets a fresh one.
+      if ($('#hk').value && Date.now() / 1000 - Number($('#ts').value) > 3600) {
+        $('#ts').value = Math.floor(Date.now() / 1000) - 60
+        $('#hk').value = Number($('#ts').value).toString(36)
+      }
       const msg = $('#formMsg'), btn = form.querySelector('button')
       msg.className = 'msg'; btn.disabled = true; btn.textContent = 'Sending…'
       try {

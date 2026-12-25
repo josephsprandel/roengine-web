@@ -159,7 +159,7 @@ if (field('website') !== '') {
 // day-old timestamp means the page was never loaded: a direct POST.
 $ts = (int)field('ts', 20);
 $age = time() - $ts;
-if ($ts <= 0 || $age < MIN_SECONDS || $age > 86400) {
+if ($ts <= 0 || $age < MIN_SECONDS) {
     out(true);
 }
 // Interaction token: the page sets hk = ts in base 36 on the first keystroke or
@@ -168,6 +168,9 @@ if ($ts <= 0 || $age < MIN_SECONDS || $age > 86400) {
 if (field('hk', 20) !== base_convert((string)$ts, 10, 36)) {
     out(true);
 }
+// Checks a real person can trip (a tab left open overnight, the same first and last name, an email typed as the shop
+// name). Still answered ok with nothing sent, but the lead is kept, marked with the reason, and shows in leads.php.
+$suspect = $age > 86400 ? 'the page was open for more than a day' : '';
 
 // ------------------------------------------------------------ rate limit ---
 $ip = clientIp();
@@ -202,10 +205,13 @@ $notes = mb_substr($notes, 0, 2000);
 // Content gates: patterns real shop owners never produce. Same silent ok as
 // the honeypot, so the sender learns nothing.
 $allText = $first . ' ' . $last . ' ' . $shop . ' ' . $notes;
-if (strpos($shop, '@') !== false                              // email typed as the shop name
-    || ($first !== '' && strcasecmp($first, $last) === 0)     // "illineugs illineugs"
-    || preg_match('/\p{Cyrillic}/u', $allText)) {            // Russian-language spam
+if (preg_match('/\p{Cyrillic}/u', $allText)) {                // Russian-language spam
     out(true);
+}
+if (strpos($shop, '@') !== false) {                           // email typed as the shop name
+    $suspect = $suspect ?: 'the shop name has an @';
+} elseif ($first !== '' && strcasecmp($first, $last) === 0) { // "illineugs illineugs"
+    $suspect = $suspect ?: 'the first and last names are the same';
 }
 
 if ($first === '' || $last === '') out(false, 'Please enter your first and last name.', 400);
@@ -236,11 +242,13 @@ $lead = [
     'email' => $email, 'phone' => $phoneDigits, 'phone_display' => $phoneFmt,
     'bays'  => $bays,  'current_sms' => $sms, 'notes' => $notes,
     'source' => $source !== '' ? $source : 'form',
+    'suspect' => $suspect,
     'ip' => $ip,
     'ua' => mb_substr((string)($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 300),
     'referer' => mb_substr((string)($_SERVER['HTTP_REFERER'] ?? ''), 0, 300),
 ];
 @file_put_contents(LEAD_LOG, json_encode($lead, JSON_UNESCAPED_SLASHES) . "\n", FILE_APPEND | LOCK_EX);
+if ($suspect !== '') out(true);
 
 // ------------------------------------------------------------------ mail ---
 function mg_send(string $key, array $fields): array {

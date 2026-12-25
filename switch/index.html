@@ -900,6 +900,11 @@ src="https://www.facebook.com/tr?id=1693754829035693&ev=PageView&noscript=1"
     form.addEventListener('input', () => { $('#hk').value = Number($('#ts').value).toString(36) }, { once: true })
     form.addEventListener('submit', async (e) => {
       e.preventDefault()
+      // A page left open for hours: form.php reads an old page time as a bot, so a typed-in form gets a fresh one.
+      if ($('#hk').value && Date.now() / 1000 - Number($('#ts').value) > 3600) {
+        $('#ts').value = Math.floor(Date.now() / 1000) - 60
+        $('#hk').value = Number($('#ts').value).toString(36)
+      }
       const msg = $('#formMsg'), btn = form.querySelector('button')
       msg.className = 'msg'; btn.disabled = true; btn.textContent = 'Sending…'
       try {

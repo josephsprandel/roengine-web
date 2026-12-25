@@ -453,6 +453,8 @@
       fd.append("notes", notes.slice(0, 2000));
       fd.append("source", "website chat");
       fd.append("website", trap.value);
+      // A chat left open for hours: form.php reads an old page time as a bot.
+      if (typed && Date.now() / 1000 - ts > 3600) ts = Math.floor(Date.now() / 1000) - 60;
       fd.append("ts", String(ts));
       // The form's bot gate (form.php): hk = ts in base 36, set only once a person has typed.
       fd.append("hk", typed ? ts.toString(36) : "");
