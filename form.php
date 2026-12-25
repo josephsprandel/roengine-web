@@ -85,13 +85,20 @@ function field(string $k, int $max = 500): string {
     return mb_substr($v, 0, $max);
 }
 function clientIp(): string {
-    foreach (['HTTP_CF_CONNECTING_IP', 'HTTP_X_FORWARDED_FOR', 'REMOTE_ADDR'] as $h) {
-        if (!empty($_SERVER[$h])) {
-            $ip = trim(explode(',', (string)$_SERVER[$h])[0]);
-            if (filter_var($ip, FILTER_VALIDATE_IP)) return $ip;
-        }
-    }
-    return '0.0.0.0';
+    // The site has no proxy in front of it, so a forwarded-for header is whatever the sender typed.
+    $ip = (string)($_SERVER['REMOTE_ADDR'] ?? '');
+    return filter_var($ip, FILTER_VALIDATE_IP) ? $ip : '0.0.0.0';
+}
+// Emails to addresses typed on the site, all visitors together, per hour: a flood must not wear out our sending domain.
+// Shared with try/result-link.php (same file).
+function autoEmailAllowed(string $dir): bool {
+    $fh = @fopen($dir . '/auto-emails.txt', 'c+');
+    if (!$fh || !flock($fh, LOCK_EX)) return true;
+    $hits = array_filter(array_map('intval', explode(',', (string)stream_get_contents($fh))), fn($t) => $t > time() - 3600);
+    $ok = count($hits) < 30;
+    if ($ok) { $hits[] = time(); ftruncate($fh, 0); rewind($fh); fwrite($fh, implode(',', $hits)); }
+    flock($fh, LOCK_UN); fclose($fh);
+    return $ok;
 }
 
 // -------------------------------------------------------------- selftest ---
@@ -272,7 +279,7 @@ function mg_send(string $key, array $fields): array {
 $hot = in_array($sms, ['Shop-Ware', 'ShopWare'], true) ? ' [SHOPWARE]' : '';
 $subject = $source !== ''
     ? 'Question (' . $source . ') — ' . $shop . $hot
-    : 'Question — ' . $shop . ' (' . ($bays !== '' ? $bays . ' bays, ' : '') . $sms . ')' . $hot;
+    : 'Question — ' . $shop . ' (' . ($bays !== '' ? $bays . ' bays, ' : '') . ($sms !== '' ? $sms : 'current system not given') . ')' . $hot;
 $body =
     "New question from roengine.com\n" .
     str_repeat('-', 46) . "\n" .
@@ -281,7 +288,7 @@ $body =
     "Email       : $email\n" .
     "Phone       : $phoneFmt\n" .
     "Bays        : $bays\n" .
-    "Current SMS : $sms\n" .
+    "Current SMS : " . ($sms !== '' ? $sms : '(not given)') . "\n" .
     "Source      : " . ($source !== '' ? $source : 'question form') . "\n" .
     "Notes       : " . ($notes !== '' ? $notes : '(none)') . "\n" .
     str_repeat('-', 46) . "\n" .
@@ -329,7 +336,7 @@ if ($code < 200 || $code >= 300) {
 
 // Autoresponder. Best-effort — never blocks the success response, but a
 // failure here is no longer silent: the prospect thinks they got a reply.
-if (true) {
+if (autoEmailAllowed(RATE_DIR)) {
     [$acode, $aresp] = mg_send($MG_KEY, [
         'from'       => FROM_ADDR,
         'to'         => "$first $last <$email>",

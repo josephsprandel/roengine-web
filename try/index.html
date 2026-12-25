@@ -2,6 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+// A VIN in the address (the homepage form, a shared link) is taken out before any ad or analytics tag loads.
+window.tryQuery = location.search;
+(function () {
+  var q = new URLSearchParams(location.search);
+  if (!q.has('vin') && !q.has('mi')) return;
+  q.delete('vin'); q.delete('mi'); q.delete('s');
+  history.replaceState(null, '', location.pathname + (String(q) ? '?' + q : '') + location.hash);
+})();
+</script>
 <!-- ChatGPT ads pixel (OpenAI Measurement Pixel). Events mirror the Meta pixel: page_viewed on load; custom
      signup_click on any "Set up my shop" link (Meta's InitiateCheckout); custom demo_open into the demo shop;
      lead_created on the contact form. The trial itself is measured on app.roengine.com/signup. -->
@@ -390,7 +400,7 @@ src="https://www.facebook.com/tr?id=1693754829035693&ev=PageView&noscript=1"
   }
 
   // A shared link (?vin=&mi=[&s=severe]) runs on arrival.
-  var qs = new URLSearchParams(location.search);
+  var qs = new URLSearchParams(window.tryQuery);
   var qmi = String(qs.get('mi') || '').replace(/[^0-9]/g, '');
   if (qs.get('vin') && qmi) {
     vinEl.value = qs.get('vin').toUpperCase().replace(/[^A-Z0-9]/g, ''); miEl.value = num(qmi);

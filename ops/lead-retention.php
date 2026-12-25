@@ -30,39 +30,46 @@ const KEEP_DAYS    = 730; // 24 months
 const DETAILS_DAYS = 90;
 const DETAIL_KEYS  = ['ip', 'ua', 'referer'];
 
-if (!is_file($leadLog)) { echo "no lead log at $leadLog — nothing to do\n"; exit(0); }
+// The copies of leads whose email failed (form.php, leads.php) keep the same promise.
+$failLog = (is_array($cfg) && !empty($cfg['mail_fail_log'])) ? $cfg['mail_fail_log'] : "$home/mail-failures.log";
+$logs = [$leadLog];
+if (!preg_grep('/^--file=/', $argv)) array_push($logs, $failLog, preg_replace('/\.log$/', '', $failLog) . '.replayed.log');
 
-$fh = fopen($leadLog, 'c+');
-if (!$fh || !flock($fh, LOCK_EX)) { fwrite(STDERR, "cannot lock $leadLog\n"); exit(1); }
+foreach ($logs as $leadLog) {
+    if (!is_file($leadLog)) { echo "no log at $leadLog — nothing to do\n"; continue; }
 
-$now = time();
-$kept = []; $deleted = 0; $stripped = 0; $unreadable = 0;
-while (($line = fgets($fh)) !== false) {
-    $line = rtrim($line, "\r\n");
-    if ($line === '') continue;
-    $lead = json_decode($line, true);
-    if (!is_array($lead)) { $kept[] = $line; $unreadable++; continue; } // never drop what we can't read
-    $at = isset($lead['received_at']) ? strtotime($lead['received_at']) : false;
-    $ageDays = $at ? ($now - $at) / 86400 : 0;
-    if ($ageDays > KEEP_DAYS && empty($lead['keep'])) { $deleted++; continue; }
-    if ($ageDays > DETAILS_DAYS) {
-        $had = false;
-        foreach (DETAIL_KEYS as $k) { if (array_key_exists($k, $lead)) { unset($lead[$k]); $had = true; } }
-        if ($had) { $stripped++; $line = json_encode($lead, JSON_UNESCAPED_SLASHES); }
+    $fh = fopen($leadLog, 'c+');
+    if (!$fh || !flock($fh, LOCK_EX)) { fwrite(STDERR, "cannot lock $leadLog\n"); exit(1); }
+
+    $now = time();
+    $kept = []; $deleted = 0; $stripped = 0; $unreadable = 0;
+    while (($line = fgets($fh)) !== false) {
+        $line = rtrim($line, "\r\n");
+        if ($line === '') continue;
+        $lead = json_decode($line, true);
+        if (!is_array($lead)) { $kept[] = $line; $unreadable++; continue; } // never drop what we can't read
+        $at = isset($lead['received_at']) ? strtotime($lead['received_at']) : false;
+        $ageDays = $at ? ($now - $at) / 86400 : 0;
+        if ($ageDays > KEEP_DAYS && empty($lead['keep'])) { $deleted++; continue; }
+        if ($ageDays > DETAILS_DAYS) {
+            $had = false;
+            foreach (DETAIL_KEYS as $k) { if (array_key_exists($k, $lead)) { unset($lead[$k]); $had = true; } }
+            if ($had) { $stripped++; $line = json_encode($lead, JSON_UNESCAPED_SLASHES); }
+        }
+        $kept[] = $line;
     }
-    $kept[] = $line;
-}
 
-printf("%s: %d kept, %d deleted (> 24 months), %d with IP/browser/referrer removed (> 90 days)%s%s\n",
-    $leadLog, count($kept), $deleted, $stripped,
-    $unreadable ? ", $unreadable unreadable line(s) left untouched" : '',
-    $apply ? '' : ' — dry run, nothing written (use --apply)');
+    printf("%s: %d kept, %d deleted (> 24 months), %d with IP/browser/referrer removed (> 90 days)%s%s\n",
+        $leadLog, count($kept), $deleted, $stripped,
+        $unreadable ? ", $unreadable unreadable line(s) left untouched" : '',
+        $apply ? '' : ' — dry run, nothing written (use --apply)');
 
-if ($apply && ($deleted || $stripped)) {
-    ftruncate($fh, 0);
-    rewind($fh);
-    fwrite($fh, $kept ? implode("\n", $kept) . "\n" : '');
-    fflush($fh);
+    if ($apply && ($deleted || $stripped)) {
+        ftruncate($fh, 0);
+        rewind($fh);
+        fwrite($fh, $kept ? implode("\n", $kept) . "\n" : '');
+        fflush($fh);
+    }
+    flock($fh, LOCK_UN);
+    fclose($fh);
 }
-flock($fh, LOCK_UN);
-fclose($fh);

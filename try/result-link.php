@@ -29,10 +29,20 @@ $RATE_DIR = cfg('rate_dir', __DIR__ . '/../../.ratelimit');
 function out(bool $ok, string $err = '', int $code = 200): void { http_response_code($code); echo json_encode($ok ? ['ok' => true] : ['ok' => false, 'error' => $err]); exit; }
 function field(string $k, int $max = 300): string { $v = $_POST[$k] ?? ''; if (!is_string($v)) return ''; return mb_substr(str_replace(["\r", "\n"], ' ', trim($v)), 0, $max); }
 function clientIp(): string {
-    foreach (['HTTP_CF_CONNECTING_IP', 'HTTP_X_FORWARDED_FOR', 'REMOTE_ADDR'] as $h) {
-        if (!empty($_SERVER[$h])) { $ip = trim(explode(',', (string)$_SERVER[$h])[0]); if (filter_var($ip, FILTER_VALIDATE_IP)) return $ip; }
-    }
-    return '0.0.0.0';
+    // The site has no proxy in front of it, so a forwarded-for header is whatever the sender typed.
+    $ip = (string)($_SERVER['REMOTE_ADDR'] ?? '');
+    return filter_var($ip, FILTER_VALIDATE_IP) ? $ip : '0.0.0.0';
+}
+// Emails to addresses typed on the site, all visitors together, per hour: a flood must not wear out our sending domain.
+// Shared with form.php (same file).
+function autoEmailAllowed(string $dir): bool {
+    $fh = @fopen($dir . '/auto-emails.txt', 'c+');
+    if (!$fh || !flock($fh, LOCK_EX)) return true;
+    $hits = array_filter(array_map('intval', explode(',', (string)stream_get_contents($fh))), fn($t) => $t > time() - 3600);
+    $ok = count($hits) < 30;
+    if ($ok) { $hits[] = time(); ftruncate($fh, 0); rewind($fh); fwrite($fh, implode(',', $hits)); }
+    flock($fh, LOCK_UN); fclose($fh);
+    return $ok;
 }
 function mg_send(array $fields): array {
     global $MG_KEY, $MG_DOMAIN, $MG_REGION;
@@ -47,7 +57,9 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') out(false, 'Method not allowed.', 405
 // Bot gates (as form.php): honeypot, page-load timestamp, typed-in token. Bots get a silent ok.
 if (field('website') !== '') out(true);
 $ts = (int)field('ts', 20); $age = time() - $ts;
-if ($ts <= 0 || $age < 2 || $age > 86400) out(true);
+if ($ts <= 0 || $age < 2) out(true);
+// Open for more than a day: a person can do that. Kept in the lead log, marked, nothing sent.
+$suspect = $age > 86400 ? 'the page was open for more than a day' : '';
 if (field('hk', 20) !== base_convert((string)$ts, 10, 36)) out(true);
 
 $ip = clientIp();
@@ -66,7 +78,10 @@ $domain = substr(strrchr($email, '@') ?: '', 1);
 if ($domain === '' || (!checkdnsrr($domain, 'MX') && !checkdnsrr($domain, 'A'))) out(false, 'We could not find a mail server for "' . htmlspecialchars($domain, ENT_QUOTES) . '".', 400);
 if (!preg_match('#^https://roengine\.com/try/\?vin=[A-HJ-NPR-Z0-9]{17}&mi=\d{1,6}(&s=severe)?$#', $url)) out(false, 'Bad link.', 400);
 
-@file_put_contents($LEAD_LOG, json_encode(['type' => 'try-vin', 'kind' => $kind, 'received_at' => gmdate('c'), 'email' => $email, 'car' => $car, 'url' => $url, 'ip' => $ip], JSON_UNESCAPED_SLASHES) . "\n", FILE_APPEND | LOCK_EX);
+@file_put_contents($LEAD_LOG, json_encode(['type' => 'try-vin', 'kind' => $kind, 'received_at' => gmdate('c'), 'email' => $email, 'car' => $car, 'url' => $url, 'ip' => $ip, 'suspect' => $suspect], JSON_UNESCAPED_SLASHES) . "\n", FILE_APPEND | LOCK_EX);
+
+if ($suspect !== '') out(true);
+if (!autoEmailAllowed($RATE_DIR)) out(false, 'We\'re getting a lot of requests right now. Copy the link instead, or try again in an hour.', 429);
 
 if ($kind === 'result') {
     $subject = 'Your ' . ($car ?: 'car') . ', explained';

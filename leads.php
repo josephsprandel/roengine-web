@@ -1,6 +1,6 @@
 <?php
 /**
- * leads.php ó browser-based lead viewer + failed-send replay.
+ * leads.php ‚Äî browser-based lead viewer + failed-send replay.
  *
  * Replaces the CLI-only replay-failed.php for hosts without terminal access.
  * Put this next to form.php.
@@ -11,14 +11,14 @@
  * Usage:
  *     https://roengine.com/leads.php?token=YOUR_TOKEN
  *
- * Without a valid token it returns 404 ó indistinguishable from a page that
+ * Without a valid token it returns 404 ‚Äî indistinguishable from a page that
  * isn't there, so a scanner learns nothing.
  */
 
 declare(strict_types=1);
 
 // Must be sent explicitly. An HTTP Content-Type header overrides <meta charset>,
-// and shared hosts commonly default to ISO-8859-1 ó which turns curly quotes,
+// and shared hosts commonly default to ISO-8859-1 ‚Äî which turns curly quotes,
 // en-dashes and anything a prospect typed from a phone into black diamonds.
 header('Content-Type: text/html; charset=utf-8');
 header('X-Robots-Tag: noindex, nofollow', true);
@@ -92,7 +92,7 @@ if (($_GET['action'] ?? '') === 'replay' && ($_SERVER['REQUEST_METHOD'] ?? '') =
     foreach ($rows as $r) {
         if (($r['stage'] ?? '') !== 'notify') {
             $remaining[] = $r;                       // autoresponder failures: never resend
-            $replayReport[] = ['status' => 'skipped', 'lead' => $r, 'note' => 'autoresponder ó not resent'];
+            $replayReport[] = ['status' => 'skipped', 'lead' => $r, 'note' => 'autoresponder ‚Äî not resent'];
             continue;
         }
         if ($KEY === '' || strpos($KEY, 'PUT-') === 0) {
@@ -103,7 +103,7 @@ if (($_GET['action'] ?? '') === 'replay' && ($_SERVER['REQUEST_METHOD'] ?? '') =
 
         $hot  = (($r['current_sms'] ?? '') === 'ShopWare') ? ' [SHOPWARE]' : '';
         $body =
-            "New beta / demo request from roengine.com  (REPLAYED ó original send failed)\n" .
+            "New beta / demo request from roengine.com  (REPLAYED ‚Äî original send failed)\n" .
             str_repeat('-', 46) . "\n" .
             'Name        : ' . ($r['first'] ?? '') . ' ' . ($r['last'] ?? '') . "\n" .
             'Shop        : ' . ($r['shop'] ?? '') . "\n" .
@@ -126,7 +126,7 @@ if (($_GET['action'] ?? '') === 'replay' && ($_SERVER['REQUEST_METHOD'] ?? '') =
                 'from'       => $FROM,
                 'to'         => $TO,
                 'h:Reply-To' => trim(($r['first'] ?? '') . ' ' . ($r['last'] ?? '')) . ' <' . ($r['email'] ?? '') . '>',
-                'subject'    => 'Beta request ó ' . ($r['shop'] ?? '') . ' (' . ($r['bays'] ?? '') . ' bays, ' . ($r['current_sms'] ?? '') . ')' . $hot . ' [REPLAY]',
+                'subject'    => 'Beta request ‚Äî ' . ($r['shop'] ?? '') . ' (' . ($r['bays'] ?? '') . ' bays, ' . ($r['current_sms'] ?? '') . ')' . $hot . ' [REPLAY]',
                 'text'       => $body,
                 'o:tag'      => 'lead-replay',
             ]),
@@ -162,7 +162,7 @@ $pendingNotify = 0;
 foreach ($failures as $f) if (($f['stage'] ?? '') === 'notify') $pendingNotify++;
 
 $shopware = 0;
-foreach ($leads as $l) if (($l['current_sms'] ?? '') === 'ShopWare') $shopware++;
+foreach ($leads as $l) if (in_array($l['current_sms'] ?? '', ['Shop-Ware', 'ShopWare'], true)) $shopware++;
 
 $qs = '?token=' . rawurlencode($supplied);
 ?><!doctype html>
@@ -171,7 +171,7 @@ $qs = '?token=' . rawurlencode($supplied);
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>RO Engine ó Leads</title>
+<title>RO Engine ‚Äî Leads</title>
 <style>
   :root{--bg:#0e1414;--panel:#151d1d;--line:#233030;--txt:#e6efee;--dim:#8ba3a1;--teal:#2f8480;--tealx:#3fb0aa;--warn:#e0a44a;--bad:#e06a5a;}
   *{box-sizing:border-box}
@@ -214,7 +214,7 @@ $qs = '?token=' . rawurlencode($supplied);
 <div class="wrap">
 
   <h1>RO<sup>e</sup> &nbsp;Leads</h1>
-  <div class="sub">roengine.com demo requests ∑ times in Central</div>
+  <div class="sub">roengine.com demo requests ¬∑ times in Central</div>
 
 <?php if ($didReplay): ?>
   <h2>Replay result</h2>
@@ -226,8 +226,8 @@ $qs = '?token=' . rawurlencode($supplied);
       $lbl = strtoupper($r['status']); ?>
     <div><span class="<?= $cls ?>"><strong><?= e($lbl) ?></strong></span>
       &nbsp; <?= e(($r['lead']['first'] ?? '') . ' ' . ($r['lead']['last'] ?? '')) ?>
-      ó <?= e($r['lead']['shop'] ?? '') ?>
-      <?php if ($r['note'] !== ''): ?><span class="dim"> ∑ <?= e($r['note']) ?></span><?php endif; ?>
+      ‚Äî <?= e($r['lead']['shop'] ?? '') ?>
+      <?php if ($r['note'] !== ''): ?><span class="dim"> ¬∑ <?= e($r['note']) ?></span><?php endif; ?>
     </div>
   <?php endforeach; endif; ?>
   </div>
@@ -235,14 +235,14 @@ $qs = '?token=' . rawurlencode($supplied);
 
   <div class="stats">
     <div class="stat"><div class="n"><?= count($leads) ?></div><div class="l">Total leads</div></div>
-    <div class="stat"><div class="n"><?= $shopware ?></div><div class="l">On ShopWare</div></div>
+    <div class="stat"><div class="n"><?= $shopware ?></div><div class="l">On Shop-Ware</div></div>
     <div class="stat<?= $pendingNotify ? ' alert' : '' ?>"><div class="n"><?= $pendingNotify ?></div><div class="l">Unsent</div></div>
     <div class="stat"><div class="n"><?= count($replayed) ?></div><div class="l">Recovered</div></div>
   </div>
 
 <?php if ($pendingNotify > 0): ?>
   <div class="bar">
-    <p><strong><?= $pendingNotify ?></strong> lead<?= $pendingNotify === 1 ? '' : 's' ?> never made it to your inbox ó the send failed. They're safe on disk. Resend them now.</p>
+    <p><strong><?= $pendingNotify ?></strong> lead<?= $pendingNotify === 1 ? '' : 's' ?> never made it to your inbox ‚Äî the send failed. They're safe on disk. Resend them now.</p>
     <form method="post" action="<?= e('leads.php' . $qs . '&action=replay') ?>">
       <button type="submit">Resend <?= $pendingNotify ?> lead<?= $pendingNotify === 1 ? '' : 's' ?></button>
     </form>
@@ -251,7 +251,7 @@ $qs = '?token=' . rawurlencode($supplied);
 
   <h2>All leads (<?= count($leads) ?>)</h2>
 <?php if (!$leads): ?>
-  <div class="empty">No leads yet. Once someone submits the form on roengine.com they'll appear here ó even if the email fails to send.</div>
+  <div class="empty">No leads yet. Once someone submits the form on roengine.com they'll appear here ‚Äî even if the email fails to send.</div>
 <?php else: ?>
   <table>
     <tr><th>Received</th><th>Shop</th><th>Contact</th><th>Bays</th><th>Current SMS</th></tr>
@@ -261,11 +261,12 @@ $qs = '?token=' . rawurlencode($supplied);
     <tr>
       <td class="meta" style="white-space:nowrap"><?= e(fmtTime($l['received_at'] ?? '')) ?></td>
       <td>
-        <span class="shop"><?= e($l['shop'] ?? '') ?></span>
-        <?php if (($l['current_sms'] ?? '') === 'ShopWare'): ?> <span class="tag sw">SHOPWARE</span><?php endif; ?>
+        <?php if (($l['type'] ?? '') === 'try-vin'): ?><span class="shop"><?= e($l['car'] ?? '') ?></span> <span class="meta">Try your VIN: <?= ($l['kind'] ?? '') === 'notify' ? 'tell me when covered' : 'sent the result link' ?></span>
+        <?php else: ?><span class="shop"><?= e($l['shop'] ?? '') ?></span><?php endif; ?>
+        <?php if (in_array($l['current_sms'] ?? '', ['Shop-Ware', 'ShopWare'], true)): ?> <span class="tag sw">SHOPWARE</span><?php endif; ?>
         <?php if ($bad): ?> <span class="tag fail">NOT SENT</span><?php endif; ?>
         <?php if (($l['suspect'] ?? '') !== ''): ?> <span class="tag fail" title="<?= e($l['suspect']) ?>">MAYBE SPAM, NOT EMAILED</span><?php endif; ?>
-        <?php if (($l['notes'] ?? '') !== ''): ?><div class="notes">ì<?= e($l['notes']) ?>î</div><?php endif; ?>
+        <?php if (($l['notes'] ?? '') !== ''): ?><div class="notes">‚Äú<?= e($l['notes']) ?>‚Äù</div><?php endif; ?>
       </td>
       <td>
         <?= e(trim(($l['first'] ?? '') . ' ' . ($l['last'] ?? ''))) ?><br>
@@ -281,9 +282,9 @@ $qs = '?token=' . rawurlencode($supplied);
 
   <h2>Storage</h2>
   <div class="empty">
-    <code><?= e(basename($LEAD_LOG)) ?></code> ó every submission, written before any email is attempted.<br>
-    <code><?= e(basename($FAIL_LOG)) ?></code> ó full records of sends that failed, resendable above.<br>
-    <code><?= e(basename($REPLAYED_LOG)) ?></code> ó archive of recovered leads.
+    <code><?= e(basename($LEAD_LOG)) ?></code> ‚Äî every submission, written before any email is attempted.<br>
+    <code><?= e(basename($FAIL_LOG)) ?></code> ‚Äî full records of sends that failed, resendable above.<br>
+    <code><?= e(basename($REPLAYED_LOG)) ?></code> ‚Äî archive of recovered leads.
   </div>
 
 </div>

@@ -286,7 +286,7 @@ src="https://www.facebook.com/tr?id=1693754829035693&ev=PageView&noscript=1"
   // The API runs in the RO Engine app (vehicle + job text only, never shop data). A local preview can point it elsewhere with ?api=.
   var PROD_API = 'https://autohouse.roengine.com/api/public/try-labor';
   var qs = new URLSearchParams(location.search);
-  var API = qs.get('api') || PROD_API;
+  var API = /(^|[.])roengine[.]com$/.test(location.hostname) ? PROD_API : (qs.get('api') || PROD_API);
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var SAMPLES = [
