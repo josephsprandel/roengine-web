@@ -33,7 +33,7 @@
 
 ## Pricing
 - One plan, every feature on from day one: $199 per month launch price, locked in for as long as the shop stays (regular price $349 per month). No tiers, no add-ons, no per-user fees, no contract; cancel any month.
-- Includes 300 AI phone minutes, 300 calls on the shop line, 1,500 texts (one text counts once, whatever its length) and 300 questions to Mnemos, the AI assistant, a month. Beyond that: $0.35 per minute, $0.10 per call, $0.03 per text, $0.25 per question. Nothing shuts off at the included amount.
+- Includes 300 AI phone minutes, 300 calls on the shop line, 1,500 texts (one text counts once, whatever its length) and 300 questions to Mnemos, the AI assistant, a month. Beyond that: $0.35 per minute, $0.10 per call, $0.03 per text, $0.25 per question.
 - Optional Busy Shop pack, $399 a month, for shops well past those amounts: adds 500 AI phone minutes, 2,000 calls, 3,000 texts and 500 Mnemos questions. It adds volume, not features; every feature is in the $199 plan. Not needed or sold during the free trial.
 - RO Engine does not take a cut of a shop's card processing; its revenue is the subscription.
 - Easy out: the owner can export all the shop's data at any time from Settings → Export Data — customers, vehicles, repair orders and invoices, payments, inspections, estimates, appointments, messages, inventory, vendors and purchase orders as CSV and/or JSON (with a README explaining how the files link), plus every photo filed by repair order. No fee and no request needed; export is not tied to billing, so a cancelled shop can still sign in and take its data.
