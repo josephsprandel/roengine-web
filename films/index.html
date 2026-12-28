@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- ChatGPT ads pixel (OpenAI Measurement Pixel). Events mirror the Meta pixel: page_viewed on load; custom
+     signup_click on any "Set up my shop" link (Meta's InitiateCheckout); custom demo_open into the demo shop;
+     lead_created on the contact form. The trial itself is measured on app.roengine.com/signup. -->
+<script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"BFt8yoQY2p8U84wGUfrtvP"});
+oaiq("measure","page_viewed",{type:"contents",contents:[{id:location.pathname,name:document.title.slice(0,100),content_type:"page"}]});
+document.addEventListener('click',function(e){if(!e.target.closest)return;
+  if(e.target.closest('a[href^="https://app.roengine.com/signup"]'))oaiq("measure","custom",{type:"custom"},{custom_event_name:"signup_click"});
+  if(e.target.closest('a[href^="https://demo.roengine.com"]'))oaiq("measure","custom",{type:"custom"},{custom_event_name:"demo_open"});
+},true);</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4VST4NBNJY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-4VST4NBNJY');
+</script>
+<!-- RO Engine attribution capture -->
+<script>
+(function () {
+  var MAXAGE = 60 * 60 * 24 * 90;
+  var CLICK = ['gclid','gbraid','wbraid','fbclid','oppref'], UTM = ['utm_source','utm_medium','utm_campaign','utm_content'];
+  var qs = new URLSearchParams(window.location.search);
+  var has = function (keys) { return keys.some(function (k) { return qs.get(k); }); };
+  // The first outside page that sent the visitor (origin + path only), kept from the first visit: a Meta ad
+  // link without tags still shows up as facebook.com.
+  var ref = '';
+  try { var r = new URL(document.referrer); if (/^https?:$/.test(r.protocol) && !/(^|[.])roengine[.]com$/.test(r.hostname)) ref = (r.origin + r.pathname).slice(0, 200); } catch (e) {}
+  if (!has(CLICK) && !has(UTM) && !ref) return;
+  var cur = {};
+  try { var m = document.cookie.match(/(?:^|; )re_attr=([^;]*)/); if (m) cur = JSON.parse(decodeURIComponent(m[1])) || {}; } catch (e) { cur = {}; }
+  if (!has(CLICK) && !has(UTM) && cur.ref) return;
+  // Only a newer ad click replaces an ad-click ID. A later non-ad visit (a newsletter link with
+  // utm_* tags) updates the campaign tags but must not erase the click Google Ads credits.
+  if (has(CLICK)) { CLICK.forEach(function (k) { delete cur[k]; if (qs.get(k)) cur[k] = qs.get(k); }); cur._ts = new Date().toISOString(); }
+  if (has(UTM)) { UTM.forEach(function (k) { delete cur[k]; if (qs.get(k)) cur[k] = qs.get(k); }); }
+  if (ref && !cur.ref) cur.ref = ref;
+  if (!cur._ts) cur._ts = new Date().toISOString();
+  document.cookie = 're_attr=' + encodeURIComponent(JSON.stringify(cur)) +
+    ';max-age=' + MAXAGE + ';path=/;domain=.roengine.com;samesite=lax;secure';
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explainer films for your repair estimates | RO Engine</title>
+<meta name="description" content="Nine short films that explain the job to your customer, right on the estimate: oil leaks, brake fluid, alignment, spark plugs and more. Included with RO Engine.">
+<link rel="canonical" href="https://roengine.com/films/">
+<meta name="theme-color" content="#0b1524">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RO Engine">
+<meta property="og:url" content="https://roengine.com/films/">
+<meta property="og:title" content="Nine short films that explain the job for you">
+<meta property="og:description" content="Nine short films that explain the job to your customer, right on the estimate: oil leaks, brake fluid, alignment, spark plugs and more. Included with RO Engine.">
+<meta property="og:image" content="https://roengine.com/assets/films/oil-leak.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nine short films that explain the job for you">
+<meta name="twitter:description" content="Nine short films that explain the job to your customer, right on the estimate: oil leaks, brake fluid, alignment, spark plugs and more. Included with RO Engine.">
+<meta name="twitter:image" content="https://roengine.com/assets/films/oil-leak.jpg">
+<link rel="alternate" type="text/plain" title="LLM summary" href="https://roengine.com/llms.txt">
+<link rel="icon" href="/assets/brand/roe-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/roe-icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ── Tokens ──────────────────────────────────────────────────────────── */
+:root{
+  --night:#0b1524; --night-2:#12233d; --navy:#14263f; --blue:#2d4d78; --blue-v:#3f7fc4;
+  --teal:#3fb5ae; --teal-b:#4fd1c9; --teal-w:#e8f8f6;
+  --ink:#101a26; --ink-2:#4a5c70; --ink-3:#8598ab; --line:#e2ecf4; --paper:#f6f8fb; --w:#fff;
+  --red:#e0625c; --amber:#e3a33b; --green:#2f9e69;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --display:'Archivo',system-ui,sans-serif; --body:'Plus Jakarta Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--w);color:var(--ink-2);font-family:var(--body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,svg{display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);color:var(--ink);margin:0;letter-spacing:-.02em;line-height:1.05}
+h2{font-size:clamp(32px,4.4vw,52px);font-weight:800;font-stretch:108%}
+.eyebrow{font-family:var(--display);font-weight:700;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--teal)}
+.lead{font-size:19px;color:var(--ink-2);max-width:640px}
+section{padding:110px 0}
+@media (max-width:720px){section{padding:76px 0}body{font-size:16px}}
+
+/* ── Logo (direction A) ──────────────────────────────────────────────── */
+.mk{display:inline-flex;align-items:flex-start;font-family:var(--display);font-weight:900;font-stretch:118%;letter-spacing:-.035em;line-height:.8;color:var(--navy)}
+/* RO raised to the power e: a true math-italic exponent (STIX Two), a nod to AI's exponential curve. */
+.mk .e{font-family:'STIX Two Text',Georgia,serif;font-style:italic;font-weight:600;font-size:.72em;letter-spacing:0;color:var(--teal);line-height:.7;margin-left:.05em;transform:translateY(-.18em)}
+.on-dark .mk{color:#fff}.on-dark .mk .e{color:var(--teal-b)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand .mk{font-size:30px}
+.brand .nm{font-family:var(--display);font-weight:700;font-size:19px;color:var(--ink);letter-spacing:-.01em;line-height:1}
+.brand .tg{display:block;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-top:4px}
+.on-dark .brand .nm{color:#fff}
+/* Automotive Intelligence — the initials are A.I. */
+.brand .tg b{color:var(--teal);font-weight:800}
+.on-dark .brand .tg b{color:var(--teal-b)}
+
+/* ── Buttons ─────────────────────────────────────────────────────────── */
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--body);font-weight:700;font-size:16px;text-decoration:none;border-radius:12px;padding:15px 24px;transition:transform .2s var(--ease),box-shadow .2s var(--ease),background .2s}
+.btn svg{width:18px;height:18px}
+.btn-p{background:var(--teal);color:#062a28;box-shadow:0 10px 30px -10px rgba(63,181,174,.7)}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 16px 36px -12px rgba(63,181,174,.8)}
+.btn-g{color:#fff;border:1px solid rgba(255,255,255,.22)}
+.btn-g:hover{background:rgba(255,255,255,.07)}
+.btn-d{background:var(--navy);color:#fff}
+.btn-d:hover{transform:translateY(-2px)}
+
+/* ── Nav ─────────────────────────────────────────────────────────────── */
+.nav{position:sticky;top:0;z-index:50;transition:background .3s,border-color .3s,backdrop-filter .3s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(11,21,36,.86);backdrop-filter:blur(14px);border-color:rgba(255,255,255,.08)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:72px}
+.nav .links{margin-left:auto;display:flex;gap:26px;align-items:center}
+.nav .links a{color:#c8d6e6;text-decoration:none;font-weight:600;font-size:15px}
+.nav .links a:hover{color:#fff}
+.nav .btn{padding:10px 18px;font-size:14.5px}
+@media (max-width:860px){.nav .links a.hide-m{display:none}}
+.nav .btn{white-space:nowrap}
+@media (max-width:520px){.brand .tg{display:none}.brand .nm{font-size:17px}.nav .btn{padding:9px 14px;font-size:13.5px}.nav .wrap{gap:14px}}
+
+footer{background:var(--night);border-top:1px solid rgba(255,255,255,.07);color:#7f93aa;font-size:14px;padding:30px 0}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer a{color:#b7c7da;text-decoration:none}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cmp{margin-top:56px;border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:30px 0 22px;background:rgba(255,255,255,.035)}
+.cmp h3{color:#fff;font-size:clamp(22px,2.6vw,28px);font-weight:800;padding:0 32px}
+.cmp .sub2{margin:8px 0 18px;color:#9fb3c8;font-size:15.5px;padding:0 32px;max-width:760px}
+.cmp .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cmp table{border-collapse:collapse;width:100%;min-width:900px;font-size:14px}
+.cmp th,.cmp td{padding:12px 14px;text-align:left;vertical-align:top;border-top:1px solid rgba(255,255,255,.09)}
+.cmp thead th{border-top:0;font-family:var(--display);font-weight:700;font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:#9fb3c8;white-space:nowrap}
+.cmp thead th.us{color:var(--teal-b)}
+.cmp tbody th{color:#dbe6f2;font-weight:600;min-width:170px}
+.cmp th:first-child,.cmp td:first-child{position:sticky;left:0;background:#101e33;padding-left:32px}
+.cmp td{color:#9fb3c8;line-height:1.35}
+.cmp td.us{color:#fff;background:rgba(79,209,201,.07)}
+.cmp .y{color:#dbe6f2}
+.cmp .y::before,.cmp td.us::before{content:"✓ ";color:var(--teal-b);font-weight:800}
+.cmp td.us.plain::before{content:""}
+.cmp .x{color:#6f849b}
+.cmp .note{margin:16px 0 0;font-size:13px;color:#8fa4ba;padding:0 32px;max-width:900px}
+@media (max-width:720px){.cmp{padding:24px 0 18px}.cmp h3,.cmp .sub2,.cmp .note{padding:0 20px}.cmp th:first-child,.cmp td:first-child{padding-left:20px}}
+/* ── Compare page (hero/final shared with /shop-ware/) ── */
+.btn-g{color:#fff;border:1px solid rgba(255,255,255,.22)}
+.btn-g:hover{background:rgba(255,255,255,.07)}
+.sw-hero{background:linear-gradient(180deg,var(--night),var(--night-2));color:#b7c7da;margin-top:-72px;padding:150px 0 96px}
+.sw-hero h1{color:#fff;font-size:clamp(36px,5.4vw,64px);font-weight:900;font-stretch:108%;max-width:17ch;margin-top:16px}
+.sw-hero h1 .hl{color:var(--teal-b)}
+.sw-hero .sub{font-size:19px;max-width:620px;margin:22px 0 30px}
+.sw-hero .sub b{color:#fff}
+.sw-hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+.sw-final{background:linear-gradient(180deg,var(--night),var(--night-2));color:#b7c7da;text-align:center}
+.sw-final h2{color:#fff}
+.sw-final .ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.cmp{margin-top:0}
+.calc{margin-top:56px}
+.calc-rows{padding:0 32px}
+.cr{display:grid;grid-template-columns:minmax(220px,1.1fr) minmax(200px,1fr) 120px;gap:8px 18px;align-items:center;padding:14px 0;border-top:1px solid rgba(255,255,255,.09)}
+.cr .ck{display:flex;gap:10px;align-items:center;color:#dbe6f2;font-weight:600;cursor:pointer}
+.cr .ck small{font-weight:500;color:#8fa4ba}
+.cr input[type=checkbox]{width:18px;height:18px;accent-color:var(--teal);flex:none}
+.cr select,.cr .amt input{font:inherit;font-size:14.5px;color:#fff;background:#0f1d31;border:1px solid rgba(255,255,255,.18);border-radius:9px;padding:8px 10px}
+.cr select{width:100%}
+.cr .plan-fixed{color:#9fb3c8;font-size:14.5px}
+.cr .amt{display:flex;align-items:center;gap:4px;color:#9fb3c8;justify-self:end}
+.cr .amt input{width:92px;text-align:right}
+.cr .cov{grid-column:1/-1;margin:0;font-size:13.5px;color:#8fa4ba;line-height:1.45;padding-left:28px}
+.cr .cov b{color:#b7c7da;font-weight:600}.cr .cov b.no{color:#c99a9a}
+.cr:not(.on) .cov{opacity:.7}
+.cr.on .ck span{color:#fff}
+.calc-total{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 32px 0;padding:18px 20px;border-radius:16px;background:rgba(79,209,201,.07);border:1px solid rgba(79,209,201,.22)}
+.calc-total span{display:block;font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#9fb3c8}
+.calc-total b{display:block;font-family:var(--display);font-weight:900;font-size:clamp(26px,3vw,34px);color:#fff;margin-top:4px}
+.calc-total small{color:#8fa4ba;font-size:13px}
+.calc-total .res b{color:var(--teal-b)}.calc-total .res.more b{color:#e8b37a}
+@media (max-width:720px){.calc-rows{padding:0 20px}.cr{grid-template-columns:1fr 110px}.cr select,.cr .plan-fixed{grid-column:1/-1;grid-row:2}.cr .amt{grid-row:1;grid-column:2}.cr .cov{padding-left:0}.calc-total{grid-template-columns:1fr;margin:18px 20px 0}}
+/* ── Pricing (dark section) ── */
+.pricing{background:linear-gradient(180deg,var(--night),var(--night-2));color:#b7c7da}
+.films{background:var(--night);color:#b7c7da}
+.films h2{color:#fff}.films .lead{color:#b7c7da;max-width:680px}
+.fm-row{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:center;margin-top:40px}
+.fm-stage{border-radius:20px;overflow:hidden;background:#000;aspect-ratio:16/9}
+.fm-stage .fp,.fm-stage video{width:100%;height:100%}
+.fp{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;background:#000;cursor:pointer}
+.fp img,.film video{width:100%;height:100%;object-fit:cover;display:block}
+.fp .pb{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--teal);box-shadow:0 10px 30px -8px rgba(0,0,0,.7)}
+.fp .pb::after{content:"";position:absolute;left:25px;top:20px;border-left:19px solid #062a28;border-top:12px solid transparent;border-bottom:12px solid transparent}
+.fp .len{position:absolute;right:10px;bottom:10px;padding:2px 8px;border-radius:6px;background:rgba(0,0,0,.75);color:#fff;font:700 12.5px var(--body)}
+.fp:focus-visible,.fm-pick button:focus-visible{outline:3px solid var(--teal-b);outline-offset:3px}
+.fm-pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px;align-items:start}
+.fm-pick button{border:0;padding:0;background:none;cursor:pointer;color:#9fb3c8;font:600 12.5px/1.3 var(--body);text-align:left}
+.fm-pick img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin-bottom:6px;opacity:.7;border:2px solid transparent}
+.fm-pick button[aria-pressed=true]{color:#fff}.fm-pick button[aria-pressed=true] img{opacity:1;border-color:var(--teal-b)}
+.fm-more{display:inline-flex;gap:8px;align-items:center;margin-top:28px;color:var(--teal-b);font-weight:700;text-decoration:none}
+@media (max-width:980px){.fm-row{grid-template-columns:minmax(0,1fr);gap:16px}.fm-pick{display:flex;overflow-x:auto;padding-bottom:8px}.fm-pick button{flex:0 0 128px}}
+.films-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 24px}
+.film{border-radius:0}.film .fp,.film video{border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#000}
+.film h3{font-size:20px;font-weight:800;margin-top:14px}.film p{margin:6px 0 0;font-size:15.5px;line-height:1.5}
+.film small{display:block;margin-top:14px;color:#1f7d77;font-weight:700;font-size:13.5px}.film small+h3{margin-top:2px}
+.nextup{background:var(--paper)}
+.nextup ul{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px;max-width:820px}
+.nextup li{padding:13px 0;border-top:1px solid var(--line);color:var(--ink);font-weight:600}
+@media (max-width:900px){.films-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.films-grid,.nextup ul{grid-template-columns:1fr}}
+</style>
+<!-- Meta Pixel (dataset 1693754829035693 · ad account 3514465940926) -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1693754829035693');
+fbq('track', 'PageView');
+// Any "Set up my shop" link → InitiateCheckout (the trial itself finishes on app.roengine.com).
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="https://app.roengine.com/signup"]');
+  if (a) fbq('track', 'InitiateCheckout');
+}, true);
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1693754829035693&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel -->
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+</defs></svg>
+
+<nav class="nav on-dark solid" id="nav">
+  <div class="wrap">
+    <a href="/" class="brand" aria-label="RO Engine home"><img src="/assets/brand/roe-mark-on-dark.svg" alt="" width="77" height="30" style="height:30px;width:auto"><span><span class="nm">RO Engine</span><span class="tg"><b>A</b>utomotive <b>I</b>ntelligence</span></span></a>
+    <div class="links">
+      <a href="/#why" class="hide-m">Why it matters</a>
+      <a href="/#story" class="hide-m">How it works</a>
+      <a href="/#pricing" class="hide-m">Pricing</a>
+      <a href="/changelog/" class="hide-m">What&rsquo;s new</a>
+      <a href="https://app.roengine.com/signup" class="btn btn-p">Set up my shop</a>
+    </div>
+  </div>
+</nav>
+
+<header class="sw-hero on-dark" style="padding-bottom:72px">
+  <div class="wrap">
+    <div class="eyebrow">Explainer films</div>
+    <h1>They see why <span class="hl">before they decide.</span></h1>
+    <p class="sub">They see the photo of their own car, your tech&rsquo;s notes, and <b>a short film on why it matters</b>. The film goes along with your inspection, never instead of it. It adds itself to the estimate when you recommend the job, and ends on your shop&rsquo;s name. All of them are included.</p>
+  </div>
+</header>
+
+<section style="padding-top:72px">
+  <div class="wrap">
+    <div class="films-grid">
+      <div class="film"><button class="fp" type="button" data-film="https://demo.roengine.com/explainers/oil-leak.mp4" aria-label="Play film: Where the oil goes, 39 seconds"><img src="/assets/films/oil-leak.jpg" alt="" width="1280" height="720" loading="lazy"><span class="pb"></span><span class="len">0:39</span></button><small>Valve cover gasket</small><h3>Where the oil goes</h3><p>A small leak drips onto the hot exhaust. That&rsquo;s the smell.</p></div>
+      <div class="film"><button class="fp" type="button" data-film="https://demo.roengine.com/explainers/brake-fluid.mp4" aria-label="Play film: The water in your brakes, 44 seconds"><img src="/assets/films/brake-fluid.jpg" alt="" width="1280" height="720" loading="lazy"><span class="pb"></span><span class="len">0:44</span></button><small>Brake fluid flush</small><h3>The water in your brakes</h3><p>Brake fluid soaks up water. On a long hill it boils, and the pedal goes soft.</p></div>
+      <div class="film"><button class="fp" type="button" data-film="https://demo.roengine.com/explainers/spark-plug.mp4" aria-label="Play film: Worn plugs, melted converter, 37 seconds"><img src="/assets/films/spark-plug.jpg" alt="" width="1280" height="720" loading="lazy"><span class="pb"></span><span class="len">0:37</span></button><small>Spark plugs</small><h3>Worn plugs, melted converter</h3><p>A weak spark sends unburned fuel into the catalytic converter.</p></div>
+      <div class="film"><button class="fp" type="button" data-film="https://demo.roengine.com/explainers/alignment.mp4" aria-label="Play film: The sideways mile, 43 seconds"><img src="/assets/films/alignment.jpg" alt="" width="1280" height="720" loading="lazy"><span class="pb"></span><span class="len">0:43</span></button><small>Wheel alignment</small><h3>The sideways mile</h3><p>Out of line, the tires scrub sideways every mile you drive.</p></div>
+      <div class="film"><button class="fp" type="button" data-film="https://demo.roengine.com/explainers/transmission-fluid.mp4" aria-label="Play film: The fluid that shifts your gears, 43 seconds"><img src="/assets/films/transmission-fluid.jpg" alt="" width="1280" height="720" loading="lazy"><span class="pb"></span><span class="len">0:43</span></button><small>Transmission fluid service</small><h3>The fluid that shifts your gears</h3><p>What the fluid does in there, and why it doesn&rsquo;t last forever.</p></div>
+      <div class="film"><button class="fp" type="button" data-film="https://demo.roengine.com/explainers/shocks-struts.mp4" aria-label="Play film: Keeping your tires on the road, 39 seconds"><img src="/assets/films/shocks-struts.jpg" alt="" width="1280" height="720" loading="lazy"><span class="pb"></span><span class="len">0:39</span></button><small>Shocks and struts</small><h3>Keeping your tires on the road</h3><p>Worn shocks let the tire bounce when it should be gripping.</p></div>
+      <div class="film"><button class="fp" type="button" data-film="https://demo.roengine.com/explainers/control-arms.mp4" aria-label="Play film: What holds your wheel steady, 34 seconds"><img src="/assets/films/control-arms.jpg" alt="" width="1280" height="720" loading="lazy"><span class="pb"></span><span class="len">0:34</span></button><small>Front control arms</small><h3>What holds your wheel steady</h3><p>The arm that keeps each front wheel where it belongs.</p></div>
+      <div class="film"><button class="fp" type="button" data-film="https://demo.roengine.com/explainers/serpentine-belt.mp4" aria-label="Play film: One belt runs it all, 30 seconds"><img src="/assets/films/serpentine-belt.jpg" alt="" width="1280" height="720" loading="lazy"><span class="pb"></span><span class="len">0:30</span></button><small>Serpentine belt</small><h3>One belt runs it all</h3><p>What stops working when that one belt lets go.</p></div>
+      <div class="film"><button class="fp" type="button" data-film="https://demo.roengine.com/explainers/battery.mp4" aria-label="Play film: The battery manager, 43 seconds"><img src="/assets/films/battery.jpg" alt="" width="1280" height="720" loading="lazy"><span class="pb"></span><span class="len">0:43</span></button><small>Battery replacement</small><h3>The battery manager</h3><p>Why a new battery has to be registered to the car.</p></div>
+    </div>
+    <p style="margin:40px 0 0;font-size:14.5px;color:#5f7287;max-width:680px">These are animations, made to show what you can&rsquo;t photograph. They show why a job matters, not how long it takes: getting to the part is often most of the work.</p>
+  </div>
+</section>
+
+<section class="nextup" id="next">
+  <div class="wrap">
+    <h2>Next on the list.</h2>
+    <p class="lead" style="margin-top:14px">Not made yet. We picked these from the jobs our own shop recommends most. New films show up on your estimates when they&rsquo;re done, at no extra cost.</p>
+    <ul>
+      <li>Warning light on, car drives fine</li>
+      <li>Brake pads and rotors</li>
+      <li>Cabin air filter</li>
+      <li>Wiper blades</li>
+      <li>Tire rotation</li>
+      <li>Ball joints and tie rods</li>
+      <li>CV axles</li>
+      <li>Timing belt</li>
+      <li>Engine mounts</li>
+      <li>Coolant service</li>
+    </ul>
+    <p style="margin:26px 0 0">Which job do you get tired of explaining? <a href="mailto:joe@roengine.com?subject=Film%20idea" style="color:#1f7d77;font-weight:700">Tell Joe</a>.</p>
+  </div>
+</section>
+
+<section class="sw-final on-dark">
+  <div class="wrap">
+    <h2>Try it in your own shop for 90 days.</h2>
+    <div class="ctas">
+      <a class="btn btn-p" href="https://app.roengine.com/signup">Set up my shop &mdash; free for 90 days <svg><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-g" href="/#demo">Ask the shop owner first</a>
+    </div>
+  </div>
+</section>
+
+<footer class="on-dark">
+  <div class="wrap">
+    <a href="/" class="brand"><img src="/assets/brand/roe-mark-on-dark.svg" alt="" width="62" height="24" style="height:24px;width:auto"><span><span class="nm" style="font-size:16px">RO Engine</span><span class="tg"><b>A</b>utomotive <b>I</b>ntelligence</span></span></a>
+    <span>© 2026 RO Engine · <a href="mailto:joe@roengine.com">joe@roengine.com</a> · <a href="/changelog/">Release notes</a> · <a href="/compare/">Compare</a> · <a href="/card-fees/">Card fees</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/quickbooks/">QuickBooks terms</a> · Built by a shop owner, for shop owners.</span>
+  </div>
+</footer>
+<script>
+// Explainer films: nothing downloads until someone presses play. The files are the ones customers see on their estimates.
+(function () {
+  function play(b) {
+    document.querySelectorAll('video[data-film]').forEach(function (v) { v.pause() })
+    var v = document.createElement('video')
+    v.src = b.dataset.film; v.dataset.film = '1'; v.controls = true; v.autoplay = true; v.playsInline = true
+    v.poster = b.querySelector('img').src; v.setAttribute('aria-label', b.getAttribute('aria-label').replace('Play film: ', ''))
+    b.replaceWith(v); v.focus()
+  }
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.fp'); if (b) play(b) })
+  var stage = document.querySelector('.fm-stage')
+  if (stage) document.querySelectorAll('.fm-pick button').forEach(function (p) {
+    p.addEventListener('click', function () {
+      document.querySelectorAll('.fm-pick button').forEach(function (x) { x.setAttribute('aria-pressed', x === p) })
+      stage.innerHTML = p.dataset.stage
+      play(stage.querySelector('.fp'))
+    })
+  })
+})()
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "VideoObject",
+   "name": "Where the oil goes: valve cover gasket",
+   "description": "A small leak drips onto the hot exhaust. That’s the smell.",
+   "thumbnailUrl": "https://roengine.com/assets/films/oil-leak.jpg",
+   "uploadDate": "2026-12-03",
+   "duration": "PT39S",
+   "contentUrl": "https://demo.roengine.com/explainers/oil-leak.mp4"
+  },
+  {
+   "@type": "VideoObject",
+   "name": "The water in your brakes: brake fluid flush",
+   "description": "Brake fluid soaks up water. On a long hill it boils, and the pedal goes soft.",
+   "thumbnailUrl": "https://roengine.com/assets/films/brake-fluid.jpg",
+   "uploadDate": "2026-12-01",
+   "duration": "PT44S",
+   "contentUrl": "https://demo.roengine.com/explainers/brake-fluid.mp4"
+  },
+  {
+   "@type": "VideoObject",
+   "name": "Worn plugs, melted converter: spark plugs",
+   "description": "A weak spark sends unburned fuel into the catalytic converter.",
+   "thumbnailUrl": "https://roengine.com/assets/films/spark-plug.jpg",
+   "uploadDate": "2026-11-29",
+   "duration": "PT37S",
+   "contentUrl": "https://demo.roengine.com/explainers/spark-plug.mp4"
+  },
+  {
+   "@type": "VideoObject",
+   "name": "The sideways mile: wheel alignment",
+   "description": "Out of line, the tires scrub sideways every mile you drive.",
+   "thumbnailUrl": "https://roengine.com/assets/films/alignment.jpg",
+   "uploadDate": "2026-11-29",
+   "duration": "PT43S",
+   "contentUrl": "https://demo.roengine.com/explainers/alignment.mp4"
+  },
+  {
+   "@type": "VideoObject",
+   "name": "The fluid that shifts your gears: transmission fluid service",
+   "description": "What the fluid does in there, and why it doesn’t last forever.",
+   "thumbnailUrl": "https://roengine.com/assets/films/transmission-fluid.jpg",
+   "uploadDate": "2026-12-03",
+   "duration": "PT43S",
+   "contentUrl": "https://demo.roengine.com/explainers/transmission-fluid.mp4"
+  },
+  {
+   "@type": "VideoObject",
+   "name": "Keeping your tires on the road: shocks and struts",
+   "description": "Worn shocks let the tire bounce when it should be gripping.",
+   "thumbnailUrl": "https://roengine.com/assets/films/shocks-struts.jpg",
+   "uploadDate": "2026-12-03",
+   "duration": "PT39S",
+   "contentUrl": "https://demo.roengine.com/explainers/shocks-struts.mp4"
+  },
+  {
+   "@type": "VideoObject",
+   "name": "What holds your wheel steady: front control arms",
+   "description": "The arm that keeps each front wheel where it belongs.",
+   "thumbnailUrl": "https://roengine.com/assets/films/control-arms.jpg",
+   "uploadDate": "2026-12-03",
+   "duration": "PT34S",
+   "contentUrl": "https://demo.roengine.com/explainers/control-arms.mp4"
+  },
+  {
+   "@type": "VideoObject",
+   "name": "One belt runs it all: serpentine belt",
+   "description": "What stops working when that one belt lets go.",
+   "thumbnailUrl": "https://roengine.com/assets/films/serpentine-belt.jpg",
+   "uploadDate": "2026-12-03",
+   "duration": "PT30S",
+   "contentUrl": "https://demo.roengine.com/explainers/serpentine-belt.mp4"
+  },
+  {
+   "@type": "VideoObject",
+   "name": "The battery manager: battery replacement",
+   "description": "Why a new battery has to be registered to the car.",
+   "thumbnailUrl": "https://roengine.com/assets/films/battery.jpg",
+   "uploadDate": "2026-12-05",
+   "duration": "PT43S",
+   "contentUrl": "https://demo.roengine.com/explainers/battery.mp4"
+  }
+ ]
+}
+</script>
+<script src="/assets/chat.js?v=1" defer></script>
+</body>
+</html>

@@ -126,6 +126,23 @@ section{padding:110px 0}
 .hero .price b{color:#fff;font-family:var(--display);font-weight:900;font-size:1.25em;letter-spacing:-.01em}
 @media (max-width:560px){.hero .wrap.vh{row-gap:14px}.hero .eyebrow{font-size:11px;letter-spacing:.14em}.hero h1.hx{font-size:clamp(50px,15vw,64px)}.hero .all{margin-top:12px;gap:6px 12px}.hero .all li{font-size:13.5px;padding-left:21px;line-height:1.3}.hero .all li::before{width:14px;height:14px;background-size:9px;top:.1em}.hero .price{margin:16px 0 18px;font-size:16px}}
 .roi h2 .hl{color:var(--teal)}
+.films{background:var(--night);color:#b7c7da}
+.films h2{color:#fff}.films .lead{color:#b7c7da;max-width:680px}
+.fm-row{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:center;margin-top:40px}
+.fm-stage{border-radius:20px;overflow:hidden;background:#000;aspect-ratio:16/9}
+.fm-stage .fp,.fm-stage video{width:100%;height:100%}
+.fp{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;background:#000;cursor:pointer}
+.fp img,.film video{width:100%;height:100%;object-fit:cover;display:block}
+.fp .pb{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--teal);box-shadow:0 10px 30px -8px rgba(0,0,0,.7)}
+.fp .pb::after{content:"";position:absolute;left:25px;top:20px;border-left:19px solid #062a28;border-top:12px solid transparent;border-bottom:12px solid transparent}
+.fp .len{position:absolute;right:10px;bottom:10px;padding:2px 8px;border-radius:6px;background:rgba(0,0,0,.75);color:#fff;font:700 12.5px var(--body)}
+.fp:focus-visible,.fm-pick button:focus-visible{outline:3px solid var(--teal-b);outline-offset:3px}
+.fm-pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px;align-items:start}
+.fm-pick button{border:0;padding:0;background:none;cursor:pointer;color:#9fb3c8;font:600 12.5px/1.3 var(--body);text-align:left}
+.fm-pick img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin-bottom:6px;opacity:.7;border:2px solid transparent}
+.fm-pick button[aria-pressed=true]{color:#fff}.fm-pick button[aria-pressed=true] img{opacity:1;border-color:var(--teal-b)}
+.fm-more{display:inline-flex;gap:8px;align-items:center;margin-top:28px;color:var(--teal-b);font-weight:700;text-decoration:none}
+@media (max-width:980px){.fm-row{grid-template-columns:minmax(0,1fr);gap:16px}.fm-pick{display:flex;overflow-x:auto;padding-bottom:8px}.fm-pick button{flex:0 0 128px}}
 .hero .sub .edu{color:var(--teal-b);font-weight:600}
 .hero{padding-bottom:180px}
 .roi{background:var(--paper);padding:84px 0}
@@ -825,6 +842,30 @@ src="https://www.facebook.com/tr?id=1693754829035693&ev=PageView&noscript=1"
   </div>
 </section>
 
+<!-- ═══ EXPLAINER FILMS ════════════════════════════════════════════════ -->
+<section class="films on-dark" id="films">
+  <div class="wrap">
+    <div class="eyebrow">On the customer&rsquo;s estimate</div>
+    <h2 class="rv" style="margin-top:12px">Nine short films. <span style="color:var(--teal-b)">More on the way.</span></h2>
+    <p class="lead rv" style="margin-top:14px">Your customer sees the photo of their own car, your tech&rsquo;s notes, and a short film on why it matters. The film adds itself when you recommend the job, and ends on your shop&rsquo;s name. Included.</p>
+    <div class="fm-row">
+    <div class="fm-stage"><button class="fp" type="button" data-film="https://demo.roengine.com/explainers/oil-leak.mp4" aria-label="Play film: Where the oil goes, 39 seconds"><img src="/assets/films/oil-leak.jpg" alt="" width="1280" height="720" loading="lazy"><span class="pb"></span><span class="len">0:39</span></button></div>
+    <div class="fm-pick" role="group" aria-label="Choose a film">
+      <button type="button" aria-pressed="true" data-stage="&lt;button class=&quot;fp&quot; type=&quot;button&quot; data-film=&quot;https://demo.roengine.com/explainers/oil-leak.mp4&quot; aria-label=&quot;Play film: Where the oil goes, 39 seconds&quot;&gt;&lt;img src=&quot;/assets/films/oil-leak.jpg&quot; alt=&quot;&quot; width=&quot;1280&quot; height=&quot;720&quot;&gt;&lt;span class=&quot;pb&quot;&gt;&lt;/span&gt;&lt;span class=&quot;len&quot;&gt;0:39&lt;/span&gt;&lt;/button&gt;"><img src="/assets/films/oil-leak.jpg" alt="" width="1280" height="720" loading="lazy">Valve cover gasket</button>
+      <button type="button" aria-pressed="false" data-stage="&lt;button class=&quot;fp&quot; type=&quot;button&quot; data-film=&quot;https://demo.roengine.com/explainers/brake-fluid.mp4&quot; aria-label=&quot;Play film: The water in your brakes, 44 seconds&quot;&gt;&lt;img src=&quot;/assets/films/brake-fluid.jpg&quot; alt=&quot;&quot; width=&quot;1280&quot; height=&quot;720&quot;&gt;&lt;span class=&quot;pb&quot;&gt;&lt;/span&gt;&lt;span class=&quot;len&quot;&gt;0:44&lt;/span&gt;&lt;/button&gt;"><img src="/assets/films/brake-fluid.jpg" alt="" width="1280" height="720" loading="lazy">Brake fluid flush</button>
+      <button type="button" aria-pressed="false" data-stage="&lt;button class=&quot;fp&quot; type=&quot;button&quot; data-film=&quot;https://demo.roengine.com/explainers/spark-plug.mp4&quot; aria-label=&quot;Play film: Worn plugs, melted converter, 37 seconds&quot;&gt;&lt;img src=&quot;/assets/films/spark-plug.jpg&quot; alt=&quot;&quot; width=&quot;1280&quot; height=&quot;720&quot;&gt;&lt;span class=&quot;pb&quot;&gt;&lt;/span&gt;&lt;span class=&quot;len&quot;&gt;0:37&lt;/span&gt;&lt;/button&gt;"><img src="/assets/films/spark-plug.jpg" alt="" width="1280" height="720" loading="lazy">Spark plugs</button>
+      <button type="button" aria-pressed="false" data-stage="&lt;button class=&quot;fp&quot; type=&quot;button&quot; data-film=&quot;https://demo.roengine.com/explainers/alignment.mp4&quot; aria-label=&quot;Play film: The sideways mile, 43 seconds&quot;&gt;&lt;img src=&quot;/assets/films/alignment.jpg&quot; alt=&quot;&quot; width=&quot;1280&quot; height=&quot;720&quot;&gt;&lt;span class=&quot;pb&quot;&gt;&lt;/span&gt;&lt;span class=&quot;len&quot;&gt;0:43&lt;/span&gt;&lt;/button&gt;"><img src="/assets/films/alignment.jpg" alt="" width="1280" height="720" loading="lazy">Wheel alignment</button>
+      <button type="button" aria-pressed="false" data-stage="&lt;button class=&quot;fp&quot; type=&quot;button&quot; data-film=&quot;https://demo.roengine.com/explainers/transmission-fluid.mp4&quot; aria-label=&quot;Play film: The fluid that shifts your gears, 43 seconds&quot;&gt;&lt;img src=&quot;/assets/films/transmission-fluid.jpg&quot; alt=&quot;&quot; width=&quot;1280&quot; height=&quot;720&quot;&gt;&lt;span class=&quot;pb&quot;&gt;&lt;/span&gt;&lt;span class=&quot;len&quot;&gt;0:43&lt;/span&gt;&lt;/button&gt;"><img src="/assets/films/transmission-fluid.jpg" alt="" width="1280" height="720" loading="lazy">Transmission fluid service</button>
+      <button type="button" aria-pressed="false" data-stage="&lt;button class=&quot;fp&quot; type=&quot;button&quot; data-film=&quot;https://demo.roengine.com/explainers/shocks-struts.mp4&quot; aria-label=&quot;Play film: Keeping your tires on the road, 39 seconds&quot;&gt;&lt;img src=&quot;/assets/films/shocks-struts.jpg&quot; alt=&quot;&quot; width=&quot;1280&quot; height=&quot;720&quot;&gt;&lt;span class=&quot;pb&quot;&gt;&lt;/span&gt;&lt;span class=&quot;len&quot;&gt;0:39&lt;/span&gt;&lt;/button&gt;"><img src="/assets/films/shocks-struts.jpg" alt="" width="1280" height="720" loading="lazy">Shocks and struts</button>
+      <button type="button" aria-pressed="false" data-stage="&lt;button class=&quot;fp&quot; type=&quot;button&quot; data-film=&quot;https://demo.roengine.com/explainers/control-arms.mp4&quot; aria-label=&quot;Play film: What holds your wheel steady, 34 seconds&quot;&gt;&lt;img src=&quot;/assets/films/control-arms.jpg&quot; alt=&quot;&quot; width=&quot;1280&quot; height=&quot;720&quot;&gt;&lt;span class=&quot;pb&quot;&gt;&lt;/span&gt;&lt;span class=&quot;len&quot;&gt;0:34&lt;/span&gt;&lt;/button&gt;"><img src="/assets/films/control-arms.jpg" alt="" width="1280" height="720" loading="lazy">Front control arms</button>
+      <button type="button" aria-pressed="false" data-stage="&lt;button class=&quot;fp&quot; type=&quot;button&quot; data-film=&quot;https://demo.roengine.com/explainers/serpentine-belt.mp4&quot; aria-label=&quot;Play film: One belt runs it all, 30 seconds&quot;&gt;&lt;img src=&quot;/assets/films/serpentine-belt.jpg&quot; alt=&quot;&quot; width=&quot;1280&quot; height=&quot;720&quot;&gt;&lt;span class=&quot;pb&quot;&gt;&lt;/span&gt;&lt;span class=&quot;len&quot;&gt;0:30&lt;/span&gt;&lt;/button&gt;"><img src="/assets/films/serpentine-belt.jpg" alt="" width="1280" height="720" loading="lazy">Serpentine belt</button>
+      <button type="button" aria-pressed="false" data-stage="&lt;button class=&quot;fp&quot; type=&quot;button&quot; data-film=&quot;https://demo.roengine.com/explainers/battery.mp4&quot; aria-label=&quot;Play film: The battery manager, 43 seconds&quot;&gt;&lt;img src=&quot;/assets/films/battery.jpg&quot; alt=&quot;&quot; width=&quot;1280&quot; height=&quot;720&quot;&gt;&lt;span class=&quot;pb&quot;&gt;&lt;/span&gt;&lt;span class=&quot;len&quot;&gt;0:43&lt;/span&gt;&lt;/button&gt;"><img src="/assets/films/battery.jpg" alt="" width="1280" height="720" loading="lazy">Battery replacement</button>
+    </div>
+    </div>
+    <a class="fm-more" href="/films/">All nine, and what&rsquo;s next <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
+  </div>
+</section>
+
 <!-- ═══ THE GAP ════════════════════════════════════════════════════════ -->
 <section id="gap">
   <div class="wrap">
@@ -1317,7 +1358,7 @@ src="https://www.facebook.com/tr?id=1693754829035693&ev=PageView&noscript=1"
 <footer class="on-dark">
   <div class="wrap">
     <a href="#top" class="brand"><img src="/assets/brand/roe-mark-on-dark.svg" alt="" width="62" height="24" style="height:24px;width:auto"><span><span class="nm" style="font-size:16px">RO Engine</span><span class="tg"><b>A</b>utomotive <b>I</b>ntelligence</span></span></a>
-    <span>© 2026 RO Engine · <a href="mailto:joe@roengine.com">joe@roengine.com</a> · <a href="/changelog/">Release notes</a> · <a href="/compare/">Compare</a> · <a href="/card-fees/">Card fees</a> · <a href="/shop-ware/">Switching from Shop-Ware</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/quickbooks/">QuickBooks terms</a> · <a href="https://www.youtube.com/channel/UCoQKHYyz_7hkKRGkKqBsXzw" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/r.o.engine/" target="_blank" rel="noopener">Instagram</a> · Built by a shop owner, for shop owners.</span>
+    <span>© 2026 RO Engine · <a href="mailto:joe@roengine.com">joe@roengine.com</a> · <a href="/changelog/">Release notes</a> · <a href="/films/">Explainer films</a> · <a href="/compare/">Compare</a> · <a href="/card-fees/">Card fees</a> · <a href="/shop-ware/">Switching from Shop-Ware</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/quickbooks/">QuickBooks terms</a> · <a href="https://www.youtube.com/channel/UCoQKHYyz_7hkKRGkKqBsXzw" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/r.o.engine/" target="_blank" rel="noopener">Instagram</a> · Built by a shop owner, for shop owners.</span>
   </div>
 </footer>
 
@@ -1465,6 +1506,27 @@ src="https://www.facebook.com/tr?id=1693754829035693&ev=PageView&noscript=1"
 </script>
 
 
+<script>
+// Explainer films: nothing downloads until someone presses play. The files are the ones customers see on their estimates.
+(function () {
+  function play(b) {
+    document.querySelectorAll('video[data-film]').forEach(function (v) { v.pause() })
+    var v = document.createElement('video')
+    v.src = b.dataset.film; v.dataset.film = '1'; v.controls = true; v.autoplay = true; v.playsInline = true
+    v.poster = b.querySelector('img').src; v.setAttribute('aria-label', b.getAttribute('aria-label').replace('Play film: ', ''))
+    b.replaceWith(v); v.focus()
+  }
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.fp'); if (b) play(b) })
+  var stage = document.querySelector('.fm-stage')
+  if (stage) document.querySelectorAll('.fm-pick button').forEach(function (p) {
+    p.addEventListener('click', function () {
+      document.querySelectorAll('.fm-pick button').forEach(function (x) { x.setAttribute('aria-pressed', x === p) })
+      stage.innerHTML = p.dataset.stage
+      play(stage.querySelector('.fp'))
+    })
+  })
+})()
+</script>
 <script>
 // See it work: swap our thumbnail for YouTube's privacy-enhanced player only when a visitor presses play.
 document.querySelectorAll('.vid .play').forEach((b) => b.addEventListener('click', () => {

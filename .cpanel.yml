@@ -23,6 +23,8 @@ deployment:
     - /bin/cp -Rf next $DEPLOYPATH
     - /bin/cp -Rf compare $DEPLOYPATH
     - /bin/cp -Rf savings $DEPLOYPATH
+    # Explainer films page, 2026-12-27 (the videos themselves stream from demo.roengine.com/explainers)
+    - /bin/cp -Rf films $DEPLOYPATH
     - /bin/cp -Rf ai-phone $DEPLOYPATH
     # Customers' AI assistant connector page, 2026-12-19
     - /bin/cp -Rf assistant $DEPLOYPATH
