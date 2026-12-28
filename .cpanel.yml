@@ -1,7 +1,7 @@
 ---
 # cPanel Git Version Control deployment for roengine.com (reseller account `roengine`).
 # Deploy = cPanel → Git Version Control → Manage → "Update from Remote", then "Deploy HEAD Commit".
-# Copies and overwrites only — never deletes.
+# Copies and overwrites; deletes only the retired files named at the end of the list.
 #
 # Deliberately NOT deployed:
 #   config.php   — secrets (Mailgun key, admin token); lives ONLY on the host. Template: config.example.php
@@ -51,3 +51,19 @@ deployment:
     # Lead retention job, run by a cPanel cron — lives OUTSIDE public_html.
     - /bin/mkdir -p /home/roengine/ops
     - /bin/cp -f ops/lead-retention.php /home/roengine/ops/
+    # Retired 2026-12-28 to free disk space: old ad files (Meta has its own copies) and the old hero video.
+    # Kept in git history. A copy never deletes, so they are removed from the live site here.
+    - /bin/rm -f ${DEPLOYPATH}assets/ads/explains-4x5-thumb.jpg
+    - /bin/rm -f ${DEPLOYPATH}assets/ads/explains-4x5.mp4
+    - /bin/rm -f ${DEPLOYPATH}assets/ads/explains-9x16-thumb.jpg
+    - /bin/rm -f ${DEPLOYPATH}assets/ads/explains-9x16.mp4
+    - /bin/rm -f ${DEPLOYPATH}assets/ads/nolist-4x5-thumb.jpg
+    - /bin/rm -f ${DEPLOYPATH}assets/ads/nolist-4x5.mp4
+    - /bin/rm -f ${DEPLOYPATH}assets/ads/nolist-9x16-thumb.jpg
+    - /bin/rm -f ${DEPLOYPATH}assets/ads/nolist-9x16.mp4
+    - /bin/rm -f ${DEPLOYPATH}assets/ads/static-160-vs-2500-4x5.png
+    - /bin/rm -f ${DEPLOYPATH}assets/video/estimate-demo-poster.jpg
+    - /bin/rm -f ${DEPLOYPATH}assets/video/estimate-demo.mp4
+    - /bin/rm -f ${DEPLOYPATH}assets/video/estimate-demo.webm
+    - /bin/rm -f ${DEPLOYPATH}assets/video/hear-the-difference.jpg
+    - /bin/rm -f ${DEPLOYPATH}assets/video/hear-the-difference.mp4
