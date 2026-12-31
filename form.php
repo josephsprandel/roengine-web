@@ -42,7 +42,7 @@ $MG_DOMAIN_R = cfg('mg_domain', 'mail.roengine.com');
 $MG_REGION_R = cfg('mg_region', 'https://api.mailgun.net');  // EU: https://api.eu.mailgun.net
 $FROM_ADDR_R = cfg('from',      'RO Engine <notifications@mail.roengine.com>');
 $NOTIFY_TO_R = cfg('to',        'joe@roengine.com');
-$REPLY_TO_R  = cfg('reply_to',  'joe@roengine.com');
+$REPLY_TO_R  = cfg('reply_to',  'support@roengine.com');
 
 /**
  * Guardrail. Mailgun will only accept a send on a domain registered to the

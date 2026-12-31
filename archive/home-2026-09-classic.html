@@ -617,7 +617,7 @@ footer{border-top:1px solid var(--line);padding:44px 0;background:var(--w2);posi
   <div class="wrap foot">
     <span class="logo-lock"><img class="mk" src="/assets/mark-roe.svg" alt="RO Engine" width="58" height="38">
       <span><span class="nm">RO Engine</span><span class="tg">Automotive Intelligence</span></span></span>
-    <p>&copy; 2026 RO Engine &middot; <a href="mailto:joe@roengine.com" style="color:var(--teal-deep);font-weight:700">joe@roengine.com</a></p>
+    <p>&copy; 2026 RO Engine &middot; <a href="mailto:support@roengine.com" style="color:var(--teal-deep);font-weight:700">support@roengine.com</a></p>
     <p class="tagline">Built by a shop owner, for shop owners.</p>
   </div>
 </footer>
@@ -634,7 +634,7 @@ footer{border-top:1px solid var(--line);padding:44px 0;background:var(--w2);posi
   "description":"AI-powered shop management software for independent auto repair shops. Surfaces overdue and deferred services on every repair order.",
   "offers":{"@type":"Offer","price":"349.00","priceCurrency":"USD","priceValidUntil":"2027-12-31","availability":"https://schema.org/InStock"},
   "author":{"@type":"Person","name":"Joe Sprandel"},
-  "publisher":{"@type":"Organization","name":"RO Engine","email":"joe@roengine.com"}
+  "publisher":{"@type":"Organization","name":"RO Engine","email":"support@roengine.com"}
 }
 </script>
 
@@ -653,7 +653,7 @@ document.getElementById('demoForm').addEventListener('submit', async function(e)
     }
     throw new Error(d.error||'Something went wrong.');
   }catch(err){
-    msg.textContent=err.message+' You can also email joe@roengine.com.';
+    msg.textContent=err.message+' You can also email support@roengine.com.';
     msg.className='msg err'; btn.disabled=false;
     btn.innerHTML='Send my question <svg class="ic"><use href="#i-arrow"/></svg>';
   }

@@ -19,7 +19,7 @@
   var script = document.currentScript;
   var API = (script && script.getAttribute("data-api")) || "https://app.roengine.com/api/sales-chat";
   var FORM_URL = (script && script.getAttribute("data-form")) || "/form.php";
-  var CONTACT = "joe@roengine.com";
+  var CONTACT = "support@roengine.com";
   var STORE = "roe-sales-chat-v1";
   var STATUS = "roe-sales-chat-status";
   var OPENED = "roe-sales-chat-opened";

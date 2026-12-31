@@ -22,7 +22,7 @@ $MG_REGION = cfg('mg_region', 'https://api.mailgun.net');
 $FROM = cfg('from', 'RO Engine <notifications@mail.roengine.com>');
 if (stripos($FROM, '@' . $MG_DOMAIN) === false) $FROM = 'RO Engine <notifications@' . $MG_DOMAIN . '>';
 $NOTIFY_TO = cfg('to', 'joe@roengine.com');
-$REPLY_TO = cfg('reply_to', 'joe@roengine.com');
+$REPLY_TO = cfg('reply_to', 'support@roengine.com');
 $LEAD_LOG = cfg('lead_log', __DIR__ . '/../../leads.jsonl');
 $RATE_DIR = cfg('rate_dir', __DIR__ . '/../../.ratelimit');
 
