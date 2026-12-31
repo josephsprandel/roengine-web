@@ -67,3 +67,5 @@ deployment:
     - /bin/rm -f ${DEPLOYPATH}assets/video/estimate-demo.webm
     - /bin/rm -f ${DEPLOYPATH}assets/video/hear-the-difference.jpg
     - /bin/rm -f ${DEPLOYPATH}assets/video/hear-the-difference.mp4
+    # Old logo drafts, moved to archive/ 2026-12-30
+    - /bin/rm -f ${DEPLOYPATH}new/logos.html

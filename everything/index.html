@@ -441,7 +441,7 @@ section{padding:110px 0}
 .quote em{font-style:normal;color:var(--teal)}
 .facts{display:grid;gap:12px}
 .facts div{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-weight:600;color:var(--ink);font-size:15.5px}
-.facts b{font-family:var(--display);font-size:22px;color:var(--teal);min-width:62px}
+.facts b{flex-shrink:0;margin-right:8px;font-family:var(--display);font-size:22px;color:var(--teal);min-width:62px}
 
 /* ── Fact sheet teaser + CTA ────────────────────────────────────────── */
 .teaser{display:flex;gap:24px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:20px;padding:26px 30px;background:var(--paper)}
@@ -738,7 +738,7 @@ src="https://www.facebook.com/tr?id=1693754829035693&ev=PageView&noscript=1"
   </svg>
   <div class="wrap vh">
     <div class="h-head">
-      <div class="eyebrow">Built by a Volvo shop owner. Running his shops every day.</div>
+      <div class="eyebrow">Shop management for independent repair shops</div>
       <h1 style="margin-top:14px">A new advisor writes a <span class="hl">veteran's ticket.</span></h1>
     </div>
     <div class="h-body">
@@ -769,7 +769,7 @@ src="https://www.facebook.com/tr?id=1693754829035693&ev=PageView&noscript=1"
   <div class="wrap">
     <div class="s rv"><b data-count="199" data-prefix="$">$199</b><span>a month at launch, everything in it</span></div>
     <div class="s rv"><b data-count="70000">70,000</b><span>OEM service intervals, and growing</span></div>
-    <div class="s rv"><b data-count="17300">17,300</b><span>AutoHouse repair orders moved in, back to 2013</span></div>
+    <div class="s rv"><b data-count="17300">17,300</b><span>repair orders moved in, back to 2013</span></div>
     <div class="s rv"><b data-count="90">90</b><span>days free to try it</span></div>
   </div>
 </div>
@@ -802,10 +802,10 @@ src="https://www.facebook.com/tr?id=1693754829035693&ev=PageView&noscript=1"
     <div class="cg">
       <div class="rv"><b class="n">A weekend</b><h3>We move your shop. Free.</h3><p>Your customers, cars and repair history, from whatever you use now. Close Friday on the old system, open Monday on RO Engine. Share a login or your exports inside RO Engine; it&rsquo;s kept encrypted and deleted when the move is done.</p></div>
       <div class="rv"><b class="n">Familiar</b><h3>Mnemos trains your crew</h3><p>Repair orders, the job board, estimates, invoices: where you&rsquo;d expect them. When someone&rsquo;s stuck, they ask Mnemos, the assistant built in, &ldquo;how do I&hellip;&rdquo; and it walks them through it, on the spot.</p></div>
-      <div class="rv"><b class="n">Set up</b><h3>We set up the shop with you</h3><p>Send us your rates, your team and your parts accounts and we build your shop. Questions in the first weeks go straight to the shop owner who built it. <a href="/start/">What to have ready</a></p></div>
+      <div class="rv"><b class="n">Set up</b><h3>We set up the shop with you</h3><p>Send us your rates, your team and your parts accounts and we build your shop. Questions in the first weeks go straight to the people who built it. <a href="/start/">What to have ready</a></p></div>
       <div class="rv"><b class="n">90 days</b><h3>Free, then month to month</h3><p>No card to start, no contract, no setup fee. Your data stays yours: export all of it, anytime. If it doesn&rsquo;t earn its spot, cancel online.</p></div>
     </div>
-    <p class="fine2 rv">At AutoHouse we moved 17,300 repair orders back to 2013, about 5,100 customers, 7,100 vehicles and 52,400 photos. Coming off Shop-Ware? <a href="/shop-ware/" style="color:var(--teal);font-weight:700">See what comes over</a>. Big photo archives can keep arriving into the first week; your customers, cars and history are there Monday.</p>
+    <p class="fine2 rv">When AutoHouse Automotive moved to RO Engine, 17,300 repair orders came along, back to 2013, with about 5,100 customers, 7,100 vehicles and 52,400 photos. Coming off Shop-Ware? <a href="/shop-ware/" style="color:var(--teal);font-weight:700">See what comes over</a>. Big photo archives can keep arriving into the first week; your customers, cars and history are there Monday.</p>
   </div>
 </section>
 
@@ -845,7 +845,7 @@ src="https://www.facebook.com/tr?id=1693754829035693&ev=PageView&noscript=1"
 <section class="films on-dark" id="films">
   <div class="wrap">
     <div class="eyebrow">On the customer&rsquo;s estimate</div>
-    <h2 class="rv" style="margin-top:12px">Nine short films. <span style="color:var(--teal-b)">More on the way.</span></h2>
+    <h2 class="rv" style="margin-top:12px">Nine short films. <span style="color:var(--teal-b)">New ones added free.</span></h2>
     <p class="lead rv" style="margin-top:14px">Your customer sees the photo of their own car, your tech&rsquo;s notes, and a short film on why it matters. The film adds itself when you recommend the job, and ends on your shop&rsquo;s name. Included.</p>
     <div class="fm-row">
     <div class="fm-stage"><button class="fp" type="button" data-film="https://demo.roengine.com/explainers/oil-leak.mp4" aria-label="Play film: Where the oil goes, 39 seconds"><img src="/assets/films/oil-leak.jpg" alt="" width="1280" height="720" loading="lazy"><span class="pb"></span><span class="len">0:39</span></button></div>
@@ -941,18 +941,18 @@ src="https://www.facebook.com/tr?id=1693754829035693&ev=PageView&noscript=1"
   <div class="wrap founder">
     <div class="founder-copy">
       <div class="eyebrow rv">Built different</div>
-      <h2 class="rv" style="margin-top:12px">I'm not a software company. I run a shop.</h2>
-      <p class="rv">I opened AutoHouse in 2013, and that same year I wrote our first shop system in PHP. We outgrew it, then ran Shop-Ware, then Steer. They kept the records. I wanted software that did part of the work. Most shop systems are big, slow-moving software, and improvements come slow. Software moves faster than that now.</p>
+      <h2 class="rv" style="margin-top:12px">Built in a repair shop, not a boardroom.</h2>
+      <p class="rv">RO Engine started at the counter of AutoHouse Automotive, open since 2013. We ran the shop on our own system first, then on two of the big names. They kept the records. We wanted software that did part of the work. Most shop systems are big, slow-moving software, and improvements come slow. Software moves faster than that now.</p>
       <p class="rv"><a href="/changelog/">What we shipped this week, dated &rarr;</a></p>
-      <p class="rv">RO Engine is what I built next. It runs my shop, AutoHouse, every day. Bailey, our service advisor, is in it all day. We moved our whole history over: 17,300 repair orders back to 2013 (8,000 from Shop-Ware, the rest from the system I wrote before it), about 5,100 customers and 52,400 photos.</p>
+      <p class="rv">So we built it, and we still run a working shop on it every day. Advisors write tickets in it, techs clock jobs in it, and customers approve and pay through it. What we ship has to hold up with real cars and real customers.</p>
       <p class="rv">Try it for 90 days. If it doesn't earn its spot, cancel.</p>
-      <p class="sig rv">Joe Sprandel, owner, AutoHouse Automotive</p>
+      <p class="sig rv">Joe Sprandel, founder</p>
     </div>
     <div class="facts">
       <div class="rv"><b>13+</b>years on the shop floor</div>
-      <div class="rv"><b>2013</b>built his first custom shop system</div>
+      <div class="rv"><b>2013</b>our first shop system</div>
       <div class="rv"><b>17,300</b>repair orders carried over, back to 2013</div>
-      <div class="rv"><b>2</b>shops running it every day</div>
+      <div class="rv"><b>70,000+</b>factory maintenance intervals built in</div>
     </div>
   </div>
 </section>
@@ -1023,7 +1023,7 @@ src="https://www.facebook.com/tr?id=1693754829035693&ev=PageView&noscript=1"
         <div class="rv"><h3>90 days free, no card</h3><p>No card needed to start. Add one before the trial ends if you're staying; cancel online in a few clicks — there's no one to call.</p></div>
         <div class="rv"><h3>We move your shop over a weekend</h3><p>Customers, vehicles and repair history, moved for you, free. Close Friday, open Monday, then take 90 days to check our work. Coming off Shop-Ware? We've already done it — for ourselves. <a href="/shop-ware/" style="color:var(--teal-b);font-weight:700">See what comes over</a></p></div>
         <div class="rv"><h3>Leave whenever, with everything</h3><p>Export all your data anytime, from Settings, in a few clicks: customers, vehicles, every repair order and invoice, payments, inspections, messages and inventory as spreadsheets (CSV) or JSON, plus every photo, filed by repair order. No fee, no request, no one to call. It isn't tied to your bill, either: cancel, and you can still sign in and take it all. <a href="https://www.youtube.com/watch?v=KS_asJ9icJo" target="_blank" rel="noopener" style="color:var(--teal-b);font-weight:700;white-space:nowrap">Watch the whole export (1:03)</a></p></div>
-        <div class="rv"><h3>No sales calls. Ever.</h3><p>If you want to talk, you ask — and the shop owner who built it answers.</p></div>
+        <div class="rv"><h3>No sales calls. Ever.</h3><p>If you want to talk, you ask, and someone who has run a shop answers.</p></div>
       </div>
     </div>
   </div>
@@ -1045,7 +1045,6 @@ src="https://www.facebook.com/tr?id=1693754829035693&ev=PageView&noscript=1"
           <tr><th scope="row">Factory maintenance schedules</th><td class="us">On every RO, timed from the car&rsquo;s own history</td><td>&ldquo;Maintenance Schedule&rdquo; on Grow plan, $349</td><td>&ldquo;Maintenance Builder&rdquo; on Startup, not described</td><td class="y">MOTOR schedules; plan not stated</td><td>Pro plan, extra fee</td><td>Through a ProDemand subscription</td></tr>
           <tr><th scope="row">AI phone answering</th><td class="us">300 minutes a month</td><td>Receptionist in early access; general release Q1 2027</td><td>Offered; price not published</td><td>Concierge add-on, $149/mo</td><td>AIR add-on from $99/mo, 200 calls</td><td class="x">Not listed</td></tr>
           <tr><th scope="row">AI assistant for your shop&rsquo;s data</th><td class="us">Ask in plain words: reports, how-tos, services drafted for the RO</td><td class="x">Not listed</td><td class="x">Not listed</td><td class="x">Not listed</td><td class="x">Not listed</td><td class="x">Not listed</td></tr>
-          <tr><th scope="row">Customers&rsquo; own AI assistants (Claude, ChatGPT, Gemini) can read records, book and approve</th><td class="us">Included. <a href="/assistant/" style="color:inherit">How it works</a></td><td class="x">Not checked yet</td><td class="x">Not checked yet</td><td class="x">Not checked yet</td><td class="x">Not checked yet</td><td class="x">Not checked yet</td></tr>
           <tr><th scope="row">Online booking</th><td class="us">Included</td><td>$345/mo Marketing add-on</td><td>$249/mo CRM + Scheduler add-on, or Ultimate+ plan, $999</td><td>Sold separately; price not listed</td><td>Marketing add-on, price not listed</td><td>Book It Now, in their SocialCRM service</td></tr>
           <tr><th scope="row">Two-way texting</th><td class="us">1,500 texts a month</td><td>Scale plan, $439</td><td class="y">Limited; unlimited on Pro, $389</td><td class="y">Included</td><td>Pro plan, $349; one-way on Essentials</td><td>$39/mo add-on</td></tr>
           <tr><th scope="row">Digital inspections with photos</th><td class="us">Included, with video</td><td class="y">Included</td><td class="y">Included</td><td class="y">2 templates on Basic</td><td class="y">Included</td><td>OneFlow add-on</td></tr>
@@ -1059,7 +1058,7 @@ src="https://www.facebook.com/tr?id=1693754829035693&ev=PageView&noscript=1"
         </table>
       </div>
       <a class="more" href="/compare/#only">What we found only in RO Engine: 51 things the others don&rsquo;t list <svg style="width:16px;height:16px"><use href="#i-arrow"/></svg></a>
-      <p class="note">From each company&rsquo;s own pricing page, checked November 21, 2026, at monthly billing (Mitchell 1&rsquo;s texting, user and lease terms from our September 29 check). &ldquo;Not listed&rdquo; means we couldn&rsquo;t find it on their pricing page &mdash; ask them, they may offer it. Mitchell 1 sells Manager SE on a 12-month lease and doesn&rsquo;t publish the car-shop price. Prices change, so check theirs before you decide. The customers&rsquo; AI assistant row, added December 19, 2026, hasn&rsquo;t been checked against the others yet.</p>
+      <p class="note">From each company&rsquo;s own pricing page, checked November 21, 2026, at monthly billing (Mitchell 1&rsquo;s texting, user and lease terms from our September 29 check). &ldquo;Not listed&rdquo; means we couldn&rsquo;t find it on their pricing page &mdash; ask them, they may offer it. Mitchell 1 sells Manager SE on a 12-month lease and doesn&rsquo;t publish the car-shop price. Prices change, so check theirs before you decide.</p>
     </div>
 </dialog>
 
@@ -1313,7 +1312,7 @@ src="https://www.facebook.com/tr?id=1693754829035693&ev=PageView&noscript=1"
   <div class="wrap ask">
     <div>
       <div class="eyebrow rv">Questions first?</div>
-      <h2 class="rv" style="margin-top:12px">Ask the shop owner who built it.</h2>
+      <h2 class="rv" style="margin-top:12px">Ask someone who has run a shop.</h2>
       <ul class="rv">
         <li><svg><use href="#i-check"/></svg><span>We move your customers, vehicles and history over a weekend — <b>free</b></span></li>
         <li><svg><use href="#i-check"/></svg><span>Coming off Shop-Ware? <a href="/shop-ware/" style="color:var(--teal);font-weight:700">We've already done that migration</a></span></li>
@@ -1337,7 +1336,7 @@ src="https://www.facebook.com/tr?id=1693754829035693&ev=PageView&noscript=1"
       <input type="hidden" name="ts" id="ts">
       <input type="hidden" name="hk" id="hk">
       <button class="btn btn-d" style="width:100%;justify-content:center" type="submit">Send my question <svg><use href="#i-arrow"/></svg></button>
-      <p class="fineprint">I read these myself, usually same day. No sales sequence, no drip campaign, and your email doesn't go anywhere else.</p>
+      <p class="fineprint">A person reads every one, usually the same day. No sales sequence, no drip campaign, and your email doesn't go anywhere else.</p>
     </form>
   </div>
 </section>
@@ -1349,7 +1348,7 @@ src="https://www.facebook.com/tr?id=1693754829035693&ev=PageView&noscript=1"
     <div class="ctas rv">
       <a class="btn btn-p" href="https://app.roengine.com/signup">Start 90 days free <svg><use href="#i-arrow"/></svg></a>
       <a class="btn btn-g" href="/demo/">See it live</a>
-      <a class="btn btn-g" href="#demo">Ask the shop owner a question</a>
+      <a class="btn btn-g" href="#demo">Ask us a question</a>
     </div>
   </div>
 </section>
@@ -1357,7 +1356,7 @@ src="https://www.facebook.com/tr?id=1693754829035693&ev=PageView&noscript=1"
 <footer class="on-dark">
   <div class="wrap">
     <a href="#top" class="brand"><img src="/assets/brand/roe-mark-on-dark.svg" alt="" width="62" height="24" style="height:24px;width:auto"><span><span class="nm" style="font-size:16px">RO Engine</span><span class="tg"><b>A</b>utomotive <b>I</b>ntelligence</span></span></a>
-    <span>© 2026 RO Engine · <a href="mailto:joe@roengine.com">joe@roengine.com</a> · <a href="/changelog/">Release notes</a> · <a href="/films/">Explainer films</a> · <a href="/compare/">Compare</a> · <a href="/card-fees/">Card fees</a> · <a href="/shop-ware/">Switching from Shop-Ware</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/quickbooks/">QuickBooks terms</a> · <a href="https://www.youtube.com/channel/UCoQKHYyz_7hkKRGkKqBsXzw" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/r.o.engine/" target="_blank" rel="noopener">Instagram</a> · Built by a shop owner, for shop owners.</span>
+    <span>© 2026 RO Engine · <a href="mailto:joe@roengine.com">joe@roengine.com</a> · <a href="/changelog/">Release notes</a> · <a href="/films/">Explainer films</a> · <a href="/compare/">Compare</a> · <a href="/card-fees/">Card fees</a> · <a href="/shop-ware/">Switching from Shop-Ware</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/quickbooks/">QuickBooks terms</a> · <a href="https://www.youtube.com/channel/UCoQKHYyz_7hkKRGkKqBsXzw" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/r.o.engine/" target="_blank" rel="noopener">Instagram</a> · Shop management software for independent repair shops.</span>
   </div>
 </footer>
 
@@ -1545,7 +1544,7 @@ document.querySelectorAll('.vid .play').forEach((b) => b.addEventListener('click
      "logo":"https://roengine.com/assets/brand/roe-icon-512.png","email":"joe@roengine.com",
      "slogan":"Your best advisor. Every write-up.",
      "sameAs":["https://www.youtube.com/channel/UCoQKHYyz_7hkKRGkKqBsXzw","https://www.instagram.com/r.o.engine/"],
-     "founder":{"@type":"Person","name":"Joe Sprandel","jobTitle":"Shop owner and founder"}},
+     "founder":{"@type":"Person","name":"Joe Sprandel","jobTitle":"Founder"}},
     {"@type":"SoftwareApplication","name":"RO Engine","url":"https://roengine.com/",
      "applicationCategory":"BusinessApplication","applicationSubCategory":"Auto repair shop management software",
      "operatingSystem":"Web","publisher":{"@id":"https://roengine.com/#org"},
