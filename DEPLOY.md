@@ -60,7 +60,7 @@ warning on first visit.
 Change the A record (and the `www` CNAME) to your HostGator IP. `autohousenwa.com`
 resolves to `192.185.149.9`; use whatever cPanel shows as this account's shared IP.
 
-Leave `arologik.com` alone. That stays on your server pointing at the app.
+`arologik.com` is retired (2026-09); nothing uses it.
 
 TTL permitting, propagation is usually minutes.
 
