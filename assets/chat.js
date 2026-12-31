@@ -6,7 +6,7 @@
  * the same tab and is gone when the tab closes; it never reopens by itself.
  *
  * If the server has the chat switched off (SALES_CHAT_ENABLED), /status answers 404 and the button never appears.
- * "Ask the shop owner" posts to this site's own /form.php (same as the question form), with source = website chat.
+ * "Ask us a question" posts to this site's own /form.php (same as the question form), with source = website chat.
  * Tracking: ChatOpen (Meta, custom) + chat_open (GA4) on the first open per tab; Lead on a sent contact form, as the
  * question form; the trial button is a plain app.roengine.com/signup link, so each page's existing click listener
  * fires InitiateCheckout for it (not fired again here).
@@ -259,7 +259,7 @@
       if (!h || typeof h.kind !== "string") return;
       if (h.kind === "contact") {
         if (state.contacted) return;
-        var b = el("button", null, h.label || "Ask the shop owner");
+        var b = el("button", null, h.label || "Ask us a question");
         b.type = "button";
         b.setAttribute("data-handoff", "contact");
         b.addEventListener("click", showForm);
@@ -381,7 +381,7 @@
     if (input) input.focus();
   }
 
-  // ── "Ask the shop owner": the site's own lead form (/form.php), source = website chat ──
+  // ── "Ask us a question": the site's own lead form (/form.php), source = website chat ──
   function showForm() {
     formOpen = true;
     render();
@@ -398,10 +398,10 @@
 
   function contactForm() {
     var f = el("form", "f");
-    f.setAttribute("aria-label", "Ask the shop owner");
+    f.setAttribute("aria-label", "Ask us a question");
     f.setAttribute("novalidate", "");
-    f.appendChild(el("b", null, "Ask the shop owner"));
-    f.appendChild(el("small", null, "Joe Sprandel builds RO Engine and runs a shop on it. Leave your details and he'll get back to you within one business day."));
+    f.appendChild(el("b", null, "Ask us a question"));
+    f.appendChild(el("small", null, "Leave your details and someone who has run a shop will get back to you within one business day."));
     function field(name, label, type, auto, req) {
       var l = el("label", null, label + (req ? "" : " (optional)"));
       var i = el("input");
@@ -429,7 +429,7 @@
     err.style.display = "none";
     f.appendChild(err);
     var act = el("div", "act");
-    var go = el("button", "go", "Send to Joe");
+    var go = el("button", "go", "Send");
     go.type = "submit";
     var no = el("button", "no", "Cancel");
     no.type = "button";
@@ -467,7 +467,7 @@
             if (!r.ok || !r.d.ok) throw new Error(r.d.error || "That didn't go through.");
             track(["track", "Lead"], "chat_lead");
             state.contacted = v("first");
-            state.msgs.push({ role: "note", text: "Thanks, " + v("first") + "! Joe will be in touch within one business day — usually sooner." });
+            state.msgs.push({ role: "note", text: "Thanks, " + v("first") + "! We'll be in touch within one business day — usually sooner." });
             formOpen = false; formBox = null;
             save();
             render();
@@ -475,7 +475,7 @@
           })
           .catch(function (er) {
             go.disabled = false;
-            go.textContent = "Send to Joe";
+            go.textContent = "Send";
             fail((er && er.message ? er.message : "That didn't go through.") + " You can also email " + CONTACT + ".");
           });
       }, Math.max(0, wait) * 1000);
