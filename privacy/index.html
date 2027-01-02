@@ -2,15 +2,6 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<!-- ChatGPT ads pixel (OpenAI Measurement Pixel). Events mirror the Meta pixel: page_viewed on load; custom
-     signup_click on any "Set up my shop" link (Meta's InitiateCheckout); custom demo_open into the demo shop;
-     lead_created on the contact form. The trial itself is measured on app.roengine.com/signup. -->
-<script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"BFt8yoQY2p8U84wGUfrtvP"});
-oaiq("measure","page_viewed",{type:"contents",contents:[{id:location.pathname,name:document.title.slice(0,100),content_type:"page"}]});
-document.addEventListener('click',function(e){if(!e.target.closest)return;
-  if(e.target.closest('a[href^="https://app.roengine.com/signup"]'))oaiq("measure","custom",{type:"custom"},{custom_event_name:"signup_click"});
-  if(e.target.closest('a[href^="https://demo.roengine.com"]'))oaiq("measure","custom",{type:"custom"},{custom_event_name:"demo_open"});
-},true);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy — RO Engine</title>
 <meta name="description" content="How RO Engine collects and uses information about visitors to roengine.com, people who ask for a demo, and shops that sign up.">
@@ -74,7 +65,7 @@ src="https://www.facebook.com/tr?id=1693754829035693&ev=PageView&noscript=1"
 <div class="top"><div class="wrap"><a href="/"><img src="/assets/brand/roe-mark-on-dark.svg" alt="">RO Engine</a></div></div>
 <main class="wrap">
 <h1>Privacy Policy</h1>
-<p class="meta">Effective October 1, 2026 · Updated December 27, 2026 · SPRANDEL LLC ("RO Engine", "we")</p>
+<p class="meta">Effective October 1, 2026 · Updated January 1, 2027 · SPRANDEL LLC ("RO Engine", "we")</p>
 
 <p>RO Engine is shop-management software for independent auto repair shops. This policy covers information
 about <b>the people we deal with directly</b>: visitors to roengine.com, people who ask us for a demo, and shop
@@ -100,14 +91,13 @@ from one of our Meta ads) and receives the pages you view, when you click "Set u
 question form, when you first open the chat and when you send your details from it, and, on our signup pages at app.roengine.com, when you submit the signup form and when your free trial
 starts — never what you type in any form, your shop's details or payment information — along with your IP address and
 browser. The shop app itself is never tagged.</li>
-<li><b>OpenAI Measurement Pixel (ChatGPT ads).</b> OpenAI sets cookies (<code>__obref</code>, and <code>__oppref</code>
-when you arrive from one of our ChatGPT ads) and receives the same events as the Meta Pixel above, with your IP address
-and browser. When you submit the signup form and when your free trial starts, our server also tells OpenAI that it
-happened, with the plan you picked and the ChatGPT ad click ID if you came from one of our ads. So OpenAI can match the
-signup to an ad, we also send a one-way scrambled (hashed) copy of your email address and of the number we give your
-shop, OpenAI's own browser ID (from <code>__obref</code>), your IP address and your browser type. We never send your
-email address itself, your name, phone, shop details or payment information. If your browser sends Global Privacy
-Control, we leave the matching details out.</li>
+<li><b>OpenAI (ChatGPT ads).</b> We don't run OpenAI's pixel on our site or signup pages. When you submit the signup form
+and when your free trial starts, our server tells OpenAI that it happened, with the plan you picked and the ChatGPT ad
+click ID if you came from one of our ads. So OpenAI can match the signup to an ad, we also send a one-way scrambled
+(hashed) copy of your email address and of the number we give your shop, your IP address, your browser type and, if an
+earlier visit left OpenAI's <code>__obref</code> cookie in your browser, the ID in it. We never send your email address
+itself, your name, phone, shop details or payment information. If your browser sends Global Privacy Control, we leave the
+matching details out.</li>
 </ul>
 <h3>When you ask for a demo</h3>
 <p>Your name, shop name, email, phone, number of bays, current software and anything you write in the form, plus your
@@ -250,7 +240,7 @@ sooner if you ask.</p>
 <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data
 Policy</a>, including the Limited Use requirements.</p>
 <p>We don't sell your personal information or use it to train AI models. The Meta Pixel does share website activity
-with Meta, and the OpenAI pixel and our signup server share it with OpenAI, for advertising, which some state laws call "sharing" for cross-context behavioral advertising; see section 4
+with Meta, and our signup server shares it with OpenAI, for advertising, which some state laws call "sharing" for cross-context behavioral advertising; see section 4
 to opt out.</p>
 
 <h2>3. Who we share it with</h2>
@@ -259,7 +249,7 @@ to opt out.</p>
 <tr><th>Provider</th><th>What for</th></tr>
 <tr><td>Google</td><td>Website analytics and ad measurement (Google Analytics, Google Ads); AI features</td></tr>
 <tr><td>Meta</td><td>Ad measurement and delivery for our Facebook and Instagram ads (Meta Pixel)</td></tr>
-<tr><td>OpenAI</td><td>Ad measurement for our ads in ChatGPT (OpenAI's measurement pixel): pages viewed, sign-up clicks, signups and trial starts, with a hashed email for matching</td></tr>
+<tr><td>OpenAI</td><td>Ad measurement for our ads in ChatGPT: signups and trial starts, sent by our server, with a hashed email for matching</td></tr>
 <tr><td>PostHog</td><td>Product analytics and masked session replays of the signup pages and of staff screens in the service</td></tr>
 <tr><td>Stripe</td><td>Payments and subscriptions</td></tr>
 <tr><td>Cloudflare</td><td>The bot check on the signup form (Turnstile)</td></tr>
@@ -284,8 +274,7 @@ of the business, who will be bound by this policy. We'll keep this list current.
 activity from other websites in your Facebook or Instagram settings under <i>Ad preferences</i> → <i>Activity
 information from ad partners</i>. How Meta uses the data:
 <a href="https://www.facebook.com/privacy/policy" rel="noopener">facebook.com/privacy/policy</a>.</li>
-<li><b>OpenAI measurement pixel:</b> you can block it with your browser's cookie or tracking settings. Turning
-on Global Privacy Control in your browser keeps the hashed email and other matching details out of what our server
+<li><b>OpenAI:</b> turning on Global Privacy Control in your browser leaves the matching details out of what our server
 sends. How OpenAI uses the data: <a href="https://openai.com/policies/privacy-policy/" rel="noopener">openai.com/policies/privacy-policy</a>.</li>
 <li><b><code>re_attr</code>:</b> first-party, expires after 90 days, and is only read when you sign up. Clearing cookies
 for roengine.com removes it.</li>

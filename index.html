@@ -8,15 +8,6 @@
 // Links from before 2026-12-27 to a part of the long home page (/#pricing, /#story, /#demo) go to that part of /everything/.
 (function(){var h=location.hash.slice(1);if(h&&!/^(top|included|ticket|move|due|films|ask|price)$/.test(h)&&/^[a-z][a-z0-9-]*$/.test(h))location.replace("/everything/"+location.search+"#"+h)})();
 </script>
-<!-- ChatGPT ads pixel (OpenAI Measurement Pixel). Events mirror the Meta pixel: page_viewed on load; custom
-     signup_click on any "Set up my shop" link (Meta's InitiateCheckout); custom demo_open into the demo shop;
-     lead_created on the contact form. The trial itself is measured on app.roengine.com/signup. -->
-<script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"BFt8yoQY2p8U84wGUfrtvP"});
-oaiq("measure","page_viewed",{type:"contents",contents:[{id:location.pathname,name:document.title.slice(0,100),content_type:"page"}]});
-document.addEventListener('click',function(e){if(!e.target.closest)return;
-  if(e.target.closest('a[href^="https://app.roengine.com/signup"]'))oaiq("measure","custom",{type:"custom"},{custom_event_name:"signup_click"});
-  if(e.target.closest('a[href^="https://demo.roengine.com"]'))oaiq("measure","custom",{type:"custom"},{custom_event_name:"demo_open"});
-},true);</script>
 <meta name="business-profile-verification" content="QDRsqV6w3DKMhGB9BsW4m7gKSo8uUt6IX1a_dJb0I3g">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4VST4NBNJY"></script>
