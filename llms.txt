@@ -69,7 +69,7 @@
 - **Is the AI replacing the service advisor?** No. The AI drafts and checks; a person approves every recommendation, estimate and change before a customer sees it.
 
 ## Who built it
-RO Engine was founded by Joe Sprandel, who opened AutoHouse Automotive in 2013 and built its first shop system that year. RO Engine is developed alongside a working shop that uses it every day.
+RO Engine was founded by Joe Sprandel, who wrote his first shop system by hand in 2012 and put it to work when AutoHouse Automotive opened in 2013. RO Engine is developed alongside a working shop that uses it every day.
 
 ## How to check these claims
 Everything here opens without an account, a login or a sales call.
